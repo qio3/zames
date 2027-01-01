@@ -14,3 +14,4 @@
 @media(max-height:640px){#ph{--s:84px}h1{font-size:21px}.c{gap:9px}.emo button{padding:7px 0;font-size:24px}}
 .sn{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.sn button{padding:4px;border-radius:50%}
 @media(max-height:640px){.sn .av{--s:40px!important}}
+#mg{position:relative;flex:1;min-height:0;display:grid;place-items:center;touch-action:none}.wide{width:100%;height:100%;border-radius:30px;display:grid;place-items:center;font-weight:900;font-size:60px;text-align:center;line-height:1.1}

@@ -68,7 +68,7 @@ async function connect() {
     else if (d.method === 'Page.loadEventFired' && P.loaded) setTimeout(P.loaded, 900);
   });
   ws.on('error', () => { }); ws.on('close', () => { for (const f of wait.values()) f({}); wait.clear(); });
-  await new Promise(r => ws.on('open', r)); await cdp('Runtime.enable'); await cdp('Page.enable'); await cdp('Inspector.enable');
+  await new Promise(r => ws.on('open', r)); await cdp('Runtime.enable'); await cdp('Page.enable'); await cdp('Inspector.enable'); await cdp('Browser.setPermission', { origin: ORIGIN, permission: { name: 'microphone' }, setting: 'granted' }); // раунд «Уломай» слушает игрока через микрофон компьютера
   const { windowId } = await cdp('Browser.getWindowForTarget'); P.bounds = b => cdp('Browser.setWindowBounds', { windowId, bounds: b });
   for (let i = 0; i < 50 && await P.ev('location.origin+document.readyState') !== ORIGIN + 'complete'; i++) await sleep(200); // вкладка уже есть, а страница ещё грузится
   return P;

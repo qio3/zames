@@ -158,5 +158,25 @@
 "Гасите свет. Поднимите телефоны над головой экраном к соседям.",
 "Lights off. Raise your phones, screens facing each other.",
 "n"
+],
+"mugwin": [
+"Красота-то какая. Страшная.",
+"Such beauty. Terrifying.",
+"n"
+],
+"w_task": [
+"Жребий брошен. Выполняй!",
+"The die is cast. Do it!",
+"n"
+],
+"w_gift": [
+"Везёт же некоторым.",
+"Some people are lucky.",
+"n"
+],
+"w_swap": [
+"Махнулись не глядя!",
+"A blind swap!",
+"n"
 ]
 }

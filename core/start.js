@@ -146,7 +146,7 @@ async function main() {
   say(`\nЗамес, часть ${s.part}${head.sub ? `: ${head.sub.ru || head.sub}` : ''}`);
   say(ip ? `Телефоны: http://${ip}:${PORT} (в той же сети Wi-Fi, что и этот компьютер)` : 'Компьютер не в домашней сети: телефоны не подключатся. Подключите Wi-Fi и перезапустите игру.');
   const fw = E.firewall(); if (fw) say(fw.text);
-  model(); if (!songs()) say('Песен нет, играет простая музыка. Скачать: node core/songs.js get (спросит пароль архива)');
+  model(); if (require('./songs.js').missing()) say(`${songs() ? 'Есть новые песни' : 'Песен нет, играет простая музыка'}. Скачать: node core/songs.js get (спросит пароль архива)`);
   say('Остановить: Ctrl+C\n');
   keep('stage', 'Сцена', process.execPath, [at('core/stage.js'), HOME + '/stage.html', String(DP), '--' + MODE], { ipc: fromStage });
   if (MODE === 'tv') { say('Готовлю картинку для телевизора…'); for (let i = 0; i < 120 && !stop && !(await status())?.stage; i++) await sleep(500); await sleep(2500); if (!stop) television(ip); }

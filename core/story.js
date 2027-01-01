@@ -20,7 +20,7 @@ module.exports = (R, part, X) => { // X: {saga, llm, roles(), starSum(), log}
   const onTeam = (x, label) => spirit(x >= .8 ? 5 : x >= .5 ? 2 : x >= .2 ? -3 : -6, label);
   const setFlag = f => { if (!f) return; const m = init(); for (const [k, v] of Array.isArray(f[0]) ? f : [f]) m.flags[k] = v; };
   const ctx = () => { const m = init(); return { won: !!m.won, evil: X.roles().freeCount() > 0, spirit: m.spirit, ch: m.ch, each: m.each, talk: m.talk, stars: X.starSum(), saga, mem: m }; };
-  const compact = () => { const m = init(); return { ch: m.ch, spirit: m.spirit, end: m.end, talk: m.talk, saga: { ...saga.pub(), recs: Object.fromEntries(saga.before(N).map(r => [r.n, { champ: r.champ, last: r.last, traitors: r.traitors, end: r.end, good: r.good, won: r.won }])) } }; };
+  const compact = () => { const m = init(); return { ch: m.ch, spirit: m.spirit, end: m.end, mug: m.mug, mugBy: m.mugBy, talk: m.talk, saga: { ...saga.pub(), recs: Object.fromEntries(saga.before(N).map(r => [r.n, { champ: r.champ, last: r.last, traitors: r.traitors, end: r.end, good: r.good, won: r.won }])) } }; };
 
   // ---------- решение
   async function choice(r) {
@@ -119,5 +119,5 @@ module.exports = (R, part, X) => { // X: {saga, llm, roles(), starSum(), log}
   // ---------- шутка ведущего перед таблицей: про то, что только что было
   let rst = null; const roast = () => { const F = init().facts.slice(-9), L = [...R.live()].sort((a, b) => b.score - a.score); if (!F.length || L.length < 2) return; rst = llm.ask({ bg: true, ms: 40000, sys: `Ты ведущий новогодней игры: ехидный, добрый. ${RULE}\nСкажи ОДНУ фразу до 130 знаков: подколи одного игрока за один факт. Пример тона: «Глеб так бережно нёс звезду команды, что донёс её до помойки». Пример не повторяй, факты не пересказывай.`, user: `Факты: ${F.join('; ')}. Первое место: ${L[0].name}. Последнее: ${L[L.length - 1].name}.`, schema: { type: 'object', properties: { joke: { type: 'string' } }, required: ['joke'] }, max: 80, temp: .95 }).then(async o => { const j = o && llm.clean(o.joke, 160); if (!j) return null; const [x, p] = await Promise.all([pair(j), R.prep(j, 'n')]); return { t: x, p }; }); rst.v = undefined; rst.then(v => { rst && (rst.v = v); }); };
   const takeRoast = () => { const v = rst && rst.v; if (v) rst = null; return v || null; };
-  return { init, trs, spirit, onTeam, fact, quote, ctx, compact, setEnd, epStart, makeRec, prepare, roast, takeRoast, _: { judge, epilogue, RULE }, rounds: { choice, talk, toast, ending, recap }, final: () => saga.update(N, r => Object.assign(r, makeRec())) };
+  return { record: () => saga.record(makeRec()), init, trs, spirit, onTeam, fact, quote, ctx, compact, setEnd, epStart, makeRec, prepare, roast, takeRoast, _: { judge, epilogue, RULE }, rounds: { choice, talk, toast, ending, recap }, final: () => saga.update(N, r => Object.assign(r, makeRec())) };
 };
