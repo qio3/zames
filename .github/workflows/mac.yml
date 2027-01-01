@@ -1,11 +1,6 @@
 name: mac
-on:
-  push:
-    branches: [mac, main]
-    paths: ['core/**', 'parts/**', 'test/**', 'setup.sh', 'package*.json', '.github/workflows/mac.yml']
-  workflow_dispatch:
-concurrency: { group: 'mac-${{ github.ref }}', cancel-in-progress: true }
-permissions: { contents: read }
+on: workflow_dispatch # только вручную: играют на Windows
+
 jobs:
   mac:
     strategy: { fail-fast: false, matrix: { os: [macos-15, macos-26] } }
