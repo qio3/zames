@@ -188,5 +188,35 @@
 "Автосалон. Рисуем кузов, рисуем колесо. Что нарисуешь, на том и поедешь.",
 "The car showroom. Draw a body, draw a wheel. Whatever you draw is what you drive.",
 "n"
+],
+"t_imp": [
+"Кто тут Гринч? Смотри в телефон и молчи. Один из вас сейчас всех заморозит.",
+"Who is the Grinch? Look at your phone and keep quiet. One of you is about to freeze everyone.",
+"n"
+],
+"imp_night": [
+"Свет погас. Не дышите.",
+"The lights are out. Do not breathe.",
+"n"
+],
+"imp_meet": [
+"Кто-то замёрз. Кто рядом стоял? Спорьте!",
+"Somebody froze. Who was standing nearby? Argue!",
+"n"
+],
+"imp_ok": [
+"Гринч пойман! Вяжите его гирляндой.",
+"The Grinch is caught! Tie him up with the garland.",
+"n"
+],
+"imp_no": [
+"Невиновен. Извинитесь, сволочи.",
+"Innocent. Apologise, you bastards.",
+"n"
+],
+"imp_end": [
+"Гринч победил. Вы все холодец.",
+"The Grinch wins. You are all meat jelly.",
+"n"
 ]
 }

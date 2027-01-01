@@ -10,7 +10,7 @@ with sync_playwright() as p:
     while time.time()-t0<dur:
         if not j and time.time()-t0>1.3: ph.screenshot(path=D+tag+'-ph-join.jpg',type='jpeg'); ph.fill('#n','Человек'); ph.tap('#go'); j=1
         if DBG: pg.evaluate('()=>{const g=__st.G&&__st.G.g;g&&g.dbg&&__st.G.t>+'+DBG+'&&g.dbg()}')
-        k=pg.evaluate("()=>{const s=__st.D&&__st.D.s;return s?[s.phase,s.kind||'',s.g||s.c||s.scene||'',s.st||'',s.phase==='chain'||s.phase==='info'?s.i||'':''].join('-').replace(/-+/g,'-'):'x'}"); n=seen.get(k,(0,0)); mi=k.startswith('mini-'); cu=k.startswith(('cut','dub','recap-ch')); ta=k.startswith(('talk','ending-ep','lights-go')); lim=int(os.environ.get('MAX','16' if cu else '7')) if (mi or cu) else 7 if ta else 1; gap=3.5 if cu else 6 if mi or ta else 2
+        k=pg.evaluate("()=>{const s=__st.D&&__st.D.s;return s?[s.phase,s.kind||'',s.g||s.c||s.scene||'',s.st||'',s.phase==='chain'||s.phase==='info'?s.i||'':'',s.phase==='mini'&&s.ctls?(Object.values(s.ctls)[0]||{}).t||'':''].join('-').replace(/-+/g,'-'):'x'}"); n=seen.get(k,(0,0)); mi=k.startswith('mini-'); cu=k.startswith(('cut','dub','recap-ch')); ta=k.startswith(('talk','ending-ep','lights-go')); lim=int(os.environ.get('MAX','16' if cu else '7')) if (mi or cu) else 7 if ta else 1; gap=3.5 if cu else 6 if mi or ta else 2
         if n[0]<lim and time.time()-n[1]>gap:
             if n[0]==0: time.sleep(5 if mi else 1.2)
             seen[k]=(n[0]+1,time.time()); f=pg.evaluate("()=>__st.G?__st.G.fps:0"); pg.screenshot(path=f'{D}{tag}-{k}{n[0]:02d}.jpg',type='jpeg',quality=72)
