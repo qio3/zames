@@ -218,5 +218,30 @@
 "Гринч победил. Вы все холодец.",
 "The Grinch wins. You are all meat jelly.",
 "n"
+],
+"after_0": [
+"Сцена после титров. Слабонервных просим доесть и отвернуться.",
+"The post-credits scene. The faint-hearted should finish eating and look away.",
+"n"
+],
+"after_1": [
+"Первое место теперь звезда. Натянули как смогли.",
+"First place is now a star. We stretched it as best we could.",
+"n"
+],
+"after_2": [
+"Второе место стало снеговиком. Весной всё пройдёт.",
+"Second place is a snowman. It will pass in spring.",
+"n"
+],
+"after_3": [
+"Третье место размазали по козе. Козу никто не спросил.",
+"Third place got smeared over a goat. Nobody asked the goat.",
+"n"
+],
+"after_4": [
+"А последнее место жарится. Крутим, пока не подрумянится.",
+"And last place is roasting. We keep turning until golden brown.",
+"n"
 ]
 }
