@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Ёлка в катсцене</title><link rel="stylesheet" href="/fonts/f.css"><link rel="stylesheet" href="/stage.css"><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<body><div id="st"><canvas id="three" width="1920" height="1080" style="display:block"></canvas></div><script type="module">
+import { play } from '/host.js'; import { treeSet } from '/home.js'; import { V } from '/engine.js'; import { state } from '/fake.js'; await document.fonts.load('900 54px Unbounded', 'Бb'); const D = state(6, 'full', 8);
+const SC = { async fin(C) { const B = C.B; B.ground(80, 60, '#a9b8e0'); const t = treeSet(C, { x: 0, z: -3, s: .7, toys: D.saga.toys, parts: D.saga.parts, lit: 0, cols: D.players.map(p => p.color) }); window.t = t; C.row(4, 2.2); C.cam(V(0, 5, 17), V(0, 4, -2)); C.f = (dt, T) => { t.step(dt, T); C.ps.forEach(p => p.m.cheer(T)); }; await C.at(1.5); t.light(1); await C.at(1.5); t.pulse('#ff4757', 1200); await C.at(1.5); t.tr({ k: 'party' }); await C.at(4); t.stop(); await C.at(1e3); } };
+window.h = play({ SC, scene: { default: {} } }, 'fin', { canvas: document.querySelector('#three'), players: D.players, paused: () => false, done() { } });
+</script></body>

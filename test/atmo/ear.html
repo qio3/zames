@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><body><script type="module">
+// громкость музыки для пульса гирлянды: ?f=<файл из parts/4/music>
+import { ear } from '/garland.js'; const AC = new AudioContext(), a = new Audio('/music/' + new URLSearchParams(location.search).get('f')); a.volume = .4; const e = ear(AC, a); window.L = []; await a.play(); a.currentTime = 30; setInterval(() => L.push(e()), 40); window.ready = 1;
+</script></body>

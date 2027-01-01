@@ -8,7 +8,7 @@ export default api => {
   function meter() {
     const D = api.D, e = $('#sp'), s = D.s, v = D.spirit; if (!e) return; const on = v !== undefined && !['lobby', 'mini', 'cut', 'dub', 'recap', 'lights', 'podium', 'talk', 'ending', 'roles', 'title'].includes(s.phase); e.style.display = on ? 'flex' : 'none'; if (on) { e.querySelector('i').style.width = v + '%'; e.querySelector('b').textContent = v; }
   }
-  const onSpirit = m => { const e = $('#sp'); if (!e) return; const d = document.createElement('div'); d.className = 'spd'; d.style.color = m.d > 0 ? '#8dffa9' : '#ff8d9a'; d.innerHTML = `${m.d > 0 ? '+' : ''}${m.d} 🎄 ${b1(m.why)}`; d.style.top = (api.D.s.phase === 'talk' ? 130 : 78) + (spT++ % 3) * 44 + 'px'; $('#st').append(d); setTimeout(() => d.remove(), 3600); };
+  const onSpirit = m => { const e = $('#sp'); if (!e) return; const d = document.createElement('div'); d.className = 'spd'; d.style.color = m.d > 0 ? '#8dffa9' : '#ff8d9a'; d.innerHTML = `${m.d > 0 ? '+' : ''}${m.d} 🎄 ${b1(m.why)}`; d.style.top = (api.D.s.phase === 'talk' ? 176 : 134) + (spT++ % 3) * 44 + 'px'; $('#st').append(d); setTimeout(() => d.remove(), 3600); };
 
   const V = {
     // ---- решение

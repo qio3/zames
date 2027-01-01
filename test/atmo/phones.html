@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>Телефоны рядом</title><style>body{margin:0;background:#000;display:flex;gap:10px;padding:10px;flex-wrap:wrap}iframe{border:0;border-radius:26px;width:390px;height:844px;background:#111}</style><body><script>
+// ?n=8 телефонов, ?show=finale&at=12.5 – замершие часы шоу
+const Q = new URLSearchParams(location.search), n = +(Q.get('n') || 8); let T = Q.get('at') ? +Q.get('at') * 1000 : null; window.NOW = () => T === null ? Date.now() : T; window.setT = v => { T = v * 1000; }; for (let i = 0; i < n; i++) { const f = document.createElement('iframe'); f.src = `/lamp.html?i=${i}&n=${n}${Q.get('show') ? `&show=${Q.get('show')}&t0=0` : ''}`; document.body.append(f); } setTimeout(() => { window.ready = 1; }, 1500);
+</script></body>

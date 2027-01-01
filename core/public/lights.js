@@ -11,7 +11,7 @@ const put = (c, k, w = 0) => { k = clamp(k, 0, 1); for (let j = 0; j < 3; j++) o
 
 // D – состояние с сервера, tr – команда из игры или сцены, now – серверное время, lv – громкость музыки 0..1 (null, если не слышно)
 export function mood(D, tr, now, lv = null) {
-  const S = (D && D.s) || {}, pl = (D && D.players) || [], on = pl.filter(p => p.on), cols = (on.length ? on.map(p => p.color) : DEF).map(hex), K = cols.length, ph = S.phase, t = now / 1000 % 86400, low = lv ?? .45 + .35 * Math.sin(t * 2.6);
+  const S = (D && D.s) || {}, pl = (D && D.players) || [], on = pl.filter(p => p.on), cols = (on.length ? on.length < 3 ? [...on.map(p => p.color), '#ffc030', '#ffe9b0'] : on.map(p => p.color) : DEF).map(hex), K = cols.length, ph = S.phase, t = now / 1000 % 86400, low = lv ?? .45 + .35 * Math.sin(t * 2.6);
   const col = id => hex((pl.find(p => p.id === id) || { color: '#ffffff' }).color), left = S.end && S.dur ? clamp((S.end - now) / S.dur, 0, 1) : 0, sin = Math.sin;
   if (D && D.paused) return z => put([40, 90, 255], .25 + .2 * sin(t * 1.4 + z * 3));
   if (tr) { // команды из игр и сцен: o.tree({k:...})
@@ -48,13 +48,13 @@ export function flashes() {
 
 // ---------- светошоу: телефоны подняты в тёмной комнате, телевизор горит с ними в такт.
 // Всё считается из времени, номера телефона и их числа, поэтому телефонам не нужно переговариваться.
-// Смена света по всему экрану не чаще двух раз в секунду (проверка: test/flash.mjs)
-export const BELL = 1.2, SHOWS = {
-  grand: [['call', 5], ['wave', 7], ['snow', 6], ['fir', 6], ['heart', 5], ['bell', 12 * BELL], ['count', 5], ['boom', 9]], // финал всей истории
+// Вспышек по всему экрану меньше трёх в секунду (проверка: test/flash.mjs)
+export const BELL = 1, SHOWS = {
+  finale: [['call', 4], ['wave', 5], ['snow', 4], ['fir', 5], ['heart', 4], ['bell', 12 * BELL], ['count', 5], ['boom', 7]], // 46 секунд с боем часов
   short: [['call', 4], ['wave', 5], ['fir', 5], ['count', 5], ['boom', 8]], // хорошая концовка части
   sad: [['call', 4], ['fade', 9], ['last', 9]], // плохая: огни гаснут по одному, последний держится
 };
-const segs = s => SHOWS[(s && s.k) || s] || SHOWS.grand; export const showLen = s => segs(s).reduce((a, x) => a + x[1], 0);
+const segs = s => SHOWS[(s && s.k) || s] || SHOWS.finale; export const showLen = s => segs(s).reduce((a, x) => a + x[1], 0);
 export function showSeg(s, t) { const L = segs(s); for (const [k, d] of L) { if (t < d) return { k, t, d, u: t / d }; t -= d; } const [k, d] = L[L.length - 1]; return { k, t: d, d, u: 1, end: 1 }; }
 const mix = (a, b, u) => a.map((x, j) => x + (b[j] - x) * u), GOLD = [255, 196, 70], GREEN = [20, 200, 80], RED = [255, 24, 50], BLUE = [40, 90, 255], gauss = (x, w) => Math.exp(-x * x / w / w), near = (x, n) => { x = fr(x / n) * n; return Math.min(x, n - x); };
 // один телефон: {seg, c:[r,g,b] 0..1 готовая яркость, num?, act?}. i из n, cols – цвета всех (rgb)
@@ -63,7 +63,7 @@ export function showPhone(s, t, i, n, cols) {
   switch (q.k) {
     case 'call': { const a = i * (q.d - 1.4) / n, x = T - a; k = x < 0 ? .015 : Math.max(.3, Math.min(1, x / .25) * gauss(Math.max(0, x - .5), .7)); k = Math.max(k, ease((T - q.d + .9) / .8)); break; } // перекличка: загораются по одному
     case 'wave': { const f = T < q.d / 2 ? .55 : -.8, x = near(T * f * n - i, n); k = .05 + .95 * gauss(x, .28 * n); if (T > q.d / 2) c = hsv(i / n + T * .12, 1, 1); break; }
-    case 'snow': { const x = T / .8 + hash(i, 3), m = Math.floor(x), f = x - m; c = mix(BLUE, WHITE, .75); k = .1 + (hash(i, m) < .55 ? .9 * Math.sin(Math.min(1, f) * Math.PI) ** 2 : 0); break; }
+    case 'snow': { const x = T / .85 + (i % 3) * .33, m = Math.floor(x), f = x - m, on = n < 3 || (i * 5 + m * 3 + Math.floor(hash(m) * n)) % n < n * .5; c = mix(BLUE, WHITE, .75); k = .1 + (on ? .9 * Math.sin(f * Math.PI) ** 2 : 0); break; } // каждый миг светится примерно половина
     case 'fir': { const r = q.u * 1.25 * n - i, top = i === n - 1; c = top ? GOLD : GREEN; k = .03 + .97 * ease(r); o.rows = clamp(q.u * 1.25, 0, 1); break; } // ёлочка растёт снизу вверх, последний телефон – звезда
     case 'heart': { const b = fr(T * 1.05), p = gauss(b - .18, .16); c = RED; k = .22 + .78 * p; o.beat = p; break; }
     case 'bell': { const m = Math.min(11, Math.floor(T / BELL)), f = T - m * BELL, hit = (m % n) === i; c = hit ? WHITE : GOLD; k = Math.min(1, f / .05) * ((hit ? 1 : .55) * Math.exp(-f * 2.1)) + .06; o.num = m + 1; o.act = hit; break; }

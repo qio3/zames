@@ -93,7 +93,7 @@ module.exports = (R, part, X) => { // X: {saga, llm, roles(), starSum(), log}
     await lights();
   }
   // телефоны вместо гирлянды: экран гаснет, телефоны светят вместе
-  async function lights() { const script = part.lights || 'finale', d = 46000; R.set({ phase: 'lights', st: 'up', script }); R.say('lights_up'); await R.wait(6500); const t0 = Date.now() + 1500; R.set({ phase: 'lights', st: 'go', script, t0, d }); await R.wait(d + 2500); }
+  async function lights() { const e = (part.endings || []).find(x => x.k === init().end), script = part.lights || (e && e.good < 0 ? 'sad' : 'finale'), d = { finale: 46000, short: 27000, sad: 22000 }[script] || 46000; R.set({ phase: 'lights', st: 'up', script }); R.say('lights_up'); await R.wait(6500); const t0 = Date.now() + 1500; R.set({ phase: 'lights', st: 'go', script, t0, d }); await R.wait(d + 2500); }
 
   // ---------- «В предыдущих сериях»
   const def = n => { try { return n === '3' ? require('./part3.js') : require(X.at('parts', n, 'part.js')); } catch { return {}; } }, ready = {};

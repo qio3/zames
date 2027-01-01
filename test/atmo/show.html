@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Светошоу на телевизоре</title><link rel="stylesheet" href="/fonts/f.css"><link rel="stylesheet" href="/stage.css"><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<body><div id="st"><canvas id="three" width="1920" height="1080" style="display:block"></canvas><div id="ui"></div></div><script type="module">
+import { showStage } from '/home.js'; import { garland } from '/garland.js'; import { state, Q } from '/fake.js'; await document.fonts.load('900 54px Unbounded', 'Бb');
+const n = +(Q.get('n') ?? 8), D = state(n, 'full', 8), k = Q.get('show') || 'finale', g = garland(document.querySelector('#st')); D.s = { phase: 'ending' }; g.state(D); let t0 = Date.now() + 2500, fix = Q.get('at') ? +Q.get('at') * 1000 : null; window.setT = v => { fix = v * 1000; }; const now = () => fix === null ? Date.now() : t0 + fix;
+window.h = showStage({ canvas: document.querySelector('#three'), players: D.players, saga: D.saga, now, en: !!Q.get('en'), sfx() { }, beep() { } }, { k }, t0); g.play({ k }, t0);
+</script></body>

@@ -1,0 +1,9 @@
+// Проверка безопасности светошоу: общих вспышек (пара перепадов яркости больше 10 %) не чаще трёх в секунду ни на одном телефоне. node test/flash.mjs
+import { showPhone, showLamp, showLen, SHOWS, hex, hash } from '../core/public/lights.js';
+const C = ['#ff4757', '#2ed573', '#1e90ff', '#ffa502', '#e056fd', '#18dcff', '#ff7eb6', '#c4e538'].map(hex), lin = v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, lum = c => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]);
+// перепады: идём по яркости, ищем соседние максимумы и минимумы, считаем те, где разница >= .1 и тёмная сторона < .8
+const turns = L => { const T = []; let hi = L[0], lo = L[0], dir = 0; L.forEach((v, i) => { if (dir >= 0) { hi = Math.max(hi, v); if (hi - v >= .1 && v < .8) { if (dir > 0 || hi > L[0] + .1) T.push(i); dir = -1; lo = v; } } if (dir <= 0) { lo = Math.min(lo, v); if (v - lo >= .1 && lo < .8) { T.push(i); dir = 1; hi = v; } } }); return T; };
+let bad = 0; for (const k in SHOWS) { let worst = 0, at = 0, who = ''; const len = showLen(k); for (const n of [1, 2, 3, 5, 8, 12]) for (let i = 0; i < n; i++) { const L = []; for (let t = 0; t < len; t += 1 / 60) L.push(lum(showPhone(k, t, i, n, C).c)); const T = turns(L); for (let a = 0; a < T.length; a++) { let m = 0; while (a + m < T.length && T[a + m] - T[a] < 60) m++; if (m / 2 > worst) { worst = m / 2; at = T[a] / 60; who = `телефон ${i + 1} из ${n}`; } } }
+  let tv = 0; { const L = []; for (let t = 0; t < len; t += 1 / 60) { let s = 0; for (let j = 0; j < 330; j += 3) s += lum(showLamp(k, t, j / 330, hash(j), j, 8, C).map(v => v / 255)); L.push(s / 110); } const T = turns(L); for (let a = 0; a < T.length; a++) { let m = 0; while (a + m < T.length && T[a + m] - T[a] < 60) m++; tv = Math.max(tv, m / 2); } }
+  console.log(`${k}: ${len.toFixed(1)} с, телефоны ${worst} вспышки/с (${who}, ${at.toFixed(1)} с), ёлка ${tv}`); if (worst > 3 || tv > 3) bad = 1; }
+process.exit(bad);
