@@ -10,7 +10,7 @@ const args = process.argv.slice(2), [URL_ = 'http://127.0.0.1:2027/stage.html', 
 const MODE = args.includes('--hdmi') ? 'hdmi' : args.includes('--window') ? 'window' : 'tv', SEEN = MODE !== 'tv';
 const cfg = readConfig(), PROF = at('live', 'prof' + DP), PIDF = PROF + '.pid', ORIGIN = new URL(URL_).origin;
 const tell = o => { if (process.send) process.send(o); }; // сообщения для start.js
-let chrome = null, page = null, stop = false, fails = 0;
+let chrome = null, page = null, stop = false, fails = 0, noGpu = 0;
 
 // ---------- флаги
 const ANGLE = process.env.ANGLE || (MAC ? 'metal' : WIN ? 'd3d11' : '');
@@ -120,7 +120,9 @@ async function go() {
   try {
     const P = page = await connect(), tick = MODE === 'tv' ? await streamMode(P) : MODE === 'hdmi' ? await screenMode(P) : (await P.bounds({ width: 1600, height: 940 }), tell({ ready: 1 }), null);
     if (SEEN) await P.ev('navigator.wakeLock.request("screen").then(()=>1)', true); // экран не гаснет
-    console.log('win', await P.ev('innerWidth+"x"+innerHeight+" screen "+screen.width+"x"+screen.height+" dpr "+devicePixelRatio+" gpu "+(()=>{const g=document.createElement("canvas").getContext("webgl2");if(!g)return "нет WebGL";const e=g.getExtension("WEBGL_debug_renderer_info");return g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER)})()'));
+    const gpu = await P.ev('(()=>{const g=document.createElement("canvas").getContext("webgl2");if(!g)return "";const e=g.getExtension("WEBGL_debug_renderer_info"),n=g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER);g.getExtension("WEBGL_lose_context")?.loseContext();return n})()');
+    console.log('win', await P.ev('innerWidth+"x"+innerHeight+" screen "+screen.width+"x"+screen.height+" dpr "+devicePixelRatio'), 'gpu', gpu || 'нет WebGL'); tell({ gpu });
+    if (gpu === '' && noGpu++ < 2) { console.log('видеокарта не отвечает, перезапускаю Chrome'); return killTree(chrome?.pid); }
     if (tick) { const t = setInterval(() => P.open ? tick().catch(() => { }) : clearInterval(t), 7000); }
     if (MODE === 'tv') { const t = setInterval(async () => { if (!P.open) return clearInterval(t); console.log(await P.ev('window.txStats?txStats():""')); }, +process.env.STAT || 15000); }
   } catch (e) { console.log(e.message); killTree(chrome?.pid); }

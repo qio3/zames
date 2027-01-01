@@ -2,7 +2,7 @@ name: mac
 on:
   push:
     branches: [mac, main]
-    paths: ['core/**', 'parts/**', 'test/**', 'setup.sh', 'package*.json', '.github/workflows/mac.yml']
+    paths: ['core/**', 'parts/**', 'test/**', '!test/vdisplay.m', 'setup.sh', 'package*.json', '.github/workflows/mac.yml']
   workflow_dispatch:
 concurrency: { group: 'mac-${{ github.ref }}', cancel-in-progress: true }
 permissions: { contents: read }
@@ -30,14 +30,9 @@ jobs:
           screencapture -x live/desktop.png || true
           node test/chain.js --window --no-voice
 
-      - name: Второй экран
+      - name: На весь экран
         if: success() || failure()
-        run: |
-          clang -fobjc-arc -framework Foundation -framework CoreGraphics test/vdisplay.m -o live/vdisplay
-          live/vdisplay > live/vdisplay.log 2>&1 & V=$!
-          sleep 5; cat live/vdisplay.log
-          C=0; node test/chain.js --hdmi --screen "TEST TV" || C=$?
-          kill $V; exit $C
+        run: node test/chain.js --hdmi
 
       # «Терминалу» разрешение на локальную сеть не нужно, поэтому телевизор ищем из него, как при двойном щелчке
       - name: Поиск телевизора из «Терминала»

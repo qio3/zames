@@ -87,9 +87,11 @@ async function television(ip) {
 }
 
 // ---------- экран
-let shown = '', soundTold = false, brokenTold = false;
+let shown = '', soundTold = false, brokenTold = false, gpuTold = 0;
 function fromStage(m) {
   if (m.broken !== undefined) { if (!brokenTold) say(`Chrome не запускается (код ${m.broken}), пробую дальше. Проверьте, открывается ли он сам, и обновите его.`); brokenTold = true; return; }
+  if (m.gpu === '' && ++gpuTold === 3) say('Chrome не видит видеокарту, 3D-игр не будет. Обновите Chrome и перезагрузите компьютер.');
+  if (m.gpu && /swiftshader|llvmpipe|basic render/i.test(m.gpu) && !gpuTold++) say('Chrome рисует без видеокарты, игра будет тормозить. В настройках Chrome включите аппаратное ускорение.');
   if (m.closed) return MODE === 'tv' ? null : say('Окно с игрой закрыли, открываю снова. Остановить игру: Ctrl+C');
   if (MODE !== 'hdmi' || !m.ready || !m.screen) return; const s = m.screen, key = s.name + s.width; if (key === shown) return; shown = key;
   say(`Экран: ${s.name || 'основной'}, ${s.width}×${s.height}${m.screens.length > 1 ? `. Другой: "screen": "часть названия" в config.json (есть ещё ${m.screens.filter(x => x.left !== s.left || x.top !== s.top).map(x => x.name || x.width + '×' + x.height).join(', ')})` : ''}`);
