@@ -41,7 +41,7 @@ async function main() {
   const key = E.hasKey(), bin = E.findOllama(), t = bin ? await E.getJson(E.ollamaUrl() + '/api/tags').catch(() => null) : null, models = t ? t.models.map(m => m.name) : bin ? installed(bin) : [];
   if (cfg.llm === false) add('llm', 'ok', 'Языковая модель выключена в config.json');
   else add('llm', key ? 'ok' : 'warn', key ? 'Ключ DeepSeek: есть' : `Ключ DeepSeek: нет, герои будут отвечать ${models.length ? 'местной моделью' : 'заготовками'}`, `человеку вставить ключ: при запуске в терминале игра спросит сама, или, когда она запущена, на странице http://127.0.0.1:${PORT}/key`);
-  if (bin) add('ollama', models.length ? 'ok' : 'warn', models.length ? `Запасная модель без интернета: ${models.join(', ')}` : `Ollama есть, а модели нет, для этого компьютера подойдёт ${E.pickModel(cfg).model}`, `${SETUP} --local-llm`);
+  if (bin) add('ollama', models.length ? 'ok' : 'warn', models.length ? `Запасная модель без интернета: ${models.join(', ')}` : `Ollama есть, а модели нет, для этого компьютера подойдёт ${E.pickModel().model}`, `${SETUP} --local-llm`);
 
   // телевизор
   if (args.includes('--tv')) {

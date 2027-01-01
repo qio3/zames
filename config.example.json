@@ -8,7 +8,6 @@
   "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   "python": "/путь/к/python3",
   "ttsPython": "/путь/к/python3, в котором есть torch и transformers",
-  "llm": { "model": "gemma4:e4b" },
   "tree": {
     "host": "garland.local",
     "ca": "C:/path/to/ca.pem",

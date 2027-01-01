@@ -60,8 +60,8 @@ function memoryGb() {
   const v = out(which('nvidia-smi') || 'nvidia-smi', ['--query-gpu=memory.total', '--format=csv,noheader,nounits']); return v ? Math.round(parseInt(v, 10) / 1024) * 2 : 0;
 }
 // core/models.json: от лучшей к худшей, minGb – от скольких ГБ памяти ставить, size – сколько места на диске. Игра берёт первую установленную из этого списка
-function pickModel(cfg = readConfig()) {
-  const own = process.env.LLM_MODEL || (cfg.llm && cfg.llm.model), list = JSON.parse(fs.readFileSync(at('core/models.json'), 'utf8')), gb = memoryGb();
+function pickModel() {
+  const own = process.env.LLM_MODEL, list = JSON.parse(fs.readFileSync(at('core/models.json'), 'utf8')), gb = memoryGb();
   return own ? list.find(m => m.model === own) || { model: own, size: 2 } : list.find(m => gb >= m.minGb) || list[list.length - 1];
 }
 
