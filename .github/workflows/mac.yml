@@ -1,0 +1,58 @@
+name: mac
+on:
+  push:
+    branches: [mac, main]
+    paths: ['core/**', 'parts/**', 'test/**', 'setup.sh', 'package*.json', '.github/workflows/mac.yml']
+  workflow_dispatch:
+concurrency: { group: 'mac-${{ github.ref }}', cancel-in-progress: true }
+permissions: { contents: read }
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Установка
+        run: bash setup.sh --model qwen3.5:0.8b --parts 4
+
+      - name: Готовность
+        run: |
+          node core/doctor.js
+          node core/doctor.js --json > live/doctor.json
+
+      - name: Телевизор по Wi-Fi
+        run: node test/chain.js --tv --faketv
+
+      - name: Второй экран
+        if: success() || failure()
+        run: |
+          clang -fobjc-arc -framework Foundation -framework CoreGraphics test/vdisplay.m -o live/vdisplay
+          live/vdisplay > live/vdisplay.log 2>&1 &
+          sleep 4; cat live/vdisplay.log; system_profiler SPDisplaysDataType
+          node test/chain.js --hdmi --screen "TEST TV"
+
+      - name: Окно
+        if: success() || failure()
+        run: node test/chain.js --window --no-voice
+
+      - name: Прогон с ботами
+        if: success() || failure()
+        run: |
+          core/venv/bin/python3 -m pip install -q playwright pillow
+          PART=0 N=5 SKIP=1 bash test/run.sh 2201 0 a 60
+          core/venv/bin/python3 test/sheet.py test/out/p0 a
+
+      - name: Повторная установка ничего не ломает
+        if: success() || failure()
+        run: bash setup.sh --model qwen3.5:0.8b --parts 4
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac
+          path: |
+            test/out
+            live/*.log
+            live/*.json
+          retention-days: 14
