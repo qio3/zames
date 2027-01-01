@@ -25,9 +25,9 @@ module.exports = (cfg = {}, busy = () => false) => {
   function ask(o) { if (OFF || !model) { if (!OFF && Date.now() - tried > 20000) probe(); return Promise.resolve(null); } return new Promise(done => { Q.push({ ...o, done, till: o.bg ? 0 : Date.now() + (o.ms || 15000) }); pump(); }); }
 
   // чистая реплика: по-русски, без разметки, эмодзи, иероглифов и мусора. Не подошло – null
-  function clean(t, max = 240) {
+  function clean(t, max = 240, o = {}) {
     t = String(t || '').replace(/[*_#`~<>|\\{}[\]]/g, '').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '').replace(/\s+/g, ' ').trim(); if (/^["«][^"«»]+["»]$/.test(t)) t = t.slice(1, -1).trim();
-    if (!t || /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\u0600-\u06ff\u0e00-\u0e7f]/.test(t)) return null; const cyr = (t.match(/[а-яё]/gi) || []).length, lat = (t.match(/[a-z]/gi) || []).length; if (cyr < 4 || lat > cyr * .25) return null;
+    if (!t || /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\u0600-\u06ff\u0e00-\u0e7f]/.test(t)) return null; const cyr = (t.match(/[а-яё]/gi) || []).length, lat = (t.match(/[a-z]/gi) || []).length; if (cyr < 4 || lat > cyr * .25) return null; if (!/[.!?…»)]$/.test(t)) { const p = Math.max(t.lastIndexOf('.'), t.lastIndexOf('!'), t.lastIndexOf('?')); if (p > 24) t = t.slice(0, p + 1); else if (o.whole) return null; else t += '.'; } // оборванная фраза
     if (t.length > max) { const c = t.slice(0, max), p = Math.max(c.lastIndexOf('.'), c.lastIndexOf('!'), c.lastIndexOf('?'), c.lastIndexOf('…')); if (p < max * .4) return null; t = c.slice(0, p + 1); } return t;
   }
   probe(); setInterval(() => { if (!model) probe(); }, 30000).unref?.();
