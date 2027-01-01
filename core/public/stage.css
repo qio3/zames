@@ -39,3 +39,5 @@
 .ro{max-width:300px;font-size:24px;line-height:1.1;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.pl .ro{max-width:190px;font-size:19px}
 .rl.two{gap:14px}.rl.two>div{font-size:28px;padding:10px 20px;min-height:0;gap:3px}.rl.two>div>div:first-child{font-size:46px!important}.rl.two .sub{font-size:20px!important;line-height:1.15}.pg:has(.rl.two){gap:10px;inset:70px 80px 130px}.pg:has(.rl.two) h1{font-size:54px!important}.pg:has(.rl.two) .p{font-size:27px}
 .pod.two{inset:74px 70px 170px;gap:8px}.pod.two h1{font-size:54px!important}.pod.two .pl{font-size:23px}
+.pg:has(.clue){inset:80px 70px 56px;gap:9px}.pg:has(.clue) h1{font-size:46px!important}.pg:has(.clue) .clue{padding:6px 22px}
+.pg:has(#ink):has(.e) h1{font-size:42px!important}.pg:has(#ink):has(.e) h2{font-size:31px}.pg:has(#ink):has(.e) .p{font-size:28px}.pg:has(#ink):has(.e) :not(.vt)>.av{--s:140px!important}
