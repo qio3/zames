@@ -7,7 +7,7 @@ const NAME = 'zames-archive.tar', FILE = at('live', NAME), mb = n => (n / 1e6).t
 // на Windows берём системный tar: тот, что из Git, принимает «C:» за имя сервера
 const TAR = WIN ? process.env.SystemRoot + '\\System32\\tar.exe' : 'tar';
 
-// что входит; пути от корня проекта
+// что входит; пути от корня проекта. Ключ DeepSeek и config.json сюда не попадают: они у каждого компьютера свои
 function contents() {
   const L = [], ls = d => { try { return fs.readdirSync(at(d), { withFileTypes: true }); } catch { return []; } };
   const all = d => { for (const e of ls(d)) { if (e.isDirectory()) all(d + '/' + e.name); else if (e.isFile() && !/^\.|\.(part|t|new)$/.test(e.name)) L.push(d + '/' + e.name); } };

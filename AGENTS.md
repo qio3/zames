@@ -10,12 +10,22 @@
 bash setup.sh
 ```
 
-Ставит недостающее без sudo: Node.js, ffmpeg, Python, библиотеки, озвучку частей 4–7, Ollama и модель по объёму памяти. Идёт 10–30 минут, больше всего ждать модель (4–10 ГБ). Можно запускать повторно: готовое пропускает, недостающее доделывает. `--no-llm` – без модели, `--no-voice` – без озвучки.
+Ставит недостающее без sudo: Node.js, ffmpeg, Python, библиотеки и озвучку частей 4–7. Идёт 5–15 минут, нужен интернет. Можно запускать повторно: готовое пропускает, недостающее доделывает. `--no-voice` – без озвучки, `--en` – диктор ещё и по-английски.
 
 Человек нужен только здесь:
 
 - **Нет Homebrew** – скрипт напечатает команду. Она спрашивает пароль от Mac, её выполняет человек.
 - **Нет Chrome** – `brew install --cask google-chrome` или [google.com/chrome](https://www.google.com/chrome/).
+
+## Ключ DeepSeek
+
+Герои игры отвечают живыми фразами через DeepSeek. Ключ вставляет человек, один раз: в терминале при первом запуске, игра спросит сама, или в браузере этого компьютера на странице `http://127.0.0.1:2027/key`, когда игра запущена. Без ключа играть можно, герои отвечают заготовками.
+
+Агенту: ключ не вводить, не просить прислать его в чат и не читать файл `live/deepseek.key`. Попросите человека вставить ключ самому. Есть он или нет, покажет `node core/doctor.js`.
+
+Людям: имена и фразы игроков уходят в DeepSeek, а без ключа ничего никуда не отправляется.
+
+Запасной вариант без интернета: `bash setup.sh --local-llm` ставит Ollama и модель на 4–10 ГБ. Она работает, только когда ключа нет.
 
 ## Перенести песни, звуки и снимки
 
@@ -57,7 +67,7 @@ node test/chain.js --window        # или --hdmi, или --tv
 3. Телевизоров несколько: `core/venv/bin/python3 core/cast.py --list`, выбрать – `core/venv/bin/python3 core/cast.py --pick 2`.
 4. Не Android TV: откройте в браузере телевизора `http://<адрес компьютера>:2027/tv`.
 
-Остановить – Ctrl+C или `node core/start.js --stop`. Mac не уснёт, пока игра запущена. Сервер, голос, сцена и модель поднимаются сами, если упали.
+Остановить – Ctrl+C или `node core/start.js --stop`. Mac не уснёт, пока игра запущена. Сервер, голос и сцена поднимаются сами, если упали.
 
 Игра должна жить дольше, чем ваша сессия. Поэтому запускайте её в «Терминале», а не у себя: `open Играть.command` (или двойной щелчок в Finder). Ему же не нужно разрешение на локальную сеть. `Играть.command` выбирает `--tv`, если телевизор уже записан в `config.json`, иначе HDMI.
 
@@ -65,7 +75,7 @@ node test/chain.js --window        # или --hdmi, или --tv
 
 ## Если что-то не так
 
-Журналы: `live/server.log`, `live/stage.log`, `live/tts.log`, `live/ollama.log`.
+Журналы: `live/server.log`, `live/stage.log`, `live/tts.log`.
 
 | Что видно | Что делать |
 |---|---|
@@ -79,7 +89,7 @@ node test/chain.js --window        # или --hdmi, или --tv
 | Картинка по Wi-Fi рывками | Компьютер – кабелем к роутеру или Wi-Fi 5 ГГц, а лучше HDMI |
 | Порт занят | `node core/start.js --stop`, потом ещё раз. Другая программа – поменять `"port"` в `config.json` |
 | Ответы игроков не читаются вслух | Нужен интернет; без него читает системный голос. Русский голос: «Системные настройки» → «Универсальный доступ» → «Устный контент» → «Системный голос», скачать Milena |
-| Герои отвечают заготовками | `node core/doctor.js`, строка про Ollama. Модель медленная – меньшая в `config.json`: `"llm": {"model": "…"}` |
+| Герои отвечают заготовками | Нет ключа DeepSeek или интернета: `node core/doctor.js`, строка про ключ |
 
 ## Где что лежит
 
@@ -89,6 +99,23 @@ node test/chain.js --window        # или --hdmi, или --tv
 
 ## Чего не делать
 
-- Репозиторий открытый. Не добавляйте в коммиты `config.json`, `live/`, `core/venv`, песни, звуки, озвучку, снимки и имена игроков. `.gitignore` их уже закрывает, не обходите его через `git add -f`.
+- Репозиторий открытый. Не добавляйте в коммиты ключ DeepSeek, `config.json`, `live/`, `core/venv`, песни, звуки, озвучку, снимки и имена игроков. `.gitignore` их уже закрывает, не обходите его через `git add -f`.
 - Архив `live/zames-archive.tar` никуда не загружайте: внутри снимки гостей.
 - Перед вечеринкой не обновляйте код: проверьте накануне и оставьте как есть.
+
+## In English
+
+A party game: one TV, 3–8 phones as controllers. Players who do not speak Russian can join: they pick English on their phone.
+
+```
+bash setup.sh                 # install what is missing, no sudo, safe to repeat
+node core/doctor.js           # what is ready and how to fix the rest (in Russian; use --json)
+node core/start.js 4          # part 4–7, full screen on the HDMI TV
+node core/start.js 4 --tv     # Android TV or Chromecast over Wi-Fi, found automatically
+```
+
+- Start it in Terminal so it outlives your session: `open Играть.command`. Stop with Ctrl+C or `node core/start.js --stop`.
+- On first start the game asks a human for a DeepSeek API key, Enter skips it. Agents: never type the key, never ask for it in chat, never read `live/deepseek.key`. The key page is `http://127.0.0.1:2027/key`, on this computer only. Names and phrases of the players are sent to DeepSeek; without a key nothing is sent anywhere.
+- Players: join the same Wi-Fi as the computer, scan the code on the TV, choose English, take a selfie. Nothing to install.
+- No sound on the TV: System Settings → Sound → Output → the TV. Phones cannot connect: same Wi-Fi, not a guest network, allow incoming connections for `node` in the firewall. TV not found: allow Local Network access for your terminal app.
+- Never commit `config.json`, `live/`, music, voices or photos: the repository is public.

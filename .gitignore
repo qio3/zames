@@ -2,6 +2,7 @@ node_modules/
 live/
 config.json
 config.json.new
+*.key
 core/venv/
 *.log
 # чужая музыка, звуки и картинки, озвучка и снимки игроков в репозиторий не попадают

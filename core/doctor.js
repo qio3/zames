@@ -1,7 +1,7 @@
 // Проверка готовности: node core/doctor.js [--tv] [--json]
 //   --tv    ещё и поискать телевизор в сети (ничего на нём не открывает)
-//   --json  ответ для программы: {ok, ip, url, model, checks: [{id, state: ok | warn | bad, text, fix}]}
-// Код выхода 0 – играть можно. «warn» игре не мешает: без озвучки идут субтитры, без песен – простая музыка, без модели – заготовки.
+//   --json  ответ для программы: {ok, ip, url, key: есть ли ключ DeepSeek, checks: [{id, state: ok | warn | bad, text, fix}]}
+// Код выхода 0 – играть можно. «warn» игре не мешает: без озвучки идут субтитры, без песен – простая музыка, без ключа DeepSeek – заготовки вместо живых ответов.
 const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process'), E = require('./env.js'), { at, WIN, MAC, exists } = E;
 const args = process.argv.slice(2), JSON_ = args.includes('--json'), cfg = E.readConfig(), PORT = +process.env.PORT || cfg.port || 2027, checks = [];
 const SETUP = WIN ? 'powershell -ExecutionPolicy Bypass -File setup.ps1' : 'bash setup.sh', BREW = WIN ? 'winget install' : 'brew install';
@@ -31,18 +31,17 @@ async function main() {
   if (py) { add('voice-service', miss.length ? 'warn' : 'ok', miss.length ? `Ответы игроков не прочитать вслух, нет: ${miss.join(', ')}` : 'Чтение ответов вслух', SETUP); add('cast', cast.length ? 'warn' : 'ok', cast.length ? 'Нет pychromecast: игра не откроется на телевизоре по Wi-Fi' : 'Вывод на телевизор по Wi-Fi', SETUP); }
   const common = Object.keys(json(at('core/lines.json')));
   for (const n of fs.readdirSync(at('parts')).filter(n => n !== '0' && exists(at('parts', n, 'part.js')))) {
-    const L = json(at('parts', n, 'lines.json')), keys = [...new Set([...common, ...Object.keys(L)])].filter(k => k !== '_voices'), v = keys.flatMap(k => ['ru', 'en'].map(l => at('parts', n, 'voice', `${k}_${l}.mp3`))).filter(has).length, all = keys.length * 2;
-    add('voice-' + n, v >= all ? 'ok' : 'warn', `Часть ${n}: озвучено ${v} из ${all}${v ? '' : ', будут субтитры'}`, `${!py ? 'python' : py.startsWith(at('core')) ? path.relative(E.ROOT, py) : path.basename(py)} core/gen.py ${n}`);
+    const L = json(at('parts', n, 'lines.json')), keys = [...new Set([...common, ...Object.keys(L)])].filter(k => k !== '_voices'), voiced = l => keys.filter(k => has(at('parts', n, 'voice', `${k}_${l}.mp3`))).length, v = voiced('ru'), en = voiced('en'), all = keys.length;
+    add('voice-' + n, v >= all ? 'ok' : 'warn', `Часть ${n}: озвучено ${v} из ${all}${v ? '' : ', будут субтитры'}${en ? `, по-английски ${en}` : ''}`, `${!py ? 'python' : py.startsWith(at('core')) ? path.relative(E.ROOT, py) : path.basename(py)} core/gen.py ${n} --ru`);
     const T = (json(at('parts', n, 'songs.json')).tracks || []).map(t => t.id), m = T.filter(id => has(at('parts', n, 'music', id + '.mp3'))).length; add('music-' + n, m >= T.length ? 'ok' : 'warn', `Часть ${n}: песен ${m} из ${T.length}${m ? '' : ', будет простая музыка'}`, `перенести с другого компьютера (node core/pack.js --share) или положить свои в parts/${n}/music`);
   }
   const fx = exists(at('core/sfx')) ? fs.readdirSync(at('core/sfx')).length : 0; add('sfx', fx ? 'ok' : 'warn', fx ? `Звуки: ${fx}` : 'Звуков нет, будут простые сигналы', 'входят в личный архив: node core/pack.js --share');
 
-  // языковая модель
-  const pick = E.pickModel(cfg), bin = E.findOllama(), t = await E.getJson(E.ollamaUrl() + '/api/tags').catch(() => null);
-  let models = t ? t.models.map(m => m.name) : []; if (!t && bin) models = installed(bin);
+  // чем отвечают герои
+  const key = E.hasKey(), bin = E.findOllama(), t = bin ? await E.getJson(E.ollamaUrl() + '/api/tags').catch(() => null) : null, models = t ? t.models.map(m => m.name) : bin ? installed(bin) : [];
   if (cfg.llm === false) add('llm', 'ok', 'Языковая модель выключена в config.json');
-  else if (!t && !bin) add('llm', 'warn', 'Нет Ollama: герои будут отвечать заготовками', SETUP);
-  else add('llm', models.length ? 'ok' : 'warn', models.length ? `Ollama ${t ? 'работает' : 'установлена'}, модели: ${models.join(', ')}` : `В Ollama нет моделей, для этого компьютера подойдёт ${pick.model}`, SETUP);
+  else add('llm', key ? 'ok' : 'warn', key ? 'Ключ DeepSeek: есть' : `Ключ DeepSeek: нет, герои будут отвечать ${models.length ? 'местной моделью' : 'заготовками'}`, `человеку вставить ключ: при запуске в терминале игра спросит сама, или, когда она запущена, на странице http://127.0.0.1:${PORT}/key`);
+  if (bin) add('ollama', models.length ? 'ok' : 'warn', models.length ? `Запасная модель без интернета: ${models.join(', ')}` : `Ollama есть, а модели нет, для этого компьютера подойдёт ${E.pickModel(cfg).model}`, `${SETUP} --local-llm`);
 
   // телевизор
   if (args.includes('--tv')) {
@@ -50,7 +49,7 @@ async function main() {
     if (!cast.length && py) { const r = spawnSync(py, [at('core/cast.py'), '--list'], { encoding: 'utf8', windowsHide: true, timeout: 40000, env: { ...process.env, PYTHONUTF8: '1' } }), text = (r.stdout || '').trim(); add('tv', r.status === 0 ? 'ok' : 'bad', r.status === 0 ? text.replace(/\s*\n\s*/g, ' ') + (cfg.tvIp ? ` Выбран: ${cfg.tvName || cfg.tvIp}` : '') : 'Телевизора с Chromecast или Android TV не видно', 'включите телевизор, проверьте, что он в той же сети Wi-Fi, не в гостевой; запасной путь – открыть адрес игры с /tv в браузере телевизора'); }
   }
   const ok = !checks.some(c => c.state === 'bad');
-  if (JSON_) console.log(JSON.stringify({ ok, ip, url: ip && `http://${ip}:${PORT}`, os: process.platform, memoryGb: E.memoryGb(), model: pick.model, models, checks }, null, 1));
+  if (JSON_) console.log(JSON.stringify({ ok, ip, url: ip && `http://${ip}:${PORT}`, os: process.platform, key, models, checks }, null, 1));
   else console.log(ok ? `\nИграть можно: node core/start.js ${cfg.tvIp ? '--tv' : '--hdmi'}` : '\nИграть пока нельзя, исправьте отмеченное ✗.');
   process.exit(ok ? 0 : 1);
 }

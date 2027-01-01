@@ -1,7 +1,5 @@
-{
-  "_": "Какую языковую модель ставить. Подходит первая строка, где памяти (ГБ) не больше upTo; null – без ограничения. size – сколько места нужно на диске, ГБ",
-  "models": [
-    { "upTo": 12, "model": "qwen3.5:4b", "size": 4 },
-    { "upTo": null, "model": "gemma4:e4b", "size": 10 }
-  ]
-}
+[
+  { "model": "gemma4:12b", "minGb": 24, "size": 8 },
+  { "model": "gemma4:e4b", "minGb": 12, "size": 10 },
+  { "model": "qwen3.5:4b", "minGb": 0, "size": 4 }
+]

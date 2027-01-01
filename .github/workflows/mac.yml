@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Установка
-        run: bash setup.sh --model qwen3.5:0.8b --parts 4
+        run: bash setup.sh --parts 4
 
       - name: Готовность
         run: |
@@ -54,36 +54,39 @@ jobs:
       - name: Двойной щелчок и обрыв без Ctrl+C
         if: success() || failure()
         run: |
+          echo '{ "llm": false }' > config.json  # в «Терминале» никто не ответит на вопрос про ключ
           open Играть.command
           for _ in $(seq 40); do curl -fs http://127.0.0.1:2027/status && break; sleep 1; done; sleep 8; screencapture -x live/click.png || true
           cat live/run-2027.json; kill -9 "$(node -p 'require("./live/run-2027.json").pid')"; sleep 1
-          node core/start.js --stop; sleep 2
-          if ps -axww -o pid=,command= | grep -E "$PWD/(core/(server|stage|ttsd|start)|live/prof)|ollama serve" | grep -v grep; then echo "остались процессы"; exit 1; fi
+          node core/start.js --stop; sleep 2; rm config.json
+          if ps -axww -o pid=,command= | grep -E "$PWD/(core/(server|stage|ttsd|start)|live/prof)" | grep -v grep; then echo "остались процессы"; exit 1; fi
 
-      - name: Закрыли окно терминала
+      - name: Ключ и закрытие окна терминала
         if: success() || failure()
-        run: core/venv/bin/python3 test/hangup.py
+        run: core/venv/bin/python3 test/term.py
 
       - name: Личный архив
         if: success() || failure()
         run: |
           mkdir -p parts/5/music live/second/core; head -c 5000000 /dev/urandom > parts/5/music/check.mp3
           cp core/env.js core/pack.js core/unpack.js core/models.json live/second/core/
+          echo sk-proverka0000proverka0000 > live/deepseek.key
           SHARE_PORT=2444 node core/pack.js --share > live/share.log & sleep 4; cat live/share.log
           (cd live/second && node core/unpack.js "$(grep -o 'http[^ ]*' ../share.log)")
+          rm live/deepseek.key; if tar -tf live/zames-archive.tar | grep -E 'deepseek|config.json'; then exit 1; fi
           cmp parts/5/music/check.mp3 live/second/parts/5/music/check.mp3; ls live/second/parts/4/voice | wc -l
           rm parts/5/music/check.mp3; wait
 
+      # без интернета: те же запросы, но читает системный голос
       - name: Запасной голос Mac
         if: success() || failure()
         run: |
-          cd core && venv/bin/python3 -c "
-          import voices
-          print(voices.say_voices())
-          for lang, t in (('ru', 'Коза съела салат'), ('en', 'The goat ate the salad')):
-              ok = voices.say(t, lang, f'../live/say-{lang}.wav')
-              print(lang, ok, ok and voices.finish(f'../live/say-{lang}.wav', f'../live/say-{lang}.mp3', voices.imitate(voices.VOICES['goat'][lang], 190)), voices.duration(f'../live/say-{lang}.mp3', 0))
-          "
+          NOEDGE=1 P=2447 core/venv/bin/python3 core/ttsd.py > live/say.log 2>&1 & T=$!; sleep 4
+          ask() { curl -fsG http://127.0.0.1:2447/read --data-urlencode "t=$1" ${2:+-d "v=$2" -d p=4}; echo; }
+          ask 'Коза съела салат' | tee live/r1; ask 'The goat ate the salad' | tee live/r2; ask 'Шлюз закрыт!' ded | tee live/r3; ask 'The airlock is closed!' ded | tee live/r4
+          kill $T; cat live/say.log
+          grep -q '"src": "ru", "url": "/tts' live/r1 && grep -q '"src": "en", "url": "/tts' live/r2 && grep -q '"url": "/tts' live/r3 && grep -q '"src": "en", "url": "/tts' live/r4
+          cp live/voice/*.mp3 live/
 
       - name: Прогон с ботами
         if: success() || failure()
@@ -94,7 +97,7 @@ jobs:
 
       - name: Повторная установка ничего не ломает
         if: success() || failure()
-        run: bash setup.sh --model qwen3.5:0.8b --parts 4
+        run: bash setup.sh --parts 4
 
       - uses: actions/upload-artifact@v4
         if: always()

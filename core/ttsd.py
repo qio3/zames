@@ -1,9 +1,11 @@
 # Голос и перевод для фраз, которых нет заранее: ответы игроков, речь героев. Порт 2031 (переменная P)
 #   GET /read?t=<текст>                         -> {ru, en, src, url, dur}; читает диктор, без обработки
 #   GET /read?t=<текст>&v=<голос>[&p=<часть>]   -> то же голосом из набора: n, f, goat, low, robot и _voices из parts/<часть>/lines.json
+# Язык чтения виден по тексту: есть русские буквы – русский голос, нет – английский. Так же выбирает и запасной голос.
 # url ведёт на mp3 (/tts/… отдаёт сервер игры), null – прочитать не вышло.
 # Голос: Edge (нужен интернет). Запасной: Silero, если есть torch, на Mac – системный say.
-# Перевод: opus-mt, если есть torch и transformers; иначе в обоих языках исходный текст.
+# Перевод: opus-mt, если есть torch и transformers; иначе ru и en одинаковые, переводит игра.
+# NOEDGE=1 – читать только запасным голосом (для проверки).
 import asyncio, hashlib, itertools, os, re, socket, sys, wave
 from concurrent.futures import ThreadPoolExecutor
 sys.stdout.reconfigure(encoding='utf-8', line_buffering=True); sys.stderr.reconfigure(encoding='utf-8'); PORT = int(os.environ.get('P', '2031'))
@@ -63,6 +65,7 @@ async def tts(t, lang, v):  # v – запись из набора голосо�
     key = t + lang + (repr([spec, fx]) if v else ''); f = 'live/voice/' + hashlib.md5(key.encode()).hexdigest()[:14] + '.mp3'; raw = f'{f}.{next(serial)}'  # одинаковые фразы могут прийти разом
     done = lambda how: ('/tts/' + os.path.basename(f), how)
     async def by_edge(timeout):
+        if os.environ.get('NOEDGE'): raise RuntimeError('Edge выключен')
         t0 = loop.time()
         try: await voices.edge(t, spec, raw, timeout)
         except edge_tts.exceptions.NoAudioReceived:  # Edge иногда отвечает пустотой, со второго раза читает

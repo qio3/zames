@@ -4,7 +4,8 @@
 //   --window  обычное окно
 //   --auto    --tv, если в config.json есть tvIp, иначе --hdmi
 //   --stop    остановить запущенную игру
-// Поднимает сервер, голос, языковую модель и сцену. Упавшее поднимается само, Ctrl+C гасит всё. Журналы: live/*.log
+// При первом запуске спросит ключ DeepSeek, без него герои отвечают заготовками.
+// Поднимает сервер, голос и сцену. Упавшее поднимается само, Ctrl+C гасит всё. Журналы: live/*.log
 const fs = require('fs'), { spawn } = require('child_process');
 const E = require('./env.js'), { at, WIN, MAC, sleep, exists } = E;
 
@@ -13,6 +14,8 @@ if (has('--help') || has('-h')) { say(/^(\/\/.*\n)+/.exec(fs.readFileSync(__file
 const odd = args.find(a => !/^\d+$/.test(a) && !['--hdmi', '--tv', '--window', '--auto', '--stop'].includes(a)); if (odd) { say(`Не знаю параметра ${odd}. Подсказка: node core/start.js --help`); process.exit(1); }
 const MODE = ['tv', 'hdmi', 'window'].find(m => has('--' + m)) || (has('--auto') && cfg.tvIp ? 'tv' : 'hdmi'), part = args.find(a => /^\d+$/.test(a));
 const PORT = +process.env.PORT || cfg.port || 2027, TTS = process.env.TTS || cfg.tts || 'http://127.0.0.1:2031', DP = process.env.DP || 9555, HOME = `http://127.0.0.1:${PORT}`;
+// ключ из окружения достаётся только серверу, остальным программам он ни к чему
+const KEYENV = process.env.DEEPSEEK_API_KEY; delete process.env.DEEPSEEK_API_KEY;
 const RUN = at('live', `run-${PORT}.json`), kids = new Map(); let stop = false;
 const status = () => E.getJson(HOME + '/status').catch(() => null);
 
@@ -50,6 +53,7 @@ async function bye(code = 0) {
   for (const [n, k] of kids) if (WIN && n === 'stage' && k.connected) k.send('stop'); else E.killTree(k.pid);
   for (let i = 0; i < 40 && left().length; i++) await sleep(100);
   for (const k of left()) E.killTree(k.pid, 'SIGKILL');
+  if (!WIN) for (const k of all) try { process.kill(-k.pid, 'SIGKILL'); } catch { } // и потомков, которые задержались в группе процесса
   fs.rmSync(RUN, { force: true }); process.exit(code);
 }
 
@@ -60,16 +64,30 @@ function voice() {
   keep('tts', 'Голос', py, [at('core/ttsd.py')], { env: { P: new URL(TTS).port || '80' } });
 }
 
-// ---------- языковая модель
+// ---------- чем отвечают герои: DeepSeek по ключу, без ключа – местная модель, если она установлена, иначе заготовки
+const TTY = process.stdin.isTTY && process.stdout.isTTY, SILENT = cfg.llm === false || process.env.NOLLM; // модель не нужна, про ключ не спрашивать
+// ключ спрашиваем один раз и только у человека в терминале; вместо символов точки
+const askKey = () => new Promise(done => {
+  const I = process.stdin; if (SILENT || E.hasKey() || !TTY) return done();
+  say('Герои отвечают живыми фразами через DeepSeek. Имена и фразы игроков уходят туда, без ключа ничего никуда не отправляется.'); const ask = 'Вставь ключ DeepSeek (Enter – играть без него): '; let v = '';
+  const end = () => { I.setRawMode(false); I.pause(); I.off('data', on); process.stdout.write('\n'); }, on = d => {
+    for (const c of d.replace(/\x1b\[20[01]~/g, '')) {
+      if (c === '\x03') { end(); return process.exit(130); }
+      if (c === '\r' || c === '\n') {
+        const key = v.trim(); v = ''; if (!key) { end(); return done(); }
+        if (/^sk-[\w-]{16,}$/.test(key)) { end(); E.saveKey(key); say('Ключ сохранён в live/deepseek.key, больше не спрошу.'); return done(); }
+        process.stdout.write('\nНа ключ не похоже: он начинается с sk-. Ещё раз.\n' + ask);
+      } else if (c === '\x7f' || c === '\b') { if (v) { v = v.slice(0, -1); process.stdout.write('\b \b'); } } else if (c >= ' ') { v += c; process.stdout.write('•'); }
+    }
+  };
+  process.stdout.write(ask); I.setEncoding('utf8'); I.setRawMode(true); I.resume(); I.on('data', on);
+});
 async function model() {
-  if (cfg.llm === false) return; const url = E.ollamaUrl(), up = () => E.getJson(url + '/api/tags').catch(() => null); let t = await up();
-  if (!t) {
-    const bin = E.findOllama(); if (!bin) return say(`Герои будут отвечать заготовками: нет Ollama. Поставить: ${SETUP}`);
-    const own = bin.startsWith(at('live')) && exists(at('live/ollama/models')) ? { OLLAMA_MODELS: at('live/ollama/models') } : {};
-    keep('ollama', 'Языковая модель', bin, ['serve'], { env: { OLLAMA_HOST: new URL(url).host, OLLAMA_KEEP_ALIVE: '2h', ...own } });
-    for (let i = 0; i < 40 && !t && !stop; i++) { await sleep(500); t = await up(); }
-  }
-  if (t && !t.models.length) say(`Герои будут отвечать заготовками: в Ollama нет ни одной модели. Поставить: ollama pull ${E.pickModel(cfg).model}`);
+  if (SILENT) return; if (E.hasKey() || KEYENV) return;
+  if (!TTY) say(`Герои будут отвечать заготовками. Чтобы отвечали живьём, открой на этом компьютере ${HOME}/key и вставь ключ DeepSeek.`);
+  const url = E.ollamaUrl(), up = () => E.getJson(url + '/api/tags').catch(() => null), bin = E.findOllama(); if (!bin || await up()) return;
+  const own = bin.startsWith(at('live')) && exists(at('live/ollama/models')) ? { OLLAMA_MODELS: at('live/ollama/models') } : {};
+  keep('ollama', 'Местная модель', bin, ['serve'], { env: { OLLAMA_HOST: new URL(url).host, OLLAMA_KEEP_ALIVE: '2h', ...own } });
 }
 
 // ---------- телевизор
@@ -111,10 +129,11 @@ async function main() {
   if (!await sweep()) { say('Игра уже запущена. Остановить: node core/start.js --stop'); return process.exit(1); }
   if (await E.portBusy(PORT)) { const who = E.portOwner(PORT); say(`Порт ${PORT} занят${who ? ` (${who})` : ''}. Закройте эту программу или поменяйте "port" в config.json.`); return process.exit(1); }
 
+  if (!KEYENV) await askKey();
   if (part) fs.writeFileSync(at('live/part.txt'), part);
   if (MAC) { const c = spawn('caffeinate', ['-dims', '-w', String(process.pid)], { stdio: 'ignore' }); c.on('error', () => { }); kids.set('caffeinate', c); } // Mac не уснёт, пока идёт игра
-  const ip = await E.gameIp(cfg), env = { PORT: String(PORT), TTS, ...(ip ? { IP: ip } : {}) };
-  keep('server', 'Сервер игры', process.execPath, [at('core/server.js')], { env }); voice(); model();
+  const ip = await E.gameIp(cfg), env = { PORT: String(PORT), TTS, ...(ip ? { IP: ip } : {}), ...(KEYENV ? { DEEPSEEK_API_KEY: KEYENV } : {}) };
+  keep('server', 'Сервер игры', process.execPath, [at('core/server.js')], { env }); voice();
   let s = null; for (let i = 0; i < 60 && !s && !stop; i++) { await sleep(300); s = await status(); } if (stop) return;
   if (!s) { say(`Сервер не ответил. Журнал live/server.log:\n  ${tail(at('live/server.log'))}`); return bye(1); }
 
@@ -122,6 +141,7 @@ async function main() {
   say(`\nЗамес, часть ${s.part}${head.sub ? `: ${head.sub.ru || head.sub}` : ''}`);
   say(ip ? `Телефоны: http://${ip}:${PORT} (в той же сети Wi-Fi, что и этот компьютер)` : 'Компьютер не в домашней сети: телефоны не подключатся. Подключите Wi-Fi и перезапустите игру.');
   const fw = E.firewall(); if (fw) say(fw.text);
+  model();
   say('Остановить: Ctrl+C\n');
   keep('stage', 'Сцена', process.execPath, [at('core/stage.js'), HOME + '/stage.html', String(DP), '--' + MODE], { ipc: fromStage });
   if (MODE === 'tv') { say('Готовлю картинку для телевизора…'); for (let i = 0; i < 120 && !stop && !(await status())?.stage; i++) await sleep(500); await sleep(2500); if (!stop) television(ip); }

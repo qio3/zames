@@ -1,13 +1,15 @@
-﻿# Установка на Windows: powershell -ExecutionPolicy Bypass -File setup.ps1 [--no-llm] [--no-voice] [--model имя] [--parts "4 5"]
-# Ставит недостающее через winget, библиотеки, озвучку частей, Ollama с моделью по объёму памяти.
+﻿# Установка на Windows: powershell -ExecutionPolicy Bypass -File setup.ps1 [--no-voice] [--en] [--parts "4 5"] [--local-llm [--model имя]]
+# --local-llm – запасной вариант без интернета: Ollama и модель по объёму памяти (4–10 ГБ). Обычно герои отвечают через DeepSeek, ключ спросит игра
+# --en – озвучить диктора и по-английски (вдвое дольше; без этого английский текст идёт субтитрами)
+# Ставит недостающее через winget, библиотеки, озвучку частей.
 # Запускать можно сколько угодно раз: готовое не трогает, недостающее доделывает.
 Set-Location $PSScriptRoot
 [Console]::OutputEncoding = [Text.Encoding]::UTF8; $env:PYTHONUTF8 = '1'
-$llm = $true; $voice = $true; $model = $env:LLM_MODEL; $parts = ''; $bad = @()
+$llm = $false; $voice = $true; $model = $env:LLM_MODEL; $parts = ''; $langs = @('--ru'); $bad = @()
 for ($i = 0; $i -lt $args.Count; $i++) {
   switch -regex ($args[$i]) {
-    '^--?no-?llm$' { $llm = $false } '^--?no-?voice$' { $voice = $false } '^--?model$' { $model = $args[++$i] } '^--?parts$' { $parts = $args[++$i] }
-    default { Write-Host "Не знаю параметра $($args[$i]). Есть: --no-llm --no-voice --model <имя> --parts `"4 5`""; exit 1 }
+    '^--?local-?llm$' { $llm = $true } '^--?no-?voice$' { $voice = $false } '^--?en$' { $langs = @() } '^--?model$' { $model = $args[++$i] } '^--?parts$' { $parts = $args[++$i] }
+    default { Write-Host "Не знаю параметра $($args[$i]). Есть: --no-voice --en --parts `"4 5`" --local-llm --model <имя>"; exit 1 }
   }
 }
 function Write-Step($t) { Write-Host "`n$t" -ForegroundColor Cyan }
@@ -53,11 +55,11 @@ $chrome = Get-Env "findChrome()"; if ($chrome) { Write-Host $chrome } else { Wri
 if ($voice -and $py -and (Test-Cmd ffmpeg)) {
   Write-Step 'Озвучка: по несколько минут на часть, нужен интернет'
   $list = if ($parts) { $parts -split '[ ,]+' } else { (Get-ChildItem parts -Directory).Name | Where-Object { $_ -ne '0' } }
-  foreach ($n in $list) { & $py core/gen.py $n; if ($LASTEXITCODE) { $bad += "озвучка части $n" } }
+  foreach ($n in $list) { & $py core/gen.py $n @langs; if ($LASTEXITCODE) { $bad += "озвучка части $n" } }
 }
 
 if ($llm) {
-  Write-Step 'Языковая модель'
+  Write-Step 'Местная модель'
   $ollama = Get-Env "findOllama()"; if (-not $ollama) { Install-App 'Ollama.Ollama' 'Ollama'; $ollama = Get-Env "findOllama()" }
   if ($ollama) {
     if ($model) { $env:LLM_MODEL = $model }; $model = Get-Env "pickModel().model"; $size = [int](Get-Env "pickModel().size")

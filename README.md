@@ -53,11 +53,26 @@ node core/start.js 4 --window # в обычном окне
 
 ### Голос, песни, модель
 
-- **Озвучка ведущего и героев** делается один раз: `python core/gen.py 4`, её запускает установка. Без неё реплики идут субтитрами.
-- **Ответы игроков вслух** читает `core/ttsd.py`. Перевод их на английский необязателен, для него нужны `torch transformers sentencepiece sacremoses` и модели `Helsinki-NLP/opus-mt-ru-en`, `opus-mt-en-ru`.
+- **Озвучка ведущего и героев** делается один раз, её запускает установка: `python core/gen.py 4 --ru`. Без неё реплики идут субтитрами. Английский текст всегда есть в субтитрах, с `--en` у установки диктор говорит и по-английски.
+- **Ответы игроков вслух** читает `core/ttsd.py`, русские и английские – каждый своим голосом. Нужен интернет, без него на Mac читает системный голос.
 - **Песен и звуков в репозитории нет**, права на них у авторов. Список треков каждой части лежит в `parts/N/songs.json`: положите свои файлы в `parts/N/music/<id>.mp3`. Без файлов играет простая встроенная музыка.
-- **Герои отвечают** с помощью локальной модели через [Ollama](https://ollama.com). Без неё – заготовками.
+- **Герои отвечают** живыми фразами через [DeepSeek](https://platform.deepseek.com). Ключ игра спросит при первом запуске, он хранится только на этом компьютере. Имена и фразы игроков уходят в DeepSeek; без ключа ничего никуда не отправляется, а герои отвечают заготовками. Без интернета их может заменить местная модель: `bash setup.sh --local-llm`.
 - **На другой компьютер** песни, озвучку и сохранения переносит `node core/pack.js --share`.
+
+### In English
+
+One TV, 3–8 phones, no apps to install. The story is in Russian with English subtitles; a player who picks English gets an English phone screen, and answers are read aloud in both languages.
+
+```
+git clone https://github.com/qio3/zames.git && cd zames
+bash setup.sh                  # Mac; on Windows: powershell -ExecutionPolicy Bypass -File setup.ps1
+node core/start.js 4           # full screen on the TV over HDMI, parts 4–7
+node core/start.js 4 --tv      # Android TV or Chromecast over Wi-Fi
+```
+
+On first start the game asks for a [DeepSeek](https://platform.deepseek.com) API key so that the characters can talk. Press Enter to play without it. With a key, names and phrases of the players are sent to DeepSeek; without one nothing leaves your home.
+
+Players: connect to the same Wi-Fi, scan the code on the TV, choose English, take a silly selfie, press the button. The first one in is the host and starts the game. Something is wrong? See the English part of [AGENTS.md](AGENTS.md).
 
 ## Сделать свою часть
 

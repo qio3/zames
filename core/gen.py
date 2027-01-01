@@ -1,4 +1,5 @@
-# Озвучка реплик части: python core/gen.py 4 [5 6 7]   -> parts/4/voice/*.mp3, vo.json, dur.json
+# Озвучка реплик части: python core/gen.py 4 [5 6 7] [--ru]   -> parts/4/voice/*.mp3, vo.json, dur.json
+#   --ru  только русская, вдвое быстрее. Английский текст идёт субтитрами, его длительность в dur.json оценивается по тексту
 # lines.json: {"ключ": ["по-русски", "in English", "голос"], "_voices": {"имя": {"ru": [голос, темп, высота], "en": [...], "fx": "фильтр ffmpeg"}}}
 # Готовое не переделывает: повторный запуск доделывает недостающее и то, где сменились текст или голос.
 import asyncio, hashlib, json, os, shutil, sys
@@ -6,12 +7,14 @@ from concurrent.futures import ThreadPoolExecutor
 import voices
 sys.stdout.reconfigure(encoding='utf-8'); sys.stderr.reconfigure(encoding='utf-8'); os.chdir(voices.ROOT)
 
-def part(n):
+def part(n, langs):
     P = f'parts/{n}'; O = P + '/voice'; os.makedirs(O, exist_ok=True)
     L = {**json.load(open('core/lines.json', encoding='utf-8')), **json.load(open(P + '/lines.json', encoding='utf-8'))}; L.pop('_voices', None); V = voices.part_voices(n)
-    old = voices.read_json(O + '/tags.json'); new = {}; failed = []
+    old = voices.read_json(O + '/tags.json'); new = {}; failed = []; total = len(L) * len(langs)
     text = lambda k, l: L[k][l == 'en']; voice = lambda k: V[L[k][2] if len(L[k]) > 2 else 'n']; file = lambda k, l: f'{O}/{k}_{l}.mp3'
     tag = lambda k, l: hashlib.md5(json.dumps([text(k, l), voice(k)], ensure_ascii=False).encode()).hexdigest()[:10]
+
+    ready = lambda: sum(x.rsplit('_', 1)[1] in langs for x in new)
 
     async def one(k, l, sem):
         f = file(k, l); h = tag(k, l); v = voice(k); err = None
@@ -25,15 +28,19 @@ def part(n):
             if bad: print('FX', k, bad); os.replace(f + '.part', f)
             elif os.path.exists(f + '.part'): os.remove(f + '.part')
             new[f'{k}_{l}'] = h
-            if len(new) % 50 == 0: print(f'часть {n}: {len(new)} из {len(L) * 2}', flush=True)
+            if ready() % 50 == 0: print(f'часть {n}: {ready()} из {total}', flush=True)
 
-    async def every(): sem = asyncio.Semaphore(5); await asyncio.gather(*[one(k, l, sem) for k in L for l in ('ru', 'en')])
+    async def every(): sem = asyncio.Semaphore(5); await asyncio.gather(*[one(k, l, sem) for k in L for l in langs])
+    for k in L:  # английское, которое уже есть: нетронутое остаётся, устаревшее убираем, чтобы не звучал старый текст
+        for l in {'ru', 'en'} - set(langs):
+            if old.get(f'{k}_{l}') == tag(k, l): new[f'{k}_{l}'] = tag(k, l)
+            elif os.path.exists(file(k, l)): os.remove(file(k, l))
     try: asyncio.run(every())
     finally: json.dump(new, open(O + '/tags.json', 'w'))  # прервали – готовое не пропадёт
     length = lambda k: [round(voices.duration(file(k, l)), 2) if os.path.exists(file(k, l)) else max(1.5, len(text(k, l)) / 15) for l in ('ru', 'en')]
     with ThreadPoolExecutor(8) as ex: D = dict(zip(L, ex.map(length, L)))
     json.dump(D, open(O + '/dur.json', 'w')); json.dump({k: v[:2] for k, v in L.items()}, open(O + '/vo.json', 'w', encoding='utf-8'), ensure_ascii=False)
-    print(f'часть {n}: озвучено {len(new)} из {len(L) * 2}', '; самые длинные:', sorted(((d[0], k) for k, d in D.items()), reverse=True)[:4], flush=True); return not failed
+    print(f'часть {n}: озвучено {ready()} из {total}', '; самые длинные:', sorted(((d[0], k) for k, d in D.items()), reverse=True)[:4], flush=True); return not failed
 
 if __name__ == '__main__':
     parts = [a for a in sys.argv[1:] if a.isdigit()]
@@ -42,4 +49,4 @@ if __name__ == '__main__':
         if not shutil.which(p): sys.exit(f'Нет {p}. Поставить: brew install ffmpeg (Windows: winget install Gyan.FFmpeg)')
     try: import edge_tts
     except ImportError: sys.exit('Нет edge-tts. Поставить: pip install edge-tts')
-    ok = [part(n) for n in parts]; sys.exit(0 if all(ok) else 'Часть реплик не озвучена. Проверьте интернет и запустите ещё раз: готовое не переделывается.')
+    langs = ('ru',) if '--ru' in sys.argv else ('ru', 'en'); ok = [part(n, langs) for n in parts]; sys.exit(0 if all(ok) else 'Часть реплик не озвучена. Проверьте интернет и запустите ещё раз: готовое не переделывается.')

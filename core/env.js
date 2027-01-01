@@ -18,6 +18,11 @@ function readConfig() {
   catch (e) { console.log(`config.json не читается (${e.message}). Беру настройки по умолчанию.`); return {}; }
 }
 
+// ---------- ключ DeepSeek: герои отвечают через него. Само значение здесь не читаем и нигде не печатаем, только есть или нет
+const KEY = at('live/deepseek.key');
+const hasKey = () => { if (process.env.DEEPSEEK_API_KEY) return true; try { return fs.statSync(KEY).size > 10; } catch { return false; } };
+function saveKey(v) { fs.mkdirSync(path.dirname(KEY), { recursive: true }); fs.writeFileSync(KEY, v, { mode: 0o600 }); fs.chmodSync(KEY, 0o600); }
+
 // ---------- поиск программ
 function which(name) {
   if (!name) return null;
@@ -48,15 +53,16 @@ const pyMissing = (py, mods) => py ? mods.filter(m => out(py, ['-c', `import imp
 const findOllama = () => which('ollama') || first([MAC && '/Applications/Ollama.app/Contents/Resources/ollama', MAC && path.join(os.homedir(), 'Applications/Ollama.app/Contents/Resources/ollama'), WIN && process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Programs/Ollama/ollama.exe'), at('live/ollama', WIN ? 'ollama.exe' : 'ollama'), at('live/ollama/bin/ollama')]);
 const ollamaUrl = () => { const h = process.env.OLLAMA_HOST || '127.0.0.1:11434', u = new URL(/^https?:/.test(h) ? h : 'http://' + h); return `http://${u.hostname === '0.0.0.0' ? '127.0.0.1' : u.hostname}:${u.port || 11434}`; };
 
-// память для модели, ГБ: на Mac она общая с видеокартой, на ПК считается память видеокарты NVIDIA, если она есть
+// Сколько памяти есть под модель, ГБ. На Mac она общая: в ней живут и система, и игра, и модель. На ПК модель занимает видеокарту почти целиком,
+// поэтому её память считается за две. Без видеокарты NVIDIA – 0, самая маленькая модель
 function memoryGb() {
-  if (!MAC) { const v = out(which('nvidia-smi') || 'nvidia-smi', ['--query-gpu=memory.total', '--format=csv,noheader,nounits']); if (v) return Math.round(parseInt(v, 10) / 1024); }
-  return Math.round(os.totalmem() / 2 ** 30);
+  if (MAC) return Math.round(os.totalmem() / 2 ** 30);
+  const v = out(which('nvidia-smi') || 'nvidia-smi', ['--query-gpu=memory.total', '--format=csv,noheader,nounits']); return v ? Math.round(parseInt(v, 10) / 1024) * 2 : 0;
 }
+// core/models.json: от лучшей к худшей, minGb – от скольких ГБ памяти ставить, size – сколько места на диске. Игра берёт первую установленную из этого списка
 function pickModel(cfg = readConfig()) {
-  const own = process.env.LLM_MODEL || (cfg.llm && cfg.llm.model), list = JSON.parse(fs.readFileSync(at('core/models.json'), 'utf8')).models;
-  if (own) return list.find(m => m.model === own) || { model: own, size: 2 };
-  const gb = memoryGb(); return list.find(m => m.upTo == null || gb <= m.upTo);
+  const own = process.env.LLM_MODEL || (cfg.llm && cfg.llm.model), list = JSON.parse(fs.readFileSync(at('core/models.json'), 'utf8')), gb = memoryGb();
+  return own ? list.find(m => m.model === own) || { model: own, size: 2 } : list.find(m => gb >= m.minGb) || list[list.length - 1];
 }
 
 // ---------- сеть
@@ -112,4 +118,4 @@ function macSound() {
   return { now: L.find(d => d.now) || null, screens: L.filter(d => d.screen) };
 }
 
-module.exports = { ROOT, at, WIN, MAC, CONFIG, LAN_HINT, exists, sleep, readConfig, which, out, findChrome, findPython, pyMissing, findOllama, ollamaUrl, memoryGb, pickModel, lanIps, gameIp, getJson, portBusy, portOwner, lanDenied, firewall, alive, cmdline, killTree, macScreens, macSound };
+module.exports = { ROOT, at, WIN, MAC, CONFIG, KEY, hasKey, saveKey, LAN_HINT, exists, sleep, readConfig, which, out, findChrome, findPython, pyMissing, findOllama, ollamaUrl, memoryGb, pickModel, lanIps, gameIp, getJson, portBusy, portOwner, lanDenied, firewall, alive, cmdline, killTree, macScreens, macSound };

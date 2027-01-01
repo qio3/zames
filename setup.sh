@@ -1,13 +1,15 @@
 #!/bin/bash
-# Установка на Mac: bash setup.sh [--no-llm] [--no-voice] [--model <имя>] [--parts "4 5"]
-# Ставит недостающее без sudo: Node.js, ffmpeg, Python, библиотеки, озвучку частей, Ollama с моделью по объёму памяти.
+# Установка на Mac: bash setup.sh [--no-voice] [--en] [--parts "4 5"] [--local-llm [--model <имя>]]
+# --local-llm – запасной вариант без интернета: Ollama и модель по объёму памяти (4–10 ГБ). Обычно герои отвечают через DeepSeek, ключ спросит игра
+# --en – озвучить диктора и по-английски (вдвое дольше; без этого английский текст идёт субтитрами)
+# Ставит недостающее без sudo: Node.js, ffmpeg, Python, библиотеки, озвучку частей.
 # Запускать можно сколько угодно раз: готовое не трогает, недостающее доделывает.
 cd "$(dirname "$0")" || exit 1
-LLM=1; VOICE=1; MODEL="${LLM_MODEL:-}"; PARTS=""; BAD=()
+LLM=0; VOICE=1; LANGS=--ru; MODEL="${LLM_MODEL:-}"; PARTS=""; BAD=()
 while [ $# -gt 0 ]; do
   case "$1" in
-    --no-llm) LLM=0;; --no-voice) VOICE=0;; --model) MODEL="$2"; shift;; --parts) PARTS="$2"; shift;;
-    *) echo "Не знаю параметра $1. Есть: --no-llm --no-voice --model <имя> --parts \"4 5\""; exit 1;;
+    --local-llm) LLM=1;; --no-voice) VOICE=0;; --en) LANGS="";; --model) MODEL="$2"; shift;; --parts) PARTS="$2"; shift;;
+    *) echo "Не знаю параметра $1. Есть: --no-voice --en --parts \"4 5\" --local-llm --model <имя>"; exit 1;;
   esac; shift
 done
 [ "$(uname)" = Darwin ] || { echo "Это установка для Mac. На Windows: powershell -ExecutionPolicy Bypass -File setup.ps1"; exit 1; }
@@ -57,11 +59,11 @@ if [ -n "$CHROME" ]; then echo "$CHROME"; else echo "Chrome не найден. �
 
 if [ $VOICE = 1 ] && py_ok core/venv/bin/python3 && have ffmpeg; then
   step "Озвучка: по несколько минут на часть, нужен интернет"
-  for n in ${PARTS:-$(ls parts | grep -vx 0)}; do core/venv/bin/python3 core/gen.py "$n" || BAD+=("озвучка части $n"); done
+  for n in ${PARTS:-$(ls parts | grep -vx 0)}; do core/venv/bin/python3 core/gen.py "$n" $LANGS || BAD+=("озвучка части $n"); done
 fi
 
 if [ $LLM = 1 ]; then
-  step "Языковая модель"
+  step "Местная модель"
   ollama_bin() { node -p 'require("./core/env.js").findOllama()||""'; }
   OLLAMA="$(ollama_bin)"; [ -n "$OLLAMA" ] || { brew_get ollama; OLLAMA="$(ollama_bin)"; }
   if [ -n "$OLLAMA" ]; then
