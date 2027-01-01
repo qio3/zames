@@ -1,0 +1,405 @@
+[
+ {
+  "img": "memes/q_harold.jpg",
+  "q": {
+   "ru": "Гарольд загуглил сам себя. Где он внезапно нашёл свои фото?",
+   "en": "Harold googled himself. Where did his face turn up?"
+  },
+  "a": [
+   {
+    "ru": "В рекламе зубных протезов",
+    "en": "In a denture ad"
+   },
+   {
+    "ru": "На сайте больницы – в роли врача",
+    "en": "On a hospital website, as a doctor"
+   },
+   {
+    "ru": "В розыске Интерпола",
+    "en": "On an Interpol wanted list"
+   },
+   {
+    "ru": "На банке венгерского паштета",
+    "en": "On a tin of Hungarian pâté"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Андраш Арато – инженер-электрик из Венгрии, а фотограф нашёл его по снимкам из отпуска.",
+   "en": "András Arató is a Hungarian electrical engineer; a photographer spotted him in his holiday snaps."
+  },
+  "src": "https://en.wikipedia.org/wiki/Hide_the_Pain_Harold"
+ },
+ {
+  "img": "memes/q_success.jpg",
+  "q": {
+   "ru": "Что «Успешный малыш» собирался сделать с песком в кулаке?",
+   "en": "What was Success Kid about to do with that fistful of sand?"
+  },
+  "a": [
+   {
+    "ru": "Бросить в старшую сестру",
+    "en": "Throw it at his big sister"
+   },
+   {
+    "ru": "Отнести домой коту",
+    "en": "Take it home for the cat"
+   },
+   {
+    "ru": "Засыпать мамин фотоаппарат",
+    "en": "Bury Mum’s camera"
+   },
+   {
+    "ru": "Съесть его",
+    "en": "Eat it"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Мама сфотографировала Сэма, когда тот пытался есть песок.",
+   "en": "His mum took the photo while little Sam was trying to eat sand."
+  },
+  "src": "https://en.wikipedia.org/wiki/Success_Kid"
+ },
+ {
+  "img": "memes/q_grumpy.jpg",
+  "q": {
+   "ru": "Как на самом деле звали Сердитую кошку?",
+   "en": "What was Grumpy Cat’s real name?"
+  },
+  "a": [
+   {
+    "ru": "Соус Тардар",
+    "en": "Tardar Sauce"
+   },
+   {
+    "ru": "Мадам Нет",
+    "en": "Madame No"
+   },
+   {
+    "ru": "Понедельник",
+    "en": "Monday"
+   },
+   {
+    "ru": "Принцесса Пироженка",
+    "en": "Princess Cupcake"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "Она не злилась: такое лицо у неё из-за неправильного прикуса и карликовости.",
+   "en": "She wasn’t angry: an underbite and feline dwarfism gave her that face."
+  },
+  "src": "https://en.wikipedia.org/wiki/Grumpy_Cat"
+ },
+ {
+  "img": "memes/q_chloe.jpg",
+  "q": {
+   "ru": "Какой новостью родители «порадовали» Хлою за секунду до этого взгляда?",
+   "en": "What “great news” had Chloe just heard when she pulled this face?"
+  },
+  "a": [
+   {
+    "ru": "У неё будет братик",
+    "en": "She’s getting a baby brother"
+   },
+   {
+    "ru": "На ужин брокколи",
+    "en": "It’s broccoli for dinner"
+   },
+   {
+    "ru": "Они едут в Диснейленд",
+    "en": "They’re going to Disneyland"
+   },
+   {
+    "ru": "Они едут к стоматологу",
+    "en": "They’re off to the dentist"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Кадр из видео 2013 года, а в 2021-м его продали как NFT за 25 эфиров.",
+   "en": "It’s from a 2013 video, and in 2021 the image sold as an NFT for 25 Ethereum."
+  },
+  "src": "https://en.wikipedia.org/wiki/Side_Eyeing_Chloe"
+ },
+ {
+  "img": "memes/q_brian.jpg",
+  "q": {
+   "ru": "Что сделал директор школы, увидев это фото Невезучего Брайана?",
+   "en": "What did the principal do about this Bad Luck Brian school photo?"
+  },
+  "a": [
+   {
+    "ru": "Повесил на доску почёта",
+    "en": "Put it on the wall of fame"
+   },
+   {
+    "ru": "Заставил переснять",
+    "en": "Made him retake it"
+   },
+   {
+    "ru": "Вызвал родителей",
+    "en": "Called his parents"
+   },
+   {
+    "ru": "Попросил автограф",
+    "en": "Asked for an autograph"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Кайл нарочно натёр лицо свитером до красноты, а в 2021-м продал NFT мема примерно за 36 000 долларов.",
+   "en": "Kyle rubbed his face red with a sweater on purpose, then sold the meme as an NFT for about $36,000 in 2021."
+  },
+  "src": "https://en.wikipedia.org/wiki/Bad_Luck_Brian"
+ },
+ {
+  "img": "memes/q_nyan.jpg",
+  "q": {
+   "ru": "За сколько в 2021 году продали NFT с этим котом-печенькой?",
+   "en": "How much did an NFT of this Pop-Tart cat sell for in 2021?"
+  },
+  "a": [
+   {
+    "ru": "За 58 долларов и пачку печенья",
+    "en": "$58 and a box of Pop-Tarts"
+   },
+   {
+    "ru": "Примерно за 5 900 долларов",
+    "en": "About $5,900"
+   },
+   {
+    "ru": "Примерно за 59 000 долларов",
+    "en": "About $59,000"
+   },
+   {
+    "ru": "Примерно за 587 000 долларов",
+    "en": "About $587,000"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Кота придумали на стриме в пользу Красного Креста: один зритель попросил кота, другой – печенье Pop-Tart.",
+   "en": "He was born on a Red Cross charity stream: one viewer asked for a cat, another for a Pop-Tart."
+  },
+  "src": "https://en.wikipedia.org/wiki/Nyan_Cat"
+ },
+ {
+  "img": "memes/q_woman_cat.jpg",
+  "q": {
+   "ru": "Как кот Смадж оказался за столом с таким лицом?",
+   "en": "How did Smudge the cat end up at the table with that face?"
+  },
+  "a": [
+   {
+    "ru": "Занял стул отошедшего гостя",
+    "en": "He stole a guest’s chair"
+   },
+   {
+    "ru": "Снимался в рекламе салата",
+    "en": "He was shooting a salad ad"
+   },
+   {
+    "ru": "Отмечал свой день рождения",
+    "en": "It was his birthday dinner"
+   },
+   {
+    "ru": "Ждал ветеринара",
+    "en": "He was waiting for the vet"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "Гость встал из-за стола, кот тут же занял его место – и увидел перед собой салат.",
+   "en": "A guest got up, Smudge took the seat at once and found himself facing a salad."
+  },
+  "src": "https://en.wikipedia.org/wiki/Woman_yelling_at_a_cat"
+ },
+ {
+  "img": "memes/q_keyboard_cat.jpg",
+  "q": {
+   "ru": "В каком году сняли этого кота-пианиста?",
+   "en": "What year was this piano-playing cat filmed?"
+  },
+  "a": [
+   {
+    "ru": "2007",
+    "en": "2007"
+   },
+   {
+    "ru": "1996",
+    "en": "1996"
+   },
+   {
+    "ru": "1984",
+    "en": "1984"
+   },
+   {
+    "ru": "2012",
+    "en": "2012"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Кота звали Фэтсо, а его лапами за кадром двигал хозяин.",
+   "en": "His name was Fatso, and his owner was working the paws off-camera."
+  },
+  "src": "https://en.wikipedia.org/wiki/Keyboard_Cat"
+ },
+ {
+  "img": "memes/q_drama.jpg",
+  "q": {
+   "ru": "Весь мир зовёт его «драматичный бурундук». А кто это на самом деле?",
+   "en": "The internet calls him Dramatic Chipmunk. What is he really?"
+  },
+  "a": [
+   {
+    "ru": "Хомяк",
+    "en": "A hamster"
+   },
+   {
+    "ru": "Сурикат",
+    "en": "A meerkat"
+   },
+   {
+    "ru": "Всё-таки бурундук",
+    "en": "An actual chipmunk"
+   },
+   {
+    "ru": "Луговая собачка",
+    "en": "A prairie dog"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Пятисекундный ролик – кусочек японского телешоу с девичьей поп-группой.",
+   "en": "The five-second clip comes from a Japanese TV show featuring a girl group."
+  },
+  "src": "https://en.wikipedia.org/wiki/Dramatic_Chipmunk"
+ },
+ {
+  "img": "memes/q_doge.jpg",
+  "q": {
+   "ru": "За сколько в 2021 году купили NFT с этой собакой?",
+   "en": "How much did someone pay for an NFT of this dog in 2021?"
+  },
+  "a": [
+   {
+    "ru": "4 тысячи долларов",
+    "en": "$4,000"
+   },
+   {
+    "ru": "4 миллиона долларов",
+    "en": "$4 million"
+   },
+   {
+    "ru": "40 тысяч долларов",
+    "en": "$40,000"
+   },
+   {
+    "ru": "400 тысяч долларов",
+    "en": "$400,000"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "NFT купило объединение PleasrDAO.",
+   "en": "The buyer was a collective called PleasrDAO."
+  },
+  "src": "https://en.wikipedia.org/wiki/Doge_(meme)"
+ },
+ {
+  "img": "memes/q_selfie.jpg",
+  "q": {
+   "ru": "Чем прославился этот макак после своего селфи?",
+   "en": "What did this macaque become famous for after taking a selfie?"
+  },
+  "a": [
+   {
+    "ru": "Судился с фотографом",
+    "en": "Suing the photographer"
+   },
+   {
+    "ru": "Сбежал с фотоаппаратом",
+    "en": "Running off with the camera"
+   },
+   {
+    "ru": "Стал лицом Instagram",
+    "en": "Becoming the face of Instagram"
+   },
+   {
+    "ru": "Выиграл фотоконкурс",
+    "en": "Winning a photo contest"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "Иск от имени макака подала PETA, и суд встал не на его сторону.",
+   "en": "PETA sued on the monkey’s behalf, and the court ruled against them."
+  },
+  "src": "https://en.wikipedia.org/wiki/Monkey_selfie_copyright_dispute"
+ },
+ {
+  "img": "memes/q_moodeng.jpg",
+  "q": {
+   "ru": "Что значит имя тайской звезды Му Денг?",
+   "en": "What does the name of Thai superstar Moo Deng mean?"
+  },
+  "a": [
+   {
+    "ru": "Мокрая картошка",
+    "en": "Wet potato"
+   },
+   {
+    "ru": "Маленький будда",
+    "en": "Little Buddha"
+   },
+   {
+    "ru": "Прыгучая свинка",
+    "en": "Bouncy pig"
+   },
+   {
+    "ru": "Не трогай меня",
+    "en": "Don’t touch me"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Имя выбрали голосованием, в нём участвовало больше 20 000 человек.",
+   "en": "The name was picked in a public poll with over 20,000 voters."
+  },
+  "src": "https://en.wikipedia.org/wiki/Moo_Deng"
+ },
+ {
+  "img": "memes/q_salt.jpg",
+  "q": {
+   "ru": "Какой счёт за ужин в британском ресторане Солт Бэя прогремел в 2021-м?",
+   "en": "What bill from Salt Bae’s UK restaurant made the news in 2021?"
+  },
+  "a": [
+   {
+    "ru": "370 фунтов, соль отдельно",
+    "en": "£370, salt not included"
+   },
+   {
+    "ru": "37 000 фунтов",
+    "en": "£37,000"
+   },
+   {
+    "ru": "3 700 фунтов",
+    "en": "£3,700"
+   },
+   {
+    "ru": "0 фунтов, он всех угостил",
+    "en": "£0, it was on him"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Нусрет Гёкче бросил школу лет в 11–12 и пошёл в ученики к мяснику.",
+   "en": "Nusret Gökçe left school at 11 or 12 to become a butcher’s apprentice."
+  },
+  "src": "https://en.wikipedia.org/wiki/Salt_Bae"
+ }
+]

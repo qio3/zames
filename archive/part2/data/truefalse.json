@@ -1,0 +1,170 @@
+[
+ {
+  "s": {
+   "ru": "Житель Флориды закинул живого аллигатора в окно выдачи фастфуда",
+   "en": "Florida man throws live alligator through fast-food drive-thru window"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, ресторан Wendy's, 2015 год. Родители объяснили: хотел разыграть друга.",
+   "en": "True: a Wendy's, 2015. His parents said it was a prank on a friend who worked there."
+  },
+  "src": "https://www.nbcnews.com/news/us-news/assault-deadly-alligator-n514616"
+ },
+ {
+  "s": {
+   "ru": "Житель Флориды подал в суд на попугая, выдавшего его пароль от Netflix",
+   "en": "Florida man sues his parrot for revealing his Netflix password"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Придумано! Попугай ни в чём не виноват.",
+   "en": "Made up! The parrot is innocent."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Енот вломился в винный магазин, напился и уснул в туалете",
+   "en": "Raccoon breaks into liquor store, gets drunk and passes out in the bathroom"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, штат Вирджиния, ноябрь 2025. Енот проспался, и его отпустили на волю.",
+   "en": "True: Virginia, November 2025. The raccoon slept it off and was released."
+  },
+  "src": "https://www.cbsnews.com/news/drunken-raccoon-virginia-liquor-store-bathroom-floor"
+ },
+ {
+  "s": {
+   "ru": "Итальянский городок штрафует туристов, которые ломают спагетти перед варкой",
+   "en": "Italian town fines tourists who snap spaghetti before boiling it"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Придумано! Но многие итальянцы такой закон поддержали бы.",
+   "en": "Made up! Though plenty of Italians would vote for it."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Полиция остановила машину: на пассажирском месте ехал огромный бык",
+   "en": "Police stop a car with a huge bull riding in the passenger seat"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, Небраска, 2023 год. Быка зовут Хауди Дуди, водитель отделался предупреждением.",
+   "en": "True: Nebraska, 2023. The bull is called Howdy Doody, and the driver got off with a warning."
+  },
+  "src": "https://www.cbsnews.com/news/howdy-doody-bull-nebraska-lee-meyer"
+ },
+ {
+  "s": {
+   "ru": "Мужчина за минуту разбил головой 46 сидений от унитаза",
+   "en": "Man breaks 46 toilet seats with his head in one minute"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, рекорд Гиннесса 2007 года, Кевин Шелли. Сиденья были деревянные.",
+   "en": "True: a 2007 Guinness World Record by Kevin Shelley. The seats were wooden."
+  },
+  "src": "https://www.guinnessworldrecords.com/world-records/speed/most-toilet-seats-broken-by-the-head-in-one-minute"
+ },
+ {
+  "s": {
+   "ru": "В Париже голубей обязали носить светоотражающие жилеты после заката",
+   "en": "Paris orders pigeons to wear reflective vests after dark"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Придумано! Голуби по-прежнему гуляют без жилетов.",
+   "en": "Made up! The pigeons remain vest-free."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Голландская корова сдала на права с третьей попытки",
+   "en": "Dutch cow passes driving test on third attempt"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Придумано! Параллельная парковка коровам не даётся.",
+   "en": "Made up! Cows are hopeless at parallel parking."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Воры вынесли из канадского стратегического запаса тысячи тонн кленового сиропа",
+   "en": "Thieves steal thousands of tonnes of maple syrup from Canada's strategic reserve"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, 2011–2012 годы, почти 3000 тонн. И да, у Канады есть стратегический запас сиропа.",
+   "en": "True: 2011–2012, nearly 3,000 tonnes. And yes, Canada has a strategic syrup reserve."
+  },
+  "src": "https://en.wikipedia.org/wiki/Great_Canadian_Maple_Syrup_Heist"
+ },
+ {
+  "s": {
+   "ru": "В Финляндии мужьям, пробежавшим трассу с женой на спине, дают пиво по весу жены",
+   "en": "Finnish race pays husbands who carry their wives in beer: the wife's weight of it"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, чемпионат мира по переноске жён: 253,5 метра с препятствиями.",
+   "en": "True: the Wife Carrying World Championship, a 253.5-metre obstacle course."
+  },
+  "src": "https://www.ksl.com/article/46588727"
+ },
+ {
+  "s": {
+   "ru": "Бразилец проиграл в шахматы своей собаке и требует реванша через суд",
+   "en": "Brazilian man loses chess game to his dog, goes to court for a rematch"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Придумано! Собака от комментариев отказалась.",
+   "en": "Made up! The dog declined to comment."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Медведь по кличке Рюкзак победил в голосовании за самого толстого медведя 2026 года",
+   "en": "Bear named Backpack wins 2026 public vote for the fattest bear"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, Fat Bear Week на Аляске: 103 344 голоса против 98 253 у соперника.",
+   "en": "True: Fat Bear Week in Alaska. Backpack won by 103,344 votes to 98,253."
+  },
+  "src": "https://www.lbc.co.uk/article/weird-news-2026-sausage-smugglers-vaping-squirrels-5HjdpzS_2/"
+ },
+ {
+  "s": {
+   "ru": "Шведский отель нанял лося администратором: гости в восторге, ключи съедены",
+   "en": "Swedish hotel hires moose as receptionist: guests delighted, keys eaten"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Придумано! Лоси пока без работы.",
+   "en": "Made up! The moose is still job hunting."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Канадский гусь угнал воздушный шар и два часа летал над Торонто",
+   "en": "Canadian goose hijacks hot-air balloon, circles Toronto for two hours"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Придумано! Хотя от канадских гусей можно ждать чего угодно.",
+   "en": "Made up! Though with Canada geese you never know."
+  },
+  "src": null
+ }
+]

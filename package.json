@@ -1,0 +1,1 @@
+{ "name": "zames", "version": "1.0.0", "description": "Party games for a TV and phones: 3D mini-games, secret roles, drawings and voice", "private": true, "scripts": { "start": "node core/server.js" }, "dependencies": { "qrcode": "^1.5.4", "three": "^0.188.0", "ws": "^8.23.4" } }

@@ -1,0 +1,13 @@
+{
+  "_": "Скопируй в config.json и поправь под себя. Все поля необязательные",
+  "port": 2027,
+  "ip": null,
+  "tvIp": "192.168.1.50",
+  "python": "python",
+  "ttsPython": "python",
+  "tree": {
+    "host": "garland.local",
+    "ca": "C:/path/to/ca.pem",
+    "lamps": 300
+  }
+}

@@ -1,0 +1,263 @@
+{
+ "lists": {
+  "lobby": [
+   "l1",
+   "l2",
+   "l3",
+   "a3"
+  ],
+  "act": [
+   "a1",
+   "a2",
+   "a3",
+   "a5",
+   "a6",
+   "a8"
+  ],
+  "fun": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "a9",
+   "a8",
+   "e2"
+  ],
+  "calm": [
+   "c1",
+   "c2",
+   "c3",
+   "c4"
+  ],
+  "dark": [
+   "d1",
+   "d2"
+  ],
+  "meet": [
+   "m1",
+   "m2",
+   "d1"
+  ],
+  "boss": [
+   "b1",
+   "b2",
+   "b3"
+  ],
+  "cut": [
+   "k1",
+   "c1"
+  ],
+  "end": [
+   "l1",
+   "e1",
+   "a1"
+  ],
+  "cut_intro": [
+   "k1"
+  ],
+  "cut_oxygen": [
+   "k2"
+  ],
+  "cut_core": [
+   "d1"
+  ],
+  "cut_final": [
+   "c1"
+  ],
+  "win": [
+   "l1"
+  ],
+  "mimics": [
+   "m1"
+  ],
+  "sleep": [
+   "c2"
+  ],
+  "mini_couriers": [
+   "a1",
+   "l3"
+  ],
+  "mini_panel": [
+   "a5",
+   "a4"
+  ],
+  "mini_planets": [
+   "b4",
+   "a7"
+  ],
+  "mini_crowd": [
+   "m2",
+   "m1"
+  ],
+  "mini_weld": [
+   "e1",
+   "a6"
+  ],
+  "mini_billiard": [
+   "f5",
+   "a2"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "l1",
+   "n": "Земляне Трава у дома оригинал 1983"
+  },
+  {
+   "id": "l2",
+   "n": "a-ha Take On Me lyrics"
+  },
+  {
+   "id": "l3",
+   "n": "David Bowie Starman official audio"
+  },
+  {
+   "id": "a1",
+   "n": "Electric Light Orchestra Mr Blue Sky lyrics"
+  },
+  {
+   "id": "a2",
+   "n": "Eiffel 65 Blue Da Ba Dee radio edit"
+  },
+  {
+   "id": "a3",
+   "n": "Saja Boys Soda Pop lyrics"
+  },
+  {
+   "id": "a4",
+   "n": "BEARWOLF Godzilla"
+  },
+  {
+   "id": "a5",
+   "n": "ALBLAK 52 +7(952)812 аудио"
+  },
+  {
+   "id": "a6",
+   "n": "Lady Gaga Abracadabra lyrics"
+  },
+  {
+   "id": "a7",
+   "n": "Carol of the Bells synthwave version"
+  },
+  {
+   "id": "f1",
+   "n": "Blue Swede Hooked on a Feeling official audio"
+  },
+  {
+   "id": "f2",
+   "n": "Redbone Come and Get Your Love audio"
+  },
+  {
+   "id": "f3",
+   "n": "Paul McCartney Wonderful Christmastime"
+  },
+  {
+   "id": "f4",
+   "n": "ВИА Пламя Снег кружится летает"
+  },
+  {
+   "id": "f5",
+   "n": "Boney M Nightflight to Venus disco space"
+  },
+  {
+   "id": "c1",
+   "n": "Hans Zimmer Cornfield Chase Interstellar soundtrack"
+  },
+  {
+   "id": "c2",
+   "n": "Minecraft Sweden piano"
+  },
+  {
+   "id": "c3",
+   "n": "Ludovico Einaudi Nuvole Bianche short"
+  },
+  {
+   "id": "d1",
+   "n": "Stranger Things main theme Kyle Dixon Michael Stein"
+  },
+  {
+   "id": "d2",
+   "n": "Interstellar Mountains theme"
+  },
+  {
+   "id": "m1",
+   "n": "Among Us theme remix"
+  },
+  {
+   "id": "m2",
+   "n": "Mission Impossible theme original"
+  },
+  {
+   "id": "b1",
+   "n": "Carpenter Brut Turbo Killer audio"
+  },
+  {
+   "id": "b2",
+   "n": "Kordhell Murder In My Mind phonk"
+  },
+  {
+   "id": "b3",
+   "n": "MONTAGEM XONADA phonk"
+  },
+  {
+   "id": "k1",
+   "n": "Also sprach Zarathustra 2001 Space Odyssey opening"
+  },
+  {
+   "id": "k2",
+   "n": "Strauss Blue Danube waltz short"
+  },
+  {
+   "id": "e1",
+   "n": "Final Countdown Europe lyrics"
+  },
+  {
+   "id": "e2",
+   "n": "Три белых коня песня из фильма Чародеи"
+  },
+  {
+   "id": "a8",
+   "n": "Дмитриенко Шелк песня 2025"
+  },
+  {
+   "id": "a9",
+   "n": "Bad Bunny DtMF letra"
+  },
+  {
+   "id": "b4",
+   "n": "The Weeknd Blinding Lights synthwave instrumental"
+  },
+  {
+   "id": "c4",
+   "n": "Space Song Beach House instrumental"
+  }
+ ],
+ "sfx": {
+  "bruh": [
+   "bruh",
+   "nukak",
+   "vsmysle"
+  ],
+  "ohno": [
+   "ohno",
+   "potracheno"
+  ],
+  "airhorn": [
+   "airhorn",
+   "gol"
+  ],
+  "wow": [
+   "wow",
+   "auf",
+   "eshkere"
+  ],
+  "trombone": [
+   "trombone",
+   "fiasko"
+  ],
+  "applause": [
+   "applause",
+   "krasava"
+  ]
+ }
+}

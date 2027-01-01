@@ -1,0 +1,15 @@
+node_modules/
+live/
+config.json
+*.log
+# чужая музыка, звуки и картинки, озвучка и снимки игроков в репозиторий не попадают
+parts/*/music/
+parts/*/voice/
+parts/*/sfx/
+core/sfx/
+core/ai/
+faces/
+art/
+test/out/
+test/*.jpg
+__pycache__/

@@ -1,0 +1,482 @@
+{
+"hello": [
+"Третья часть! Коза теперь за нас. Сканируйте код, и погнали.",
+"Part three! The goat is on our side now. Scan the code and let's go.",
+"s"
+],
+"pro_1": [
+"Рождество. Тепло, вкусно, все свои. Даже козу простили.",
+"Christmas. Warm, tasty, only friends. Even the goat was forgiven.",
+"s"
+],
+"pro_2": [
+"Но никто не спросил, на кого она работала.",
+"But nobody asked who she was working for.",
+"s"
+],
+"pro_3": [
+"Я просто стажёр! Настоящий шеф вон там!",
+"I was just an intern! The real boss is over there!",
+"g"
+],
+"pro_4": [
+"Рождество отменяется, сосунки! Санта мой. И ёлку я выключил.",
+"Christmas is cancelled, suckers! Santa is mine. And I killed your tree.",
+"k"
+],
+"pro_5": [
+"Колокол, красный нос и звезда! Соберём всё, и ёлка поджарит ему задницу!",
+"The bell, the red nose and the star! Get all three, and the tree will fry his ass!",
+"g"
+],
+"pro_6": [
+"Он украл праздник. Вы украдёте его обратно.",
+"He stole Christmas. You will steal it back.",
+"s"
+],
+"item_1": [
+"Колокол наш! Треть ёлки снова горит.",
+"The bell is ours! One third of the tree is back.",
+"g"
+],
+"item_2": [
+"Красный нос Рудольфа! Не спрашивайте, где он был.",
+"Rudolph's red nose! Do not ask where it has been.",
+"g"
+],
+"item_3": [
+"Звезда! Ёлка заряжена. Рогатому конец.",
+"The star! The tree is loaded. The horned one is finished.",
+"g"
+],
+"cave_1": [
+"Далеко зашли. Жаль, что один из вас уже продался мне.",
+"You came far. Too bad one of you already works for me.",
+"k"
+],
+"cave_2": [
+"За сколько? За сколько продался?!",
+"How much? How much did you get?!",
+"g"
+],
+"cave_3": [
+"За мешок мандаринов.",
+"One bag of tangerines.",
+"k"
+],
+"kr_1": [
+"Логово Крампуса. Пахнет углём и чужими мандаринами.",
+"The lair of Krampus. It smells of coal and stolen tangerines.",
+"s"
+],
+"kr_2": [
+"Ну и рожи. Сейчас я вас упакую и подарю друг другу.",
+"What ugly faces. I will gift-wrap you and give you to each other.",
+"k"
+],
+"kr_3": [
+"Ребята, я с вами. Но сзади. Морально.",
+"Guys, I am with you. From behind. Morally.",
+"g"
+],
+"fin_1": [
+"Меня… просто ни разу не позвали на Новый год.",
+"Nobody… ever invited me to the party.",
+"k"
+],
+"fin_2": [
+"Неловкая пауза.",
+"Awkward silence.",
+"s"
+],
+"fin_3": [
+"Ладно, рогатый. Садись. Салат режь.",
+"Fine, horny. Sit down. Cut the salad.",
+"g"
+],
+"fin_4": [
+"С Новым годом, засранцы! И с Рождеством!",
+"Happy New Year, you little shits! And Merry Christmas!",
+"s"
+],
+"lose_1": [
+"Победил… а радости нет. Меня просто ни разу не звали на Новый год.",
+"I won… but no joy. Nobody ever invited me to the party.",
+"k"
+],
+"t_curve": [
+"Война гирлянд! Две кнопки: налево и направо. Врезался в гирлянду – сгорел.",
+"Garland wars! Two buttons: left and right. Hit a garland and you burn.",
+"s"
+],
+"t_chimney": [
+"Дымоходный снайпер! Тяни пальцем назад, как рогатку, и отпускай.",
+"Chimney sniper! Pull back like a slingshot and let go.",
+"s"
+],
+"t_pong": [
+"Снежный понг! Води пальцем влево и вправо, защищай свою стену.",
+"Snow pong! Slide your finger left and right and defend your wall.",
+"s"
+],
+"t_run": [
+"Оленьи бега! Свайп вверх – прыжок, свайп вниз – пригнись.",
+"Reindeer run! Swipe up to jump, swipe down to duck.",
+"s"
+],
+"t_stack": [
+"Башня подарков! Одна кнопка. Роняй точно на башню.",
+"Gift tower! One button. Drop it right on the tower.",
+"s"
+],
+"t_crank": [
+"Взбей гоголь-моголь! Крути пальцем по кругу. Крампус смотрит – замри!",
+"Whip the eggnog! Spin your finger. When Krampus looks, freeze!",
+"s"
+],
+"t_steal": [
+"Укради уродца! Хватай с конвейера, тащи на базу. И воруй у соседей.",
+"Steal a freak! Grab one from the belt, bring it home. And rob your neighbors.",
+"g"
+],
+"t_raid": [
+"Ограбление склада! Тащите добро в сани. Крампус ходит рядом. Тихо!",
+"The warehouse heist! Carry loot to the sleigh. Krampus is around. Quiet!",
+"s"
+],
+"t_boss": [
+"Последний бой! Уворачивайтесь, кидайте, а по команде крутите и заряжайте ёлку!",
+"The final fight! Dodge, throw, and when I say so, spin to charge the tree!",
+"s"
+],
+"t_duel": [
+"Дуэль языков! Две фразы, допиши обе. Остальные решат, кто смешнее.",
+"War of words! Finish two phrases. The others decide who is funnier.",
+"s"
+],
+"t_caption": [
+"Рождественский позор! Придумай подпись. Я зачитаю.",
+"Christmas shame! Write a caption. I will read it aloud.",
+"s"
+],
+"t_phone": [
+"Испорченный телефон! Напиши, нарисуй, угадай. Художники, простите нас.",
+"Broken telephone! Write, draw, guess. Artists, forgive us.",
+"s"
+],
+"t_mug": [
+"Нарисуйте морду Крампуса! Лучший рисунок станет его настоящим лицом.",
+"Draw the face of Krampus! The best drawing becomes his real face.",
+"g"
+],
+"t_wrote": [
+"Кто это написал? Отвечай честно. Или красиво ври.",
+"Who wrote this? Answer honestly. Or lie beautifully.",
+"s"
+],
+"t_story": [
+"Каждый пишет свой кусок вслепую. Потом я это зачитаю. Мне страшно.",
+"Everyone writes one piece blindly. Then I read it all. I am scared.",
+"s"
+],
+"sc_0": [
+"Посмотрим, кто сегодня не зря пил.",
+"Let's see who was drinking for a reason.",
+"s"
+],
+"sc_1": [
+"Таблица позора. И немножко славы.",
+"The table of shame. And a little glory.",
+"s"
+],
+"sc_2": [
+"Не толкайтесь. Дно большое, места хватит всем.",
+"No pushing. There is plenty of room at the bottom.",
+"g"
+],
+"sc_3": [
+"Кто последний, тот моет посуду.",
+"The last one washes the dishes.",
+"g"
+],
+"choice": [
+"Развилка! Решайте голосованием.",
+"A crossroads! Vote.",
+"g"
+],
+"ch_0": [
+"Фабрика! Там скользко и падают коробки.",
+"The factory! Slippery, and boxes are falling.",
+"g"
+],
+"ch_1": [
+"Бар! Я так и знала.",
+"The bar! I knew it.",
+"g"
+],
+"traitor": [
+"Возьмите телефоны и никому не показывайте. Один из вас работает на Крампуса.",
+"Take your phones and show nobody. One of you works for Krampus.",
+"s"
+],
+"tvote": [
+"Пора найти крысу. Обсуждайте, орите, голосуйте.",
+"Time to find the rat. Discuss, shout, vote.",
+"s"
+],
+"drum": [
+"Предатель – это…",
+"The traitor is…",
+"s"
+],
+"caught": [
+"Попался, крысёныш!",
+"Got you, little rat!",
+"g"
+],
+"free": [
+"Вы посадили невиновного. Позорище.",
+"You blamed the innocent. What a shame.",
+"g"
+],
+"read": [
+"Зачитываю. Держитесь.",
+"Reading aloud. Brace yourselves.",
+"s"
+],
+"vote": [
+"Голосуйте!",
+"Vote!",
+"s"
+],
+"draw": [
+"Рисуйте! Время идёт.",
+"Draw! The clock is ticking.",
+"s"
+],
+"mugwin": [
+"Красавец! С таким лицом он и выйдет.",
+"Gorgeous! He will wear this face.",
+"g"
+],
+"sab": [
+"Диверсия! Среди нас крыса!",
+"Sabotage! There is a rat among us!",
+"g"
+],
+"charge": [
+"Все крутите! Заряжайте ёлку!",
+"Everybody spin! Charge the tree!",
+"g"
+],
+"boom": [
+"Огонь!",
+"Fire!",
+"s"
+],
+"podium": [
+"Рождество спасено! Поздравьте чемпиона и налейте козе.",
+"Christmas is saved! Cheer for the champion and pour the goat a drink.",
+"s"
+],
+"duel_0": [
+"Санта больше к нам не приходит, потому что…",
+"Santa stopped visiting us because…",
+"s"
+],
+"duel_1": [
+"Худшее, что можно найти под ёлкой: …",
+"The worst thing to find under the tree: …",
+"s"
+],
+"duel_2": [
+"Нос у Рудольфа красный, потому что…",
+"Rudolph's nose is red because…",
+"s"
+],
+"duel_3": [
+"Эльфы объявили забастовку и требуют…",
+"The elves are on strike and demand…",
+"s"
+],
+"duel_4": [
+"Новый закон: в полночь запрещено…",
+"New law: at midnight it is forbidden to…",
+"s"
+],
+"duel_5": [
+"Снеговик ожил и первым делом…",
+"The snowman came alive and immediately…",
+"s"
+],
+"duel_6": [
+"В новогоднем салате нашли…",
+"Someone found this in the Christmas salad: …",
+"s"
+],
+"duel_7": [
+"Поднимаю бокал за…",
+"I raise my glass to…",
+"s"
+],
+"duel_8": [
+"Бабушка связала мне свитер, а на нём…",
+"Grandma knitted me a sweater, and on it…",
+"s"
+],
+"duel_9": [
+"Санта застрял в дымоходе и орёт: …",
+"Santa is stuck in the chimney, screaming: …",
+"s"
+],
+"duel_10": [
+"Рождественский фильм только для взрослых называется…",
+"The adults-only Christmas movie is called…",
+"s"
+],
+"duel_11": [
+"Санта, я хорошо себя вёл, кроме того раза, когда…",
+"Santa, I was good, except that time when…",
+"s"
+],
+"duel_12": [
+"Худшая идея для новогоднего корпоратива: …",
+"The worst idea for an office Christmas party: …",
+"s"
+],
+"duel_13": [
+"Летом Крампус подрабатывает…",
+"In summer Krampus works as…",
+"s"
+],
+"duel_14": [
+"Обещание, которое я нарушу уже к утру: …",
+"The resolution I will break by morning: …",
+"s"
+],
+"duel_15": [
+"Гости засиделись. Чтобы они ушли, я…",
+"The guests will not leave, so I…",
+"s"
+],
+"duel_16": [
+"Секретный ингредиент глинтвейна: …",
+"The secret ingredient of mulled wine: …",
+"s"
+],
+"duel_17": [
+"Если бы ёлка умела говорить, она бы сказала: …",
+"If the Christmas tree could talk, it would say: …",
+"s"
+],
+"duel_18": [
+"Последние слова рождественского гуся: …",
+"Last words of the Christmas goose: …",
+"s"
+],
+"duel_19": [
+"Санта выложил сторис с подписью: …",
+"Santa posted a story with the caption: …",
+"s"
+],
+"duel_20": [
+"В январе эльфы тайком…",
+"In January the elves secretly…",
+"s"
+],
+"duel_21": [
+"Десятого оленя Санты зовут кто? И что он умеет?",
+"Santa's tenth reindeer is called… and he can…",
+"s"
+],
+"duel_22": [
+"В этом году все наконец перестанут…",
+"This year everybody will finally stop…",
+"s"
+],
+"duel_23": [
+"Мандарины на самом деле…",
+"Tangerines are actually…",
+"s"
+],
+"st_a_0": [
+"Дорогой Санта! Весь год я вёл себя…",
+"Dear Santa! All year I behaved…",
+"s"
+],
+"st_a_1": [
+"Моё главное достижение:",
+"My greatest achievement:",
+"s"
+],
+"st_a_2": [
+"Но есть проблема. Мой сосед…",
+"But there is a problem. My neighbor…",
+"s"
+],
+"st_a_3": [
+"Поэтому подари мне…",
+"So please bring me…",
+"s"
+],
+"st_a_4": [
+"Под ёлкой я оставил тебе…",
+"Under the tree I left you…",
+"s"
+],
+"st_a_5": [
+"А если не придёшь, я…",
+"And if you do not come, I will…",
+"s"
+],
+"st_a_6": [
+"Целую, твой…",
+"With love, your…",
+"s"
+],
+"st_a_7": [
+"Постскриптум. Коза всё видела.",
+"P. S. The goat saw everything.",
+"s"
+],
+"st_b_0": [
+"Срочные новости с Северного полюса! Этой ночью Санта…",
+"Breaking news from the North Pole! Last night Santa…",
+"s"
+],
+"st_b_1": [
+"Очевидец эльф кричал:",
+"An elf witness was screaming:",
+"s"
+],
+"st_b_2": [
+"Полиция нашла на месте…",
+"The police found at the scene…",
+"s"
+],
+"st_b_3": [
+"Олени в этот момент…",
+"Meanwhile the reindeer…",
+"s"
+],
+"st_b_4": [
+"Миссис Клаус прокомментировала:",
+"Mrs. Claus commented:",
+"s"
+],
+"st_b_5": [
+"Учёные советуют всем…",
+"Scientists advise everyone…",
+"s"
+],
+"st_b_6": [
+"И о погоде. Завтра ожидается…",
+"And the weather. Tomorrow expect…",
+"s"
+],
+"st_b_7": [
+"Это были новости. Берегите печень.",
+"That was the news. Take care of your liver.",
+"s"
+]
+}

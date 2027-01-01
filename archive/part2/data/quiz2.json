@@ -1,0 +1,482 @@
+[
+ {
+  "q": {
+   "ru": "Испанцы встречают Новый год с 12 виноградинами. Как их положено есть?",
+   "en": "Spaniards greet the New Year with 12 grapes. How are you supposed to eat them?"
+  },
+  "a": [
+   {
+    "ru": "Все сразу, не жуя",
+    "en": "All at once, no chewing"
+   },
+   {
+    "ru": "По одной на каждый удар часов",
+    "en": "One per stroke of the clock"
+   },
+   {
+    "ru": "Стоя на одной ноге",
+    "en": "Standing on one leg"
+   },
+   {
+    "ru": "Из рук соседа слева",
+    "en": "From your left neighbour's hand"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Двенадцать ударов – двенадцать виноградин. Успел прожевать – год будет удачным.",
+   "en": "Twelve strokes, twelve grapes. Keep up with the clock and you get a lucky year."
+  },
+  "src": "https://en.wikipedia.org/wiki/Twelve_Grapes"
+ },
+ {
+  "q": {
+   "ru": "Кого каталонцы прячут в углу рождественского вертепа?",
+   "en": "Who do Catalans hide in the corner of their nativity scene?"
+  },
+  "a": [
+   {
+    "ru": "Спящего пастуха с бутылкой",
+    "en": "A sleeping shepherd with a bottle"
+   },
+   {
+    "ru": "Кота, ворующего рыбу",
+    "en": "A cat stealing a fish"
+   },
+   {
+    "ru": "Мужика, который присел по-большому",
+    "en": "A man taking a poo"
+   },
+   {
+    "ru": "Налогового инспектора",
+    "en": "A tax inspector"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Его зовут Каганер, и сидит он там как минимум с XVIII века. Считается, что он удобряет землю.",
+   "en": "He's called the Caganer and has been squatting there since at least the 18th century. He is said to fertilise the soil."
+  },
+  "src": "https://en.wikipedia.org/wiki/Caganer"
+ },
+ {
+  "q": {
+   "ru": "Шотландия, Новый год. Какой первый гость после полуночи принесёт в дом удачу?",
+   "en": "Scotland, New Year. Which first guest after midnight brings the house luck?"
+  },
+  "a": [
+   {
+    "ru": "Высокий брюнет с куском угля",
+    "en": "A tall dark man with a lump of coal"
+   },
+   {
+    "ru": "Рыжая женщина с овцой",
+    "en": "A red-haired woman with a sheep"
+   },
+   {
+    "ru": "Лысый сосед с волынкой",
+    "en": "A bald neighbour with bagpipes"
+   },
+   {
+    "ru": "Любой, кто пришёл без штанов",
+    "en": "Anyone who turns up without trousers"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "Обычай называется first-footing. Кроме угля можно принести виски – так даже надёжнее.",
+   "en": "It's called first-footing. Whisky is also a traditional gift, and arguably a safer bet than coal."
+  },
+  "src": "https://en.wikipedia.org/wiki/First-foot"
+ },
+ {
+  "q": {
+   "ru": "Ведьма Бефана приносит итальянским детям подарки. Что она, говорят, делает перед уходом?",
+   "en": "Befana the witch brings gifts to Italian children. What is she said to do before leaving?"
+  },
+  "a": [
+   {
+    "ru": "Съедает всю пасту",
+    "en": "Eats all the pasta"
+   },
+   {
+    "ru": "Ругает родителей",
+    "en": "Tells the parents off"
+   },
+   {
+    "ru": "Красит кота в чёрный",
+    "en": "Dyes the cat black"
+   },
+   {
+    "ru": "Подметает пол",
+    "en": "Sweeps the floor"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Метла у неё не только для полётов. А непослушным детям достаётся уголь, сейчас чаще сахарный.",
+   "en": "The broom isn't just for flying. Naughty kids get coal, though these days it's usually black candy."
+  },
+  "src": "https://en.wikipedia.org/wiki/Befana"
+ },
+ {
+  "q": {
+   "ru": "В Альпах со святым Николаем ходит рогатый Крампус. За что он отвечает?",
+   "en": "In the Alps, horned Krampus walks around with St Nicholas. What is his job?"
+  },
+  "a": [
+   {
+    "ru": "Проверяет дымоходы",
+    "en": "Checks the chimneys"
+   },
+   {
+    "ru": "Гоняет непослушных детей розгами",
+    "en": "Swats naughty kids with birch rods"
+   },
+   {
+    "ru": "Несёт сани, когда устал олень",
+    "en": "Carries the sleigh when reindeer tire"
+   },
+   {
+    "ru": "Пробует печенье на яд",
+    "en": "Tests the cookies for poison"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Николай раздаёт подарки, Крампус – воспитывает. Добрый и злой полицейский, только в мехах.",
+   "en": "Nicholas hands out gifts, Krampus handles discipline. Good cop, bad cop, but with fur."
+  },
+  "src": "https://www.nationalgeographic.com/history/article/131217-krampus-christmas-santa-devil"
+ },
+ {
+  "q": {
+   "ru": "На чём жители Каракаса по традиции едут на рождественскую мессу?",
+   "en": "How do people in Caracas traditionally get to Christmas mass?"
+  },
+  "a": [
+   {
+    "ru": "На осликах",
+    "en": "On donkeys"
+   },
+   {
+    "ru": "На надувных лодках",
+    "en": "In inflatable boats"
+   },
+   {
+    "ru": "На роликах",
+    "en": "On roller skates"
+   },
+   {
+    "ru": "В тележках из супермаркета",
+    "en": "In shopping trolleys"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Улицы ради этого перекрывают. А дети привязывали к пальцу ноги верёвку и свешивали её в окно – вместо будильника.",
+   "en": "Streets are closed for it. Kids tied a string to a toe and hung it out of the window, so skaters could tug them awake."
+  },
+  "src": "https://www.latinpost.com/articles/4882/20131217/christmas-latin-christmas-caracas-venezuela-venezuela-misas-de-aguinaldo-roller-skating-on-christmas.htm"
+ },
+ {
+  "q": {
+   "ru": "Что по закону нельзя делать в Швейцарии с морской свинкой?",
+   "en": "What is it illegal to do with a guinea pig in Switzerland?"
+  },
+  "a": [
+   {
+    "ru": "Держать её одну, без компании",
+    "en": "Keep just one, with no company"
+   },
+   {
+    "ru": "Возить её в поезде",
+    "en": "Take it on a train"
+   },
+   {
+    "ru": "Называть её Хайди",
+    "en": "Name it Heidi"
+   },
+   {
+    "ru": "Кормить её шоколадом по воскресеньям",
+    "en": "Feed it chocolate on Sundays"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "Свинки – животные общительные, одиночество для них жестокость. Есть даже прокат свинок-компаньонов.",
+   "en": "Guinea pigs are social, so loneliness counts as cruelty. There is even a rent-a-guinea-pig service."
+  },
+  "src": "https://www.mentalfloss.com/animals/pets/its-illegal-own-single-guinea-pig-switzerland"
+ },
+ {
+  "q": {
+   "ru": "Генерал-майор норвежской Королевской гвардии сэр Нильс Олав – кто он?",
+   "en": "Major General Sir Nils Olav of the Norwegian King's Guard is actually…"
+  },
+  "a": [
+   {
+    "ru": "Лось",
+    "en": "A moose"
+   },
+   {
+    "ru": "Памятник",
+    "en": "A statue"
+   },
+   {
+    "ru": "Робот",
+    "en": "A robot"
+   },
+   {
+    "ru": "Пингвин",
+    "en": "A penguin"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Он живёт в зоопарке Эдинбурга, посвящён в рыцари и повышен до генерал-майора в 2023 году.",
+   "en": "He lives at Edinburgh Zoo, has a knighthood and was promoted to Major General in 2023."
+  },
+  "src": "https://guinnessworldrecords.com/news/2023/10/worlds-highest-ranking-penguin-sir-nils-olav-promoted-to-major-general-759192"
+ },
+ {
+  "q": {
+   "ru": "Чем вомбат отличается от всех остальных животных на планете?",
+   "en": "What makes the wombat different from every other animal on the planet?"
+  },
+  "a": [
+   {
+    "ru": "Чихает ушами",
+    "en": "It sneezes through its ears"
+   },
+   {
+    "ru": "Какает кубиками",
+    "en": "Its poo is cube-shaped"
+   },
+   {
+    "ru": "Спит на голове",
+    "en": "It sleeps on its head"
+   },
+   {
+    "ru": "Мурлычет задом наперёд",
+    "en": "It purrs backwards"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "До сотни кубиков за ночь. Ими вомбат метит территорию, а кубик, в отличие от шарика, не укатится.",
+   "en": "Up to 100 cubes a night. Wombats mark territory with them, and unlike a ball, a cube won't roll away."
+  },
+  "src": "https://www.smithsonianmag.com/smart-news/why-wombats-make-cube-shaped-poos-180970847/"
+ },
+ {
+  "q": {
+   "ru": "В Исландии 13 Дедов Морозов-хулиганов. Кого из этих мы выдумали?",
+   "en": "Iceland has 13 mischievous Santas, the Yule Lads. Which one did we make up?"
+  },
+  "a": [
+   {
+    "ru": "Похититель сосисок",
+    "en": "Sausage-Swiper"
+   },
+   {
+    "ru": "Хлопатель дверями",
+    "en": "Door-Slammer"
+   },
+   {
+    "ru": "Прятальщик тапок",
+    "en": "Slipper-Hider"
+   },
+   {
+    "ru": "Облизыватель ложек",
+    "en": "Spoon-Licker"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Остальные трое настоящие. Ещё есть тот, кто подглядывает в окна, и тот, кто нюхает двери.",
+   "en": "The other three are real. There's also a Window-Peeper and a Door-Sniffer."
+  },
+  "src": "https://www.mentalfloss.com/culture/folklore-mythology/iceland-yule-lads"
+ },
+ {
+  "q": {
+   "ru": "Из чего 23 декабря вырезают скульптуры на конкурсе в мексиканской Оахаке?",
+   "en": "What do people in Oaxaca, Mexico, carve into sculptures every 23 December?"
+  },
+  "a": [
+   {
+    "ru": "Из редиски",
+    "en": "Radishes"
+   },
+   {
+    "ru": "Из мыла",
+    "en": "Soap"
+   },
+   {
+    "ru": "Из сыра",
+    "en": "Cheese"
+   },
+   {
+    "ru": "Из старых покрышек",
+    "en": "Old tyres"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "«Ночь редиски» проводят с 1897 года. Любоваться надо быстро: через несколько часов шедевры вянут.",
+   "en": "The Night of the Radishes has run since 1897. Look fast: the masterpieces wilt within hours."
+  },
+  "src": "https://en.wikipedia.org/wiki/Night_of_the_Radishes"
+ },
+ {
+  "q": {
+   "ru": "Зачем колумбийцы в новогоднюю ночь бегают вокруг квартала с чемоданом?",
+   "en": "Why do Colombians run around the block with a suitcase on New Year's Eve?"
+  },
+  "a": [
+   {
+    "ru": "Чтобы сбежать от родственников",
+    "en": "To escape the relatives"
+   },
+   {
+    "ru": "Чтобы похудеть к лету",
+    "en": "To get beach-ready"
+   },
+   {
+    "ru": "Чтобы запутать злых духов",
+    "en": "To confuse evil spirits"
+   },
+   {
+    "ru": "Чтобы весь год путешествовать",
+    "en": "To travel a lot in the new year"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Чемодан чаще всего пустой: главное – намерение. Заодно и разминка после ужина.",
+   "en": "The suitcase is often empty: it's the intention that counts. Plus it burns off dinner."
+  },
+  "src": "https://www.westernunion.com/blog/en/colombia-new-year-traditions/"
+ },
+ {
+  "q": {
+   "ru": "Шнобелевка-2026: что учёные закопали в землю больше чем в 25 странах?",
+   "en": "Ig Nobel Prize 2026: what did scientists bury in the ground in over 25 countries?"
+  },
+  "a": [
+   {
+    "ru": "Тысячу будильников",
+    "en": "1,000 alarm clocks"
+   },
+   {
+    "ru": "Тысячу пар трусов",
+    "en": "1,000 pairs of underwear"
+   },
+   {
+    "ru": "Тысячу пицц",
+    "en": "1,000 pizzas"
+   },
+   {
+    "ru": "Тысячу паролей от вайфая",
+    "en": "1,000 Wi-Fi passwords"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Так проверяли здоровье почвы: чем быстрее микробы съедят трусы, тем земля живее.",
+   "en": "It was a soil health test: the faster the microbes eat the underwear, the livelier the soil."
+  },
+  "src": "https://www.pbs.org/newshour/science/scientists-studying-cockroach-milk-nose-blowing-win-2026-ig-nobel-prizes-for-quirky-science"
+ },
+ {
+  "q": {
+   "ru": "Ноябрь 2026, аэропорт Лимы. Что нашли в носках в багаже пассажиров?",
+   "en": "November 2026, Lima airport. What was found inside socks in passengers' luggage?"
+  },
+  "a": [
+   {
+    "ru": "40 килограммов сыра",
+    "en": "40 kilos of cheese"
+   },
+   {
+    "ru": "Живого пингвина",
+    "en": "A live penguin"
+   },
+   {
+    "ru": "Больше 3000 тарантулов",
+    "en": "More than 3,000 tarantulas"
+   },
+   {
+    "ru": "Ещё 3000 носков",
+    "en": "3,000 more socks"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Багаж летел в Германию. Теперь вы дважды подумаете, прежде чем трогать чужие носки.",
+   "en": "The bags were bound for Germany. You may now think twice before touching anyone's socks."
+  },
+  "src": "https://news.mongabay.com/short-article/2026/11/peruvian-authorities-seize-more-than-3000-tarantulas-from-suspected-european-traffickers/"
+ },
+ {
+  "q": {
+   "ru": "Рекорд Гиннесса 2026 года: в чём американец Дэвид Раш пробежал полумарафон?",
+   "en": "Guinness record 2026: what did American David Rush wear to run a half marathon?"
+  },
+  "a": [
+   {
+    "ru": "В 125 футболках сразу",
+    "en": "125 T-shirts at once"
+   },
+   {
+    "ru": "В костюме холодильника",
+    "en": "A fridge costume"
+   },
+   {
+    "ru": "В ластах",
+    "en": "Flippers"
+   },
+   {
+    "ru": "В рыцарских доспехах",
+    "en": "A suit of armour"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "В том же году он разбил 56 виниловых пластинок за 30 секунд. Тоже рекорд.",
+   "en": "The same year he smashed 56 vinyl records in 30 seconds. Also a record."
+  },
+  "src": "https://www.guinnessworldrecords.com/news/2026/12/best-world-records-of-2026-from-huge-chocolate-sculpture-to-woman-with-the-longest-hair"
+ },
+ {
+  "q": {
+   "ru": "Что шведы всей страной смотрят по телевизору в сочельник в 15:00?",
+   "en": "What does all of Sweden watch on TV at 3 pm on Christmas Eve?"
+  },
+  "a": [
+   {
+    "ru": "Как сохнет краска",
+    "en": "Paint drying"
+   },
+   {
+    "ru": "Чемпионат по сборке мебели",
+    "en": "A furniture assembly contest"
+   },
+   {
+    "ru": "Прогноз погоды на весь год",
+    "en": "The weather forecast for the year"
+   },
+   {
+    "ru": "Мультики про Дональда Дака",
+    "en": "Donald Duck cartoons"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Одну и ту же программу 1958 года показывают уже больше 60 лет. Ужин планируют вокруг неё.",
+   "en": "The same 1958 special has been shown for over 60 years. Families plan dinner around it."
+  },
+  "src": "https://www.atlasobscura.com/articles/sweden-christmas-donald-duck-television"
+ }
+]
