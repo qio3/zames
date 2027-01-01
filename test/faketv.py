@@ -30,8 +30,8 @@ def serve(s):
 if '--mdns' in sys.argv:
     from zeroconf import ServiceInfo, Zeroconf
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.connect(('1.1.1.1', 9)); ip = s.getsockname()[0]; s.close(); zc = Zeroconf(); T = '_googlecast._tcp.local.'
-    for name, model, port in (('Проверочный телевизор', 'Smart TV Pro', PORT), ('Кухня', 'Google Nest Hub', PORT + 1)):
-        u = uuid.uuid5(uuid.NAMESPACE_DNS, model); zc.register_service(ServiceInfo(T, f'{model.replace(" ", "-")}-{u.hex}.{T}', port, addresses=[socket.inet_aton(ip)], properties={'id': u.hex, 'md': model, 'fn': name, 'ca': '4101', 've': '05'}, server=f'{u}.local.'))
+    for name, model in (('Кухня', 'Google Nest Hub'), ('Проверочный телевизор', 'Smart TV Pro')):
+        u = uuid.uuid5(uuid.NAMESPACE_DNS, model); zc.register_service(ServiceInfo(T, f'{model.replace(" ", "-")}-{u.hex}.{T}', PORT, addresses=[socket.inet_aton(ip)], properties={'id': u.hex, 'md': model, 'fn': name, 'ca': '4101', 've': '05'}, server=f'{u}.local.'))
 d = tempfile.mkdtemp(); k, c = os.path.join(d, 'k.pem'), os.path.join(d, 'c.pem'); cnf = os.path.join(d, 'o.cnf'); open(cnf, 'w').write('[req]\ndistinguished_name=dn\n[dn]\n')
 subprocess.run(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', k, '-out', c, '-days', '2', '-subj', '/CN=tv', '-config', cnf], check=True, capture_output=True)
 ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); ctx.load_cert_chain(c, k); L = socket.socket(); L.bind(('0.0.0.0' if '--mdns' in sys.argv else '127.0.0.1', PORT)); L.listen(); print('READY')

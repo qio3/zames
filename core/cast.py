@@ -4,15 +4,16 @@
 # Телевизор находится сам, выбор запоминается в config.json (tvIp, tvName). Адрес можно вписать и руками.
 # Окружение: TV_IP – только этот адрес, без поиска (можно с портом); TV_WAIT – сколько секунд искать, 0 – не искать
 # Код выхода: 0 – открыто, 2 – телевизора не видно, 3 – телевизор не отвечает, 4 – не хватает pychromecast
-import errno, json, os, socket, sys, time
+import errno, json, logging, os, socket, sys, time
 sys.stdout.reconfigure(encoding='utf-8', line_buffering=True)
 try:
-    import pychromecast
+    import pychromecast, pychromecast.dial
     from pychromecast.controllers.dashcast import DashCastController
     from pychromecast.discovery import CastBrowser, SimpleCastListener
 except ImportError as e:
     print('Нет pychromecast:', e, '\nПоставить: bash setup.sh (Windows: setup.ps1)'); sys.exit(4)
 
+logging.disable(logging.CRITICAL)  # свои сообщения понятнее
 CONFIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'config.json')
 LAN_HINT = '''macOS не пускает программу в домашнюю сеть. «Системные настройки» → «Конфиденциальность и безопасность» → «Локальная сеть»:
 включите программу, из которой запущена игра, и перезапустите её. Из «Терминала» (Играть.command) разрешение не нужно.'''
@@ -44,7 +45,8 @@ def search(seconds):
     import zeroconf
     try: zc = zeroconf.Zeroconf()
     except OSError as e: print('Поиск не запустился:', e); return []
-    b = CastBrowser(SimpleCastListener(), zc); b.start_discovery(); time.sleep(seconds); found = list(b.devices.values()); b.stop_discovery()
+    b = CastBrowser(SimpleCastListener(), zc); b.start_discovery(); time.sleep(seconds); found = list(b.devices.values())
+    found = [pychromecast.dial.get_cast_type(d, zc, 4) if d.cast_type is None else d for d in found]; b.stop_discovery()  # незнакомую модель спрашиваем, есть ли у неё экран
     return sorted((d for d in found if rank(d) >= 0), key=lambda d: (-rank(d), d.friendly_name or ''))
 
 def show(found, chosen=None):

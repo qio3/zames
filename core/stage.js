@@ -24,7 +24,8 @@ const FLAGS = [
   '--autoplay-policy=no-user-gesture-required', '--auto-accept-this-tab-capture',
   // не засыпать в фоне
   '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows',
-  '--disable-features=WebRtcHideLocalIpsWithMdns,CalculateNativeWinOcclusion,GlobalMediaControls,Translate',
+  // MediaRouter ищет Chromecast и из-за этого macOS поверх игры спрашивает доступ к локальной сети
+  '--disable-features=WebRtcHideLocalIpsWithMdns,CalculateNativeWinOcclusion,GlobalMediaControls,Translate,MediaRouter,DialMediaRouteProvider',
   ...(MAC ? ['--use-mock-keychain'] : []), // иначе новый профиль спросит доступ к связке ключей
   ...(SEEN ? ['--window-size=1280,720', '--app=' + URL_] : ['--headless=new', '--window-size=1920,1080', URL_]),
   ...(process.env.CHROME_FLAGS || '').split(/\s+(?=--)/).filter(Boolean),
@@ -39,6 +40,12 @@ async function killOld() {
   const pids = []; try { pids.push(+fs.readFileSync(PIDF, 'utf8')); } catch { } try { pids.push(+fs.readlinkSync(path.join(PROF, 'SingletonLock')).split('-').pop()); } catch { }
   for (const pid of new Set(pids)) if (pid && alive(pid) && cmdline(pid).includes(PROF)) { killTree(pid, 'SIGKILL'); await sleep(500); }
   fs.rmSync(PIDF, { force: true });
+}
+
+// без подсказки «Перевести страницу?» поверх игры: флагом она больше не выключается
+function prefs() {
+  const f = path.join(PROF, 'Default/Preferences'); let p = {}; try { p = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { }
+  if (p.translate?.enabled === false) return; p.translate = { ...p.translate, enabled: false }; fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(p));
 }
 
 // ---------- управление вкладкой через протокол отладки
@@ -103,7 +110,7 @@ async function screenMode(P) {
 
 // ---------- запуск
 async function go() {
-  await killOld(); if (stop) return; const bin = findChrome(cfg); if (!bin) { console.log('Chrome не найден'); process.exit(3); }
+  await killOld(); if (stop) return; prefs(); const bin = findChrome(cfg); if (!bin) { console.log('Chrome не найден'); process.exit(3); }
   const t0 = Date.now(); chrome = spawn(bin, FLAGS, { stdio: 'ignore' }); fs.writeFileSync(PIDF, String(chrome.pid));
   const gone = code => {
     if (!chrome) return; chrome = null; page = null; fs.rmSync(PIDF, { force: true }); console.log('chrome exit', code); if (stop) return;
