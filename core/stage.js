@@ -70,6 +70,7 @@ async function connect() {
   ws.on('error', () => { }); ws.on('close', () => { for (const f of wait.values()) f({}); wait.clear(); });
   await new Promise(r => ws.on('open', r)); await cdp('Runtime.enable'); await cdp('Page.enable'); await cdp('Inspector.enable');
   const { windowId } = await cdp('Browser.getWindowForTarget'); P.bounds = b => cdp('Browser.setWindowBounds', { windowId, bounds: b });
+  for (let i = 0; i < 50 && await P.ev('location.origin+document.readyState') !== ORIGIN + 'complete'; i++) await sleep(200); // вкладка уже есть, а страница ещё грузится
   return P;
 }
 
