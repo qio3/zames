@@ -1,0 +1,384 @@
+{
+ "lists": {
+  "lobby": [
+   "x_5minut",
+   "x_n06",
+   "elochka",
+   "x_k15",
+   "y_maxwell",
+   "threehorses",
+   "x_k16"
+  ],
+  "act": [
+   "x_benny",
+   "x_tunak",
+   "y_skibidi",
+   "dinosaur",
+   "x_horse"
+  ],
+  "fun": [
+   "x_nyan",
+   "y_maxwell",
+   "y_witch",
+   "y_ketchup",
+   "x_fox",
+   "x_k9",
+   "minimum",
+   "september"
+  ],
+  "calm": [
+   "x_m16",
+   "carefree",
+   "elevator",
+   "invest",
+   "panther"
+  ],
+  "dark": [
+   "invest",
+   "panther"
+  ],
+  "meet": [
+   "panther",
+   "invest"
+  ],
+  "boss": [
+   "hallking",
+   "x_d16",
+   "phonk1"
+  ],
+  "cut": [
+   "x_m16",
+   "threehorses"
+  ],
+  "end": [
+   "x_n06",
+   "x_k16",
+   "x_5minut",
+   "happiness",
+   "golden"
+  ],
+  "sad": [
+   "x_k5"
+  ],
+  "cut_intro": [
+   "x_m16"
+  ],
+  "cut_final": [
+   "y_skibidi"
+  ],
+  "mini_draw": [
+   "panther"
+  ],
+  "mini_alarms": [
+   "y_witch",
+   "x_tunak"
+  ],
+  "mini_corridor": [
+   "x_benny"
+  ],
+  "mini_lights": [
+   "y_ketchup"
+  ],
+  "mini_sumo": [
+   "x_horse",
+   "x_nyan"
+  ],
+  "mini_fridge": [
+   "hallking",
+   "phonk1"
+  ]
+ },
+ "melody": [
+  {
+   "id": "x_5minut",
+   "n": "Людмила Гурченко – Пять минут",
+   "from": 16
+  },
+  {
+   "id": "x_allstar",
+   "n": "Smash Mouth – All Star",
+   "from": 73
+  },
+  {
+   "id": "x_fox",
+   "n": "Ylvis – The Fox",
+   "from": 38
+  },
+  {
+   "id": "x_horse",
+   "n": "Lil Nas X – Old Town Road",
+   "from": 21
+  },
+  {
+   "id": "x_k5",
+   "n": "Jess Glynne – Hold My Hand",
+   "from": 48
+  },
+  {
+   "id": "y_skibidi",
+   "n": "Little Big – Skibidi",
+   "from": 74
+  },
+  {
+   "id": "y_ketchup",
+   "n": "Las Ketchup – Асереха",
+   "from": 35
+  },
+  {
+   "id": "x_tunak",
+   "n": "Daler Mehndi – Tunak Tunak Tun",
+   "from": 26
+  },
+  {
+   "id": "x_r5",
+   "n": "Dabro – Юность",
+   "from": 87
+  },
+  {
+   "id": "x_r10",
+   "n": "Анна Асти – Царица",
+   "from": 50
+  },
+  {
+   "id": "x_r6",
+   "n": "Седая ночь",
+   "from": 29
+  },
+  {
+   "id": "threehorses",
+   "n": "Три белых коня (из «Чародеев»)",
+   "from": 35
+  },
+  {
+   "id": "happiness",
+   "n": "Мы желаем счастья вам",
+   "from": 48
+  },
+  {
+   "id": "september",
+   "n": "Earth, Wind & Fire – September",
+   "from": 50
+  },
+  {
+   "id": "x_nyan",
+   "n": "Nyan Cat",
+   "from": 5
+  },
+  {
+   "id": "x_benny",
+   "n": "Тема Бенни Хилла",
+   "from": 0
+  },
+  {
+   "id": "x_k15",
+   "n": "Праздник к нам приходит",
+   "from": 62
+  }
+ ],
+ "tracks": [
+  {
+   "id": "igotyou",
+   "n": "Sonny & Cher I Got You Babe audio"
+  },
+  {
+   "id": "timewarp",
+   "n": "Rocky Horror Picture Show Time Warp audio"
+  },
+  {
+   "id": "turnback",
+   "n": "Aqua Turn Back Time official"
+  },
+  {
+   "id": "fiveminutes",
+   "n": "Людмила Гурченко Пять минут Карнавальная ночь песня"
+  },
+  {
+   "id": "threehorses",
+   "n": "Чародеи Три белых коня песня"
+  },
+  {
+   "id": "dinosaur",
+   "n": "Was Not Was Walk the Dinosaur audio"
+  },
+  {
+   "id": "stone",
+   "n": "tribal drums music no copyright"
+  },
+  {
+   "id": "egyptian",
+   "n": "The Bangles Walk Like an Egyptian audio"
+  },
+  {
+   "id": "arabtrap",
+   "n": "arabic trap remix instrumental bass egypt"
+  },
+  {
+   "id": "harder",
+   "n": "Daft Punk Harder Better Faster Stronger official audio"
+  },
+  {
+   "id": "phonk1",
+   "n": "brazilian phonk montagem xonada"
+  },
+  {
+   "id": "phonk2",
+   "n": "NEON BLADE phonk MoonDeity"
+  },
+  {
+   "id": "countdown",
+   "n": "Мираж Музыка нас связала"
+  },
+  {
+   "id": "knights",
+   "n": "Prokofiev Dance of the Knights epic orchestra"
+  },
+  {
+   "id": "hallking",
+   "n": "In the Hall of the Mountain King techno remix"
+  },
+  {
+   "id": "avengers",
+   "n": "Alan Silvestri Portals Avengers Endgame soundtrack"
+  },
+  {
+   "id": "timez",
+   "n": "Hans Zimmer Time Inception audio"
+  },
+  {
+   "id": "stranger",
+   "n": "Stranger Things main theme synth extended"
+  },
+  {
+   "id": "panther",
+   "n": "Pink Panther theme Henry Mancini audio"
+  },
+  {
+   "id": "invest",
+   "n": "Kevin MacLeod Investigations"
+  },
+  {
+   "id": "carefree",
+   "n": "Kevin MacLeod Carefree"
+  },
+  {
+   "id": "elevator",
+   "n": "Kevin MacLeod Local Forecast Elevator"
+  },
+  {
+   "id": "september",
+   "n": "Earth Wind & Fire September audio"
+  },
+  {
+   "id": "golden",
+   "n": "Golden HUNTR/X official lyric video Sony Pictures Animation"
+  },
+  {
+   "id": "opheliaf",
+   "n": "Taylor Swift The Fate of Ophelia audio"
+  },
+  {
+   "id": "minimum",
+   "n": "SABI MIA BOYKA Базовый минимум"
+  },
+  {
+   "id": "blest",
+   "n": "RAYE Where Is My Husband audio"
+  },
+  {
+   "id": "elochka",
+   "n": "Профессор Лебединский Наталья Власова Ёлочка гори"
+  },
+  {
+   "id": "egorka",
+   "n": "Комбинация Бухгалтер песня"
+  },
+  {
+   "id": "happiness",
+   "n": "Мы желаем счастья вам группа Цветы 1983 оригинал"
+  },
+  {
+   "id": "x_5minut",
+   "n": "Людмила Гурченко – Пять минут"
+  },
+  {
+   "id": "x_n06",
+   "n": "Градусы – Новый год"
+  },
+  {
+   "id": "x_r5",
+   "n": "Dabro – Юность"
+  },
+  {
+   "id": "x_r6",
+   "n": "Седая ночь (фонк)"
+  },
+  {
+   "id": "x_r10",
+   "n": "Анна Асти – Царица"
+  },
+  {
+   "id": "x_k5",
+   "n": "Jess Glynne – Hold My Hand (Jet2)"
+  },
+  {
+   "id": "x_k9",
+   "n": "Худи"
+  },
+  {
+   "id": "x_k15",
+   "n": "Клава Кока – Новый год"
+  },
+  {
+   "id": "x_k16",
+   "n": "Zivert – Новый год"
+  },
+  {
+   "id": "x_tunak",
+   "n": "Daler Mehndi – Tunak Tunak Tun"
+  },
+  {
+   "id": "x_fox",
+   "n": "Ylvis – The Fox"
+  },
+  {
+   "id": "x_nyan",
+   "n": "Nyan Cat"
+  },
+  {
+   "id": "x_allstar",
+   "n": "Smash Mouth – All Star"
+  },
+  {
+   "id": "x_horse",
+   "n": "Lil Nas X – Old Town Road"
+  },
+  {
+   "id": "x_benny",
+   "n": "Тема Бенни Хилла"
+  },
+  {
+   "id": "x_d16",
+   "n": "Гигачад"
+  },
+  {
+   "id": "x_m16",
+   "n": "Танец феи Драже"
+  },
+  {
+   "id": "y_maxwell",
+   "n": "Кот Максвелл"
+  },
+  {
+   "id": "y_skibidi",
+   "n": "Little Big – Skibidi"
+  },
+  {
+   "id": "y_witch",
+   "n": "Witch Doctor"
+  },
+  {
+   "id": "y_ketchup",
+   "n": "Las Ketchup – Асереха"
+  }
+ ]
+}

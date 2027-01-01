@@ -1,0 +1,187 @@
+{
+ "hello": [
+  "С первым января! Сканируйте код, пока помните, где телефон.",
+  "Happy January first! Scan the code while you remember where your phone is.",
+  "n"
+ ],
+ "podium": [
+  "Праздник окончен. Чемпиону рассол, остальным один табурет на всех.",
+  "The party is over. Brine for the champion, one stool for everybody else.",
+  "n"
+ ],
+ "sc_0": [
+  "Счёт сверен по линейке. Линейка плакала.",
+  "The score was checked with a ruler. The ruler cried.",
+  "n"
+ ],
+ "sc_1": [
+  "Лидер на треть состоит из рассола. Это норма.",
+  "The leader is one third brine. This is normal.",
+  "n"
+ ],
+ "sc_2": [
+  "Снизу тоже хорошо. Там прохладный пол.",
+  "The bottom is fine too. The floor is cool there.",
+  "n"
+ ],
+ "sc_3": [
+  "Страус посчитал. Со страусом не спорят.",
+  "The ostrich did the maths. You do not argue with an ostrich.",
+  "low"
+ ],
+ "t_draw": [
+  "На столе рассол. Один. А вас много. Руки от кота убрали!",
+  "One jar of brine and a lot of you. Hands off the cat!",
+  "n"
+ ],
+ "t_tf": [
+  "Часть этого было, часть приснилось. Отличите?",
+  "Some of it happened, some you dreamed. Can you tell?",
+  "n"
+ ],
+ "t_caption": [
+  "Фото из чужого телефона. Объясните, что за хрень.",
+  "A photo from a stranger's phone. Explain this nonsense.",
+  "f"
+ ],
+ "t_alarms": [
+  "Кто поставил двадцать будильников на первое января? Тапки в руки!",
+  "Who set twenty alarms for January first? Grab your slippers!",
+  "n"
+ ],
+ "t_memes": [
+  "Мемный экзамен. Бабушка говорила учиться, а вы листали ленту.",
+  "The meme exam. Grandma told you to study, and you kept scrolling.",
+  "n"
+ ],
+ "t_letter": [
+  "Соседи ждут объяснений. Каждый врёт свой кусочек.",
+  "The neighbours want an explanation. Everybody lies a little piece.",
+  "goat"
+ ],
+ "t_corridor": [
+  "Туалет один, вас толпа. На гостей не наступать, в трусы не влетать!",
+  "One toilet, a crowd of you. Do not step on guests or fly into the panties!",
+  "n"
+ ],
+ "t_bleat": [
+  "Тихо! Кто-то вчера записал козу на звонок.",
+  "Quiet! Somebody set a goat as their ringtone last night.",
+  "goat"
+ ],
+ "t_number": [
+  "Цифры на глаз. Глаз мутный, но вы старайтесь.",
+  "Numbers by eye. The eye is blurry, but do try.",
+  "n"
+ ],
+ "t_persuade": [
+  "Пришла соседка снизу. Злая, в бигуди. Уговаривайте!",
+  "The neighbour below is here. Angry, in curlers. Talk her round!",
+  "f"
+ ],
+ "t_lights": [
+  "Вчера кто-то уронил тазик оливье. Теперь пол – это салат.",
+  "Somebody dropped the salad yesterday. Now the floor is salad.",
+  "n"
+ ],
+ "t_mug": [
+  "Рисуйте показания. Лучший бред повесим на холодильник.",
+  "Draw your testimony. The best nonsense goes on the fridge.",
+  "n"
+ ],
+ "t_duel": [
+  "Дуэль с бодуна! Двое несут чушь, остальные ржут.",
+  "Hangover duel! Two talk nonsense, the rest laugh.",
+  "n"
+ ],
+ "t_emoji": [
+  "Кино вместо пульта. Пульт в салате.",
+  "Cinema without the remote. The remote is in the salad.",
+  "f"
+ ],
+ "t_sumo": [
+  "Посуду моет тот, кого спихнули. Друзей здесь нет!",
+  "Whoever gets pushed does the dishes. No friends here!",
+  "n"
+ ],
+ "t_zoom": [
+  "Чья это помятая рожа? Подсказка: она сейчас в комнате.",
+  "Whose crumpled face is this? Hint: it is in this room.",
+  "n"
+ ],
+ "t_photo": [
+  "Ищем улики! Телефон в зубы и бегом по комнате.",
+  "Look for evidence! Grab your phone and run around the room.",
+  "n"
+ ],
+ "t_wrote": [
+  "Чистосердечное признание. Анонимно. Секунд на десять.",
+  "A full confession. Anonymous. For about ten seconds.",
+  "low"
+ ],
+ "t_melody": [
+  "Под это вы вчера прыгали на диване. Вспоминаем!",
+  "You were jumping on the sofa to this yesterday. Remember?",
+  "n"
+ ],
+ "t_fridge": [
+  "Холодильник ожил. Он помнит всё, что вы в него пихали!",
+  "The fridge is alive. It remembers everything you stuffed in it!",
+  "robot"
+ ],
+ "in_1": [
+  "Первое января. Утро отменили. Вместо него привезли ковёр.",
+  "January first. Morning was cancelled. They delivered a rug instead.",
+  "n"
+ ],
+ "in_2": [
+  "Жильцы ничего не помнят. Ковёр помнит, но молчит.",
+  "The residents remember nothing. The rug remembers, but stays silent.",
+  "n"
+ ],
+ "in_3": [
+  "Закройте дверь. Дует.",
+  "Close the door. There is a draught.",
+  "low"
+ ],
+ "in_4": [
+  "Страус живёт в ванной с семьдесят четвёртого года. За свет платит снегом.",
+  "The ostrich has lived in the bathroom since 1974. It pays for electricity in snow.",
+  "n"
+ ],
+ "f_1": [
+  "Найден телефон. В нём видео. Заряда два процента, стыда ноль.",
+  "A phone was found. It has a video. Battery two percent, shame zero.",
+  "n"
+ ],
+ "f_2": [
+  "Объявляю вас страусом и холодильником!",
+  "I now pronounce you ostrich and fridge!",
+  "goat"
+ ],
+ "f_3": [
+  "Брак законный. Свидетели – вы и табурет.",
+  "The marriage is legal. The witnesses are you and a stool.",
+  "n"
+ ],
+ "f_w1": [
+  "Мир. Салат общий. Горошек считать вслух.",
+  "Peace. The salad is shared. Count the peas out loud.",
+  "robot"
+ ],
+ "f_w2": [
+  "Все помирились и едят. Страус теперь ваш дядя.",
+  "Everybody made up and is eating. The ostrich is now your uncle.",
+  "n"
+ ],
+ "f_l1": [
+  "Салат мой. Жена моя. Мы в отпуск.",
+  "My salad. My wife. We are off on holiday.",
+  "robot"
+ ],
+ "f_l2": [
+  "Холодильник ушёл. С салатом. На его месте теперь живёт погода.",
+  "The fridge left. With the salad. The weather lives in its place now.",
+  "n"
+ ]
+}

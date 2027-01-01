@@ -1,5 +1,5 @@
 // Простые раунды на телевизоре. Данные шлёт core/party.js. Крупно, одна мысль на экран.
-import { beast } from '/beast.js';
+import { beast } from '/beast.js'; import { sketch } from '/cars.js';
 export default api => {
   const { $, ui, esc, pick, b, bb, b1, P, av, pl, pg, tm, music, sfx, play1, party, hush, votes } = api; let lastK = '';
   const fresh = s => { const k = [s.phase, s.kind, s.i, s.st, s.k, s.show, s.mid].join('|') + JSON.stringify(s.q || ''), f = k !== lastK; lastK = k; return f; }, cnt = s => s.n > 1 ? `<div class="cnt">${s.i} / ${s.n}</div>` : '';
@@ -39,6 +39,7 @@ export default api => {
   // ---- «Удивительное рядом»: зверь в кадре, слова внизу
   const low = (h, c = '') => pg(`<div class="zl ${c}">${h}</div>`, 'zp'), film = `<div class="zt">${bb('УДИВИТЕЛЬНОЕ РЯДОМ', 'THE AMAZING IS NEAR')}</div>`;
   V.beast = s => { music('calm', .1); if (s.st === 'intro') { sfx('whoosh', .5); return pg(film, 'zp mid'); } if (s.st === 'title') { sfx('vineboom', .8); return pg(`<div class="zn slam">${esc(s.name)}</div>`, 'zp mid'); } if (s.st === 'gag') sfx('vineboom', .7); low(`<div class="zs">${b(s.text)}</div>`, 'bare'); };
+  V.cars = s => { music('fun', .25); sfx('airhorn', .4); pg(`<h1 style="font-size:50px;color:var(--gold)">${bb('АВТОСАЛОН', 'CAR SHOWROOM')}</h1><div class="cg" style="--k:${s.ids.length > 6 ? 4 : s.ids.length > 4 ? 3 : Math.max(2, Math.ceil(s.ids.length / 2))}">${s.ids.map((id, i) => `<div class="pop" style="--d:${i * .35}s;border-color:${P(id).color}"><canvas width="400" height="230" data-i="${id}"></canvas><div class="nm">${av(id, 46)} ${esc(P(id).name)}</div><div class="ps">${b(s.cars[id].t)}</div></div>`).join('')}</div><div class="ct" style="font-size:32px;padding:8px 30px">📱 👇 ${bb('Держи ГАЗ. Перегрел – взорвался!', 'Hold GAS. Overheat and you blow up!')}</div>`, 'wi'); ui.querySelectorAll('[data-i]').forEach(c => sketch(c, s.cars[c.dataset.i]).catch(() => { })); };
   const Z = {
     text(s) { music('fun', .22); low(`<h2>${b(s.q)}</h2>${tm}<div class="p" style="opacity:.75;font-size:28px">${bb('Чем тупее, тем лучше', 'The dumber the better')}</div>`); }, wait() { low(`<div class="zs">${bb('Диктор надевает очки…', 'The announcer puts on his glasses…')}</div>`); },
     read(s) { music('calm', .08); low(`<div class="zn slam" style="${s.orig.length > 14 ? 'font-size:96px' : ''}">${esc(s.orig)}</div>`, 'bare'); if (s.url) setTimeout(() => play1(s.url), 250); },
