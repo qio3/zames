@@ -1,0 +1,27 @@
+{
+ "hello": [
+  "Сканируйте код. Телефон станет пультом.",
+  "Scan the code.",
+  "n"
+ ],
+ "intro_1": [
+  "Добро пожаловать в песочницу.",
+  "Welcome to the sandbox.",
+  "goat"
+ ],
+ "final_win": [
+  "Победа!",
+  "Victory!",
+  "n"
+ ],
+ "final_lose": [
+  "Ну, бывает.",
+  "It happens.",
+  "n"
+ ],
+ "podium": [
+  "Вот и всё. Поздравьте чемпиона!",
+  "That is all. Congratulate the champion!",
+  "n"
+ ]
+}

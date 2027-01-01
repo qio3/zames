@@ -24,7 +24,7 @@ async function main() {
   fs.mkdirSync(OUT, { recursive: true }); const [PORT, TP, DP, RP, PP, FP] = [await free(), await free(), await free(), await free(), await free(), await free()]; if (new Set([PORT, TP, DP, RP, PP, FP]).size < 6) return main();
   const save = path.join(OUT, 'save.json'); for (const f of [save, save + '.people']) fs.rmSync(f, { force: true }); const logs = ['server', 'tts', 'stage', 'ollama', 'keep'].map(n => at('live', n + '.log')); for (const f of logs) fs.rmSync(f, { force: true });
   let loaded = null; // что велели открыть поддельному телевизору
-  const env = { ...process.env, PORT, DP, TTS: 'http://127.0.0.1:' + TP, SAVE: save, STAT: 4000, NOTREE: 1, NOHISTORY: 1, TV_WAIT: 0 };
+  const env = { ...process.env, PORT, DP, TTS: 'http://127.0.0.1:' + TP, SAVE: save, STAT: 4000, NOTREE: 1, NOHISTORY: 1, NOUPDATE: 1, TV_WAIT: 0 };
   if (FAKE) { // на раннере ищем телевизор по-настоящему, по mDNS (порт 8009: с другим портом это группа колонок); дома – только локально, чтобы не тронуть свой
     const py = E.findPython(), mdns = !!process.env.CI, k = spawn(py, [at('test/faketv.py'), mdns ? 8009 : FP, ...(mdns ? ['--mdns'] : [])], { env: { ...process.env, PYTHONUTF8: 1 } }); kids.push(k); let up = false; k.stderr.on('data', d => process.stdout.write('faketv: ' + d)); k.stdout.on('data', d => { const s = String(d); fs.appendFileSync(path.join(OUT, 'faketv.log'), s); if (s.includes('READY')) up = true; const m = /LOAD (\S+)/.exec(s); if (m) loaded = m[1]; }); await until(async () => up, 20);
     if (mdns) delete env.TV_WAIT; else env.TV_IP = '127.0.0.1:' + FP;

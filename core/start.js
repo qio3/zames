@@ -118,6 +118,12 @@ function fromStage(m) {
   const a = MAC && !soundTold ? E.macSound() : null; if (a && a.now && !a.now.screen) { soundTold = true; say(`Звук идёт в «${a.now.name}». Чтобы шёл в телевизор: «Системные настройки» → «Звук» → «Выход»${a.screens.length ? ` → «${a.screens[0].name}»` : ''}.`); }
 }
 
+// ---------- обновление: свежая версия из репозитория при каждом запуске. Есть свои правки или нет сети – играем на том, что есть
+async function update() {
+  if (process.env.NOUPDATE || !exists(at('.git')) || !E.which('git')) return false; const git = (...a) => new Promise(r => { const k = spawn('git', a, { cwd: E.ROOT, windowsHide: true, env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'never' } }); let b = ''; k.stdout.on('data', d => b += d); const t = setTimeout(() => E.killTree(k.pid), 30000); k.on('error', () => { clearTimeout(t); r(null); }); k.on('exit', c => { clearTimeout(t); r(c === 0 ? b.trim() : null); }); });
+  if (await git('status', '--porcelain', '-uno')) return false; const was = await git('rev-parse', 'HEAD'); if (await git('pull', '-q', '--ff-only') === null) { say('Обновление не скачалось, играем на прежней версии.'); return false; } const now = await git('rev-parse', 'HEAD'); if (!was || was === now) return false;
+  const diff = await git('diff', '--name-only', was, now) || ''; say('Игра обновилась до свежей версии.'); if (/package-lock\.json/.test(diff)) await new Promise(r => { const k = spawn(WIN ? 'npm.cmd' : 'npm', ['install', '--no-audit', '--no-fund'], { cwd: E.ROOT, windowsHide: true, shell: WIN, stdio: 'ignore' }); k.on('exit', r); k.on('error', r); }); return /^core\//m.test(diff);
+}
 // ---------- история прошлых партий: забрать из репозитория, а с этого компьютера, если включено, отправить. Сети нет – играем с тем, что есть
 const history = () => process.env.NOHISTORY ? null : new Promise(done => { const k = spawn(process.execPath, [at('core/history.js')], { cwd: E.ROOT, windowsHide: true }); let b = ''; k.stdout.on('data', d => b += d); const t = setTimeout(() => { E.killTree(k.pid); done(); }, 25000), end = () => { clearTimeout(t); if (b.trim()) say(b.trim()); done(); }; k.on('error', end); k.on('exit', end); });
 const songs = () => fs.readdirSync(at('parts')).some(n => { try { return fs.readdirSync(at('parts', n, 'music')).some(f => f.endsWith('.mp3')); } catch { return false; } });
@@ -134,6 +140,7 @@ async function main() {
   if (!await sweep()) { say('Игра уже запущена. Остановить: node core/start.js --stop'); return process.exit(1); }
   if (await E.portBusy(PORT)) { const who = E.portOwner(PORT); say(`Порт ${PORT} занят${who ? ` (${who})` : ''}. Закройте эту программу или поменяйте "port" в config.json.`); return process.exit(1); }
 
+  if (!process.env.UPDATED && await update()) { const k = spawn(process.execPath, [__filename, ...args], { stdio: 'inherit', env: { ...process.env, UPDATED: '1', ...(KEYENV ? { DEEPSEEK_API_KEY: KEYENV } : {}) } }); for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.removeAllListeners(s), process.on(s, () => { }); k.on('exit', c => process.exit(c ?? 0)); return; } // запускаем уже обновлённый код
   if (!KEYENV) await askKey();
   if (part) fs.writeFileSync(at('live/part.txt'), part);
   if (MAC) { const c = spawn('caffeinate', ['-dims', '-w', String(process.pid)], { stdio: 'ignore' }); c.on('error', () => { }); kids.set('caffeinate', c); } // Mac не уснёт, пока идёт игра
