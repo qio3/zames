@@ -33,6 +33,12 @@ int main(void) {
     s.modes = @[[[NSClassFromString(@"CGVirtualDisplayMode") alloc] initWithWidth:1920 height:1080 refreshRate:60]];
     BOOL ok = v && [v applySettings:s]; printf("экран %u %s\n", v.displayID, ok ? "готов" : "не настроился"); fflush(stdout);
     if (!ok) return 1;
+    // по умолчанию macOS может повторять на нём основной экран; нужен отдельный, справа
+    [NSThread sleepForTimeInterval:1]; CGDisplayConfigRef c; CGBeginDisplayConfiguration(&c); CGConfigureDisplayMirrorOfDisplay(c, v.displayID, kCGNullDirectDisplay); CGConfigureDisplayOrigin(c, v.displayID, (int)CGDisplayPixelsWide(CGMainDisplayID()), 0);
+    CGError e = CGCompleteDisplayConfiguration(c, kCGConfigureForSession); [NSThread sleepForTimeInterval:1];
+    CGDirectDisplayID ids[8]; uint32_t n = 0; CGGetActiveDisplayList(8, ids, &n); printf("расположение: ошибка %d, активных экранов %u\n", e, n);
+    for (uint32_t i = 0; i < n; i++) { CGRect r = CGDisplayBounds(ids[i]); printf("  %u: %.0f,%.0f %.0fx%.0f повтор %d\n", ids[i], r.origin.x, r.origin.y, r.size.width, r.size.height, CGDisplayIsInMirrorSet(ids[i])); }
+    fflush(stdout);
     dispatch_main();
   }
 }

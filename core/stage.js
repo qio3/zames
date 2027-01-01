@@ -10,7 +10,7 @@ const args = process.argv.slice(2), [URL_ = 'http://127.0.0.1:2027/stage.html', 
 const MODE = args.includes('--hdmi') ? 'hdmi' : args.includes('--window') ? 'window' : 'tv', SEEN = MODE !== 'tv';
 const cfg = readConfig(), PROF = at('live', 'prof' + DP), PIDF = PROF + '.pid', ORIGIN = new URL(URL_).origin;
 const tell = o => { if (process.send) process.send(o); }; // сообщения для start.js
-let chrome = null, page = null, stop = false;
+let chrome = null, page = null, stop = false, fails = 0;
 
 // ---------- флаги
 const ANGLE = process.env.ANGLE || (MAC ? 'metal' : WIN ? 'd3d11' : '');
@@ -18,6 +18,8 @@ const FLAGS = [
   '--remote-debugging-port=' + DP, '--user-data-dir=' + PROF, '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--hide-crash-restore-bubble',
   // картинка ровно 1920×1080, даже если экран Retina
   '--force-device-scale-factor=1', '--hide-scrollbars', ...(ANGLE ? ['--use-angle=' + ANGLE] : []), '--enable-gpu', '--ignore-gpu-blocklist',
+  // видеодрайвер сбросился – следующая сцена всё равно нарисуется
+  '--disable-domain-blocking-for-3d-apis', '--disable-gpu-process-crash-limit',
   // звук и захват вкладки без кликов
   '--autoplay-policy=no-user-gesture-required', '--auto-accept-this-tab-capture',
   // не засыпать в фоне
@@ -85,7 +87,7 @@ async function screenMode(P) {
   let was = '';
   const full = async () => { // рамок быть не должно: если Chrome оставил панель, разворачиваем саму страницу
     await P.bounds({ windowState: 'fullscreen' }); await sleep(1600);
-    if (await P.ev('innerHeight<screen.height-60||innerWidth<screen.width')) await P.ev('document.fullscreenElement?1:document.documentElement.requestFullscreen({navigationUI:"hide"}).then(()=>1)', true);
+    if (await P.ev('innerHeight<screen.height-60||innerWidth<screen.width')) console.log('панель Chrome осталась, разворачиваю страницу:', await P.ev('document.fullscreenElement?1:document.documentElement.requestFullscreen({navigationUI:"hide"}).then(()=>1)', true));
   };
   const place = async () => {
     await P.cdp('Browser.setPermission', { origin: ORIGIN, permission: { name: 'window-management' }, setting: 'granted' });
@@ -102,8 +104,11 @@ async function screenMode(P) {
 // ---------- запуск
 async function go() {
   await killOld(); if (stop) return; const bin = findChrome(cfg); if (!bin) { console.log('Chrome не найден'); process.exit(3); }
-  chrome = spawn(bin, FLAGS, { stdio: 'ignore' }); fs.writeFileSync(PIDF, String(chrome.pid));
-  const gone = code => { if (!chrome) return; chrome = null; page = null; fs.rmSync(PIDF, { force: true }); console.log('chrome exit', code); if (stop) return; if (SEEN) tell({ closed: 1 }); setTimeout(go, SEEN ? 3000 : 1500); };
+  const t0 = Date.now(); chrome = spawn(bin, FLAGS, { stdio: 'ignore' }); fs.writeFileSync(PIDF, String(chrome.pid));
+  const gone = code => {
+    if (!chrome) return; chrome = null; page = null; fs.rmSync(PIDF, { force: true }); console.log('chrome exit', code); if (stop) return;
+    fails = Date.now() - t0 < 15000 ? fails + 1 : 0; tell(fails > 2 ? { broken: code } : { closed: code === 0 }); setTimeout(go, Math.min(1500 * 2 ** fails, 30000));
+  };
   chrome.on('error', e => { console.log(e.message); gone(-1); }); chrome.on('exit', gone);
   try {
     const P = page = await connect(), tick = MODE === 'tv' ? await streamMode(P) : MODE === 'hdmi' ? await screenMode(P) : (await P.bounds({ width: 1600, height: 940 }), tell({ ready: 1 }), null);

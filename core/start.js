@@ -87,11 +87,12 @@ async function television(ip) {
 }
 
 // ---------- экран
-let shown = '', soundTold = false;
+let shown = '', soundTold = false, brokenTold = false;
 function fromStage(m) {
-  if (m.closed) return say('Окно с игрой закрыли, открываю снова. Остановить игру: Ctrl+C');
+  if (m.broken !== undefined) { if (!brokenTold) say(`Chrome не запускается (код ${m.broken}), пробую дальше. Проверьте, открывается ли он сам, и обновите его.`); brokenTold = true; return; }
+  if (m.closed) return MODE === 'tv' ? null : say('Окно с игрой закрыли, открываю снова. Остановить игру: Ctrl+C');
   if (MODE !== 'hdmi' || !m.ready || !m.screen) return; const s = m.screen, key = s.name + s.width; if (key === shown) return; shown = key;
-  say(`Экран: ${s.name || 'основной'}, ${s.width}×${s.height}${m.screens.length > 1 ? `. Другой: "screen": "часть названия" в config.json (есть ${m.screens.map(x => x.name).join(', ')})` : ''}`);
+  say(`Экран: ${s.name || 'основной'}, ${s.width}×${s.height}${m.screens.length > 1 ? `. Другой: "screen": "часть названия" в config.json (есть ещё ${m.screens.filter(x => x.left !== s.left || x.top !== s.top).map(x => x.name || x.width + '×' + x.height).join(', ')})` : ''}`);
   if (m.screens.length < 2 && s.internal) return say('Внешний экран не подключён. Вставьте кабель HDMI: игра переедет на телевизор сама. Если телевизор повторяет экран компьютера, так тоже можно играть.');
   const a = MAC && !soundTold ? E.macSound() : null; if (a && a.now && !a.now.screen) { soundTold = true; say(`Звук идёт в «${a.now.name}». Чтобы шёл в телевизор: «Системные настройки» → «Звук» → «Выход»${a.screens.length ? ` → «${a.screens[0].name}»` : ''}.`); }
 }

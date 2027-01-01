@@ -31,24 +31,33 @@
 
 ## Запуск
 
-Нужны [Node.js](https://nodejs.org) 20+ и компьютер с видеокартой, подключённый к телевизору. Телефоны должны быть в той же сети Wi-Fi.
+Нужен Mac или компьютер с Windows и видеокартой, [Chrome](https://www.google.com/chrome/) и телевизор: кабелем HDMI или Android TV / Chromecast по Wi-Fi. Телефоны – в той же сети Wi-Fi.
 
 ```
-npm install
-node core/start.js 4
+git clone https://github.com/qio3/zames.git && cd zames
+bash setup.sh                                            # Mac
+powershell -ExecutionPolicy Bypass -File setup.ps1       # Windows
 ```
 
-Откройте на компьютере `http://127.0.0.1:2027/stage.html` во весь экран и кликните, чтобы включить звук. Число – номер части, её можно сменить и в лобби с телефона ведущего. Ведущий – тот, кто зашёл первым: у него пауза, пропуск и выбор раунда. Игра сохраняется сама.
+Установка ставит недостающее и озвучивает реплики. Что готово, а чего нет, покажет `node core/doctor.js`.
 
-### Голос и песни
+```
+node core/start.js 4          # на весь экран телевизора по HDMI
+node core/start.js 4 --tv     # на Android TV или Chromecast по Wi-Fi, телевизор найдётся сам
+node core/start.js 4 --window # в обычном окне
+```
 
-- **Озвучка ведущего и героев** делается один раз для каждой части: `pip install edge-tts`, [ffmpeg](https://ffmpeg.org) в PATH, затем `python core/gen.py 4`. Без неё реплики идут субтитрами.
-- **Чтение ответов игроков вслух и перевод** делает `core/ttsd.py`: `pip install aiohttp edge-tts numpy torch transformers sentencepiece sacremoses omegaconf`. Если его нет, ответы показываются текстом.
+Число – номер части, её можно сменить и в лобби. То же двойным щелчком: `Играть.command` на Mac, `Играть.cmd` на Windows. Ведущий – тот, кто зашёл первым: у него пауза, пропуск и выбор раунда. Игра сохраняется сама. Остановить – Ctrl+C.
+
+Если поручаете запуск агенту, дайте ему [AGENTS.md](AGENTS.md): там же ответы, что делать, когда нет звука или телефоны не заходят.
+
+### Голос, песни, модель
+
+- **Озвучка ведущего и героев** делается один раз: `python core/gen.py 4`, её запускает установка. Без неё реплики идут субтитрами.
+- **Ответы игроков вслух** читает `core/ttsd.py`. Перевод их на английский необязателен, для него нужны `torch transformers sentencepiece sacremoses` и модели `Helsinki-NLP/opus-mt-ru-en`, `opus-mt-en-ru`.
 - **Песен и звуков в репозитории нет**, права на них у авторов. Список треков каждой части лежит в `parts/N/songs.json`: положите свои файлы в `parts/N/music/<id>.mp3`. Без файлов играет простая встроенная музыка.
-
-### Картинка по Wi-Fi
-
-`node core/start.js 4 --tv` рисует игру в невидимом Chrome на видеокарте и отправляет на телевизор с Chromecast или Android TV. Скопируйте `config.example.json` в `config.json`, впишите адрес телевизора и поставьте `pip install pychromecast`. Работает на Windows.
+- **Герои отвечают** с помощью локальной модели через [Ollama](https://ollama.com). Без неё – заготовками.
+- **На другой компьютер** песни, озвучку и сохранения переносит `node core/pack.js --share`.
 
 ## Сделать свою часть
 

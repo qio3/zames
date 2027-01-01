@@ -106,7 +106,7 @@ def main():
     if os.name == 'posix': s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     try: s.bind(('127.0.0.1', PORT))
     except OSError: sys.exit(f'Голос не запущен: порт {PORT} занят. Закройте программу, которая его держит, или задайте другой порт: P=<порт>, а в config.json "tts": "http://127.0.0.1:<порт>"')
-    translator.submit(quiet(load_translator)); speaker.submit(quiet(load_silero))
-    app = web.Application(); app.router.add_get('/read', read); print('голос на порту', PORT); web.run_app(app, sock=s, print=None)
+    print(f'голос на порту {PORT}'); translator.submit(quiet(load_translator)); speaker.submit(quiet(load_silero))
+    app = web.Application(); app.router.add_get('/read', read); web.run_app(app, sock=s, print=None)
 
 if __name__ == '__main__': main()
