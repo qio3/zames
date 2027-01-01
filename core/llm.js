@@ -3,7 +3,7 @@
 // Ключ лежит в live/deepseek.key и никогда не попадает в журнал, ответы сервера и репозиторий.
 const fs = require('fs'), path = require('path');
 module.exports = (cfg = {}, busy = () => false, file = path.join(__dirname, '../live/deepseek.key')) => {
-  cfg = cfg || {}; const OFF = cfg.off || process.env.NOLLM, DS = (process.env.DEEPSEEK_URL || cfg.url || 'https://api.deepseek.com').replace(/\/$/, ''), OL = cfg.ollama || 'http://127.0.0.1:11434', DM = cfg.model || 'deepseek-flash';
+  const OFF = cfg === false || cfg?.off || process.env.NOLLM; cfg = cfg || {}; const DS = (process.env.DEEPSEEK_URL || cfg.url || 'https://api.deepseek.com').replace(/\/$/, ''), OL = cfg.ollama || 'http://127.0.0.1:11434', DM = cfg.model || 'deepseek-flash';
   const PREF = (() => { try { const j = JSON.parse(fs.readFileSync(path.join(__dirname, 'models.json'), 'utf8')); return (Array.isArray(j) ? j : j.models || []).map(x => x.model || x); } catch { return ['gemma4:e4b', 'gemma4:12b', 'qwen3.5:4b']; } })();
   const readKey = () => (process.env.DEEPSEEK_API_KEY || (() => { try { return fs.readFileSync(file, 'utf8'); } catch { return ''; } })()).trim();
   let key = '', kind = null, model = null, state = 'none', tried = 0, think = true, run = 0; const Q = [], stat = { n: 0, bad: 0, ms: 0 }; // state: none | ok | bad (ключ не подошёл) | empty (кончились деньги) | net (нет связи)

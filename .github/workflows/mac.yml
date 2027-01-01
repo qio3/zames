@@ -1,0 +1,112 @@
+name: mac
+on:
+  push:
+    branches: [mac, main]
+    paths: ['core/**', 'parts/**', 'test/**', 'setup.sh', 'package*.json', '.github/workflows/mac.yml']
+  workflow_dispatch:
+concurrency: { group: 'mac-${{ github.ref }}', cancel-in-progress: true }
+permissions: { contents: read }
+jobs:
+  mac:
+    strategy: { fail-fast: false, matrix: { os: [macos-15, macos-26] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Установка
+        run: bash setup.sh --parts 4
+
+      - name: Готовность
+        run: |
+          node core/doctor.js
+          mkdir -p live; node core/doctor.js --json > live/doctor.json
+
+      - name: Окно
+        run: |
+          screencapture -x live/desktop.png || true
+          node test/chain.js --window --no-voice
+
+      - name: На весь экран
+        if: success() || failure()
+        run: node test/chain.js --hdmi
+
+      # второго экрана у раннера нет: Chrome изображает ноутбук и телевизор сам
+      - name: Выбор внешнего экрана
+        if: success() || failure()
+        env:
+          CHROME_FLAGS: --headless=new --screen-info={0,0 1512x982 label='Built-in' isInternal=1}{1512,0 1920x1080 label='TestTV'}
+        run: node test/chain.js --hdmi --screen TestTV --no-voice --out chain-screens
+
+      - name: Поток на телевизор
+        if: success() || failure()
+        run: node test/chain.js --tv
+
+      # «Терминалу» разрешение на локальную сеть не нужно, поэтому телевизор ищем из него, как при двойном щелчке
+      - name: Поиск телевизора из «Терминала»
+        if: success() || failure()
+        run: |
+          printf '#!/bin/bash\ncd "$(dirname "$0")/.."; export CI=1 PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"\nnode test/chain.js --tv --faketv > live/term.log 2>&1; echo $? > live/term.code\n' > live/term.command
+          chmod +x live/term.command; open live/term.command
+          for _ in $(seq 120); do [ -f live/term.code ] && break; sleep 2; done
+          cat live/term.log; exit "$(cat live/term.code)"
+
+      - name: Двойной щелчок и обрыв без Ctrl+C
+        if: success() || failure()
+        run: |
+          echo '{ "llm": false }' > config.json  # в «Терминале» никто не ответит на вопрос про ключ
+          open Играть.command
+          for _ in $(seq 40); do curl -fs http://127.0.0.1:2027/status && break; sleep 1; done; sleep 8; screencapture -x live/click.png || true
+          cat live/run-2027.json; kill -9 "$(node -p 'require("./live/run-2027.json").pid')"; sleep 1
+          node core/start.js --stop; sleep 2; rm config.json
+          if ps -axww -o pid=,command= | grep -E "$PWD/(core/(server|stage|ttsd|start)|live/prof)" | grep -v grep; then echo "остались процессы"; exit 1; fi
+
+      - name: Ключ и закрытие окна терминала
+        if: success() || failure()
+        run: core/venv/bin/python3 test/term.py
+
+      - name: Личный архив
+        if: success() || failure()
+        run: |
+          mkdir -p parts/5/music live/second/core; head -c 5000000 /dev/urandom > parts/5/music/check.mp3
+          cp core/env.js core/pack.js core/unpack.js core/models.json live/second/core/
+          echo sk-proverka0000proverka0000 > live/deepseek.key
+          SHARE_PORT=2444 node core/pack.js --share > live/share.log & sleep 4; cat live/share.log
+          (cd live/second && node core/unpack.js "$(grep -o 'http[^ ]*' ../share.log)")
+          rm live/deepseek.key; if tar -tf live/zames-archive.tar | grep -E 'deepseek|config.json'; then exit 1; fi
+          cmp parts/5/music/check.mp3 live/second/parts/5/music/check.mp3; ls live/second/parts/4/voice | wc -l
+          rm parts/5/music/check.mp3; wait
+
+      # без интернета: те же запросы, но читает системный голос
+      - name: Запасной голос Mac
+        if: success() || failure()
+        run: |
+          NOEDGE=1 P=2447 core/venv/bin/python3 core/ttsd.py > live/say.log 2>&1 & T=$!; sleep 4
+          ask() { curl -fsG http://127.0.0.1:2447/read --data-urlencode "t=$1" ${2:+-d "v=$2" -d p=4}; echo; }
+          ask 'Коза съела салат' | tee live/r1; ask 'The goat ate the salad' | tee live/r2; ask 'Шлюз закрыт!' ded | tee live/r3; ask 'The airlock is closed!' ded | tee live/r4
+          kill $T; cat live/say.log
+          grep -q '"src": "ru", "url": "/tts' live/r1 && grep -q '"src": "en", "url": "/tts' live/r2 && grep -q '"url": "/tts' live/r3 && grep -q '"src": "en", "url": "/tts' live/r4
+          cp live/voice/*.mp3 live/
+
+      - name: Прогон с ботами
+        if: success() || failure()
+        run: |
+          core/venv/bin/python3 -m pip install -q playwright pillow
+          PART=0 N=5 SKIP=1 bash test/run.sh 2201 0 a 60
+          core/venv/bin/python3 test/sheet.py test/out/p0 a
+
+      - name: Повторная установка ничего не ломает
+        if: success() || failure()
+        run: bash setup.sh --parts 4
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.os }}
+          path: |
+            test/out
+            live/*.log
+            live/*.json
+            live/*.png
+            live/*.mp3
+          retention-days: 14

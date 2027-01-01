@@ -1,0 +1,5 @@
+[
+  { "model": "gemma4:12b", "minGb": 24, "size": 8 },
+  { "model": "gemma4:e4b", "minGb": 12, "size": 10 },
+  { "model": "qwen3.5:4b", "minGb": 0, "size": 4 }
+]

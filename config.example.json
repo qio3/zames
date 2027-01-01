@@ -1,10 +1,13 @@
 {
-  "_": "Скопируй в config.json и поправь под себя. Все поля необязательные",
+  "_": "Скопируй в config.json и оставь только нужное. Все поля необязательные, без файла всё определяется само",
   "port": 2027,
   "ip": null,
   "tvIp": "192.168.1.50",
-  "python": "python",
-  "ttsPython": "python",
+  "tvName": "Мой телевизор",
+  "screen": "LG",
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "python": "/путь/к/python3",
+  "ttsPython": "/путь/к/python3, в котором есть torch и transformers",
   "tree": {
     "host": "garland.local",
     "ca": "C:/path/to/ca.pem",
