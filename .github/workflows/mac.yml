@@ -2,13 +2,14 @@ name: mac
 on:
   push:
     branches: [mac, main]
-    paths: ['core/**', 'parts/**', 'test/**', '!test/vdisplay.m', 'setup.sh', 'package*.json', '.github/workflows/mac.yml']
+    paths: ['core/**', 'parts/**', 'test/**', 'setup.sh', 'package*.json', '.github/workflows/mac.yml']
   workflow_dispatch:
 concurrency: { group: 'mac-${{ github.ref }}', cancel-in-progress: true }
 permissions: { contents: read }
 jobs:
   mac:
-    runs-on: macos-15
+    strategy: { fail-fast: false, matrix: { os: [macos-15, macos-26] } }
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
@@ -21,11 +22,7 @@ jobs:
           node core/doctor.js
           node core/doctor.js --json > live/doctor.json
 
-      - name: Поток на телевизор
-        run: node test/chain.js --tv
-
       - name: Окно
-        if: success() || failure()
         run: |
           screencapture -x live/desktop.png || true
           node test/chain.js --window --no-voice
@@ -33,6 +30,17 @@ jobs:
       - name: На весь экран
         if: success() || failure()
         run: node test/chain.js --hdmi
+
+      # второго экрана у раннера нет: Chrome изображает ноутбук и телевизор сам
+      - name: Выбор внешнего экрана
+        if: success() || failure()
+        env:
+          CHROME_FLAGS: --headless=new --screen-info={0,0 1512x982 label='Built-in' isInternal=1}{1512,0 1920x1080 label='TestTV'}
+        run: node test/chain.js --hdmi --screen TestTV --no-voice --out chain-screens
+
+      - name: Поток на телевизор
+        if: success() || failure()
+        run: node test/chain.js --tv
 
       # «Терминалу» разрешение на локальную сеть не нужно, поэтому телевизор ищем из него, как при двойном щелчке
       - name: Поиск телевизора из «Терминала»
@@ -51,6 +59,20 @@ jobs:
           cat live/run-2027.json; kill -9 "$(node -p 'require("./live/run-2027.json").pid')"; sleep 1
           node core/start.js --stop; sleep 2
           if ps -axww -o pid=,command= | grep -E "$PWD/(core/(server|stage|ttsd|start)|live/prof)|ollama serve" | grep -v grep; then echo "остались процессы"; exit 1; fi
+
+      - name: Закрыли окно терминала
+        if: success() || failure()
+        run: core/venv/bin/python3 test/hangup.py
+
+      - name: Личный архив
+        if: success() || failure()
+        run: |
+          mkdir -p parts/5/music live/second/core; head -c 5000000 /dev/urandom > parts/5/music/check.mp3
+          cp core/env.js core/pack.js core/unpack.js core/models.json live/second/core/
+          SHARE_PORT=2444 node core/pack.js --share > live/share.log & sleep 4; cat live/share.log
+          (cd live/second && node core/unpack.js "$(grep -o 'http[^ ]*' ../share.log)")
+          cmp parts/5/music/check.mp3 live/second/parts/5/music/check.mp3; ls live/second/parts/4/voice | wc -l
+          rm parts/5/music/check.mp3; wait
 
       - name: Запасной голос Mac
         if: success() || failure()
@@ -77,7 +99,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mac
+          name: ${{ matrix.os }}
           path: |
             test/out
             live/*.log

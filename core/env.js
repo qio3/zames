@@ -39,7 +39,9 @@ function findChrome(cfg = readConfig()) {
 function findPython(own = readConfig().python) {
   const venv = at('core/venv', WIN ? 'Scripts/python.exe' : 'bin/python3');
   const list = [own && /[\\/]/.test(own) ? own : null, exists(venv) ? venv : null, own, ...(WIN ? ['python', 'py'] : ['python3', 'python'])];
-  return list.map(which).find(f => f && out(f, ['-c', 'print(1)']) === '1') || null; // заглушка Microsoft Store не отвечает
+  // без инструментов разработчика /usr/bin/python3 на Mac – заглушка, которая открывает окно установки
+  const stub = f => MAC && f === '/usr/bin/python3' && !out('xcode-select', ['-p']);
+  return list.map(which).find(f => f && !stub(f) && out(f, ['-c', 'print(1)']) === '1') || null; // заглушка Microsoft Store не отвечает
 }
 // каких модулей не хватает
 const pyMissing = (py, mods) => py ? mods.filter(m => out(py, ['-c', `import importlib.util,sys;sys.exit(0 if importlib.util.find_spec("${m}") else 1)`]) === null) : mods;

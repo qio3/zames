@@ -75,15 +75,15 @@ async function model() {
 // ---------- телевизор
 const py = a => new Promise(r => { const P = E.findPython(cfg.python); if (!P) return r({ code: 4, text: 'Нет Python.' }); const k = spawn(P, a, { cwd: E.ROOT, windowsHide: true, detached: !WIN, env: { ...process.env, PORT: String(PORT), PYTHONUTF8: '1' } }); let b = ''; kids.set('cast', k); k.stdout.on('data', d => b += d); k.stderr.on('data', d => b += d); const end = code => { kids.delete('cast'); r({ code, text: b.trim() }); }; k.on('error', () => end(4)); k.on('exit', end); });
 async function television(ip) {
-  let told = ''; const seen = async () => !!(await status())?.screens.length, hand = `Можно и без этого: откройте в браузере телевизора http://${ip}:${PORT}/tv`;
+  let told = '', cast = false; const seen = async () => !!(await status())?.screens.length, hand = `Можно и без этого: откройте в браузере телевизора http://${ip}:${PORT}/tv`;
   for (let i = 0; !stop && !await seen(); i++) {
     const { code, text } = await py([at('core/cast.py')]); if (stop) return;
     if (text && text !== told) say(told = text); if (code === 4) return say(hand); // без pychromecast повторять незачем
     if (code !== 0) { if (!i) say(hand + '\nИщу дальше сам…'); for (let j = 0; j < 20 && !stop && !await seen(); j++) await sleep(1000); continue; }
-    for (let j = 0; j < 30 && !stop && !await seen(); j++) await sleep(1000);
+    cast = true; for (let j = 0; j < 30 && !stop && !await seen(); j++) await sleep(1000);
     if (!stop && !await seen()) say(`Телевизор открыл страницу, но до компьютера не достучался. Проверьте: одна и та же сеть Wi-Fi, не гостевая${MAC ? '; брандмауэр в «Системные настройки» → «Сеть» не блокирует node' : '; брандмауэр Windows разрешает node'}.`);
   }
-  if (stop) return; say('Картинка на телевизоре.'); const P = E.findPython(cfg.python); if (P) keep('keep', 'Слежение за телевизором', P, [at('core/keep.py')], { env: { PORT: String(PORT) } });
+  if (stop) return; say('Картинка на телевизоре.'); if (!cast) return; const P = E.findPython(cfg.python); if (P) keep('keep', 'Слежение за телевизором', P, [at('core/keep.py')], { env: { PORT: String(PORT) } });
 }
 
 // ---------- экран
@@ -127,4 +127,5 @@ async function main() {
   if (MODE === 'tv') { say('Готовлю картинку для телевизора…'); for (let i = 0; i < 120 && !stop && !(await status())?.stage; i++) await sleep(500); await sleep(2500); if (!stop) television(ip); }
 }
 for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => bye());
+for (const s of [process.stdout, process.stderr]) s.on('error', () => { }); // окно терминала закрыли: писать некуда, но остановить всё надо
 main();

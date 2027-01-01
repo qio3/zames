@@ -1,10 +1,10 @@
-// Проверка запуска целиком, без людей и телевизора: node test/chain.js [--tv | --hdmi | --window] [--part 4] [--sec 90] [--faketv] [--screen <имя>] [--no-voice]
+// Проверка запуска целиком, без людей и телевизора: node test/chain.js [--tv | --hdmi | --window] [--part 4] [--sec 90] [--faketv] [--screen <имя>] [--out <папка>] [--no-voice]
 // Запускает core/start.js на свободных портах, подключает ботов, для --tv открывает приёмник /tv в невидимом Chrome.
 // Проверяет: телефоны подключились, дошли до мини-игры, поток 1920×1080 идёт, ошибок в сцене нет, голос отвечает, после Ctrl+C процессов не осталось.
 // Снимки и журналы: test/out/chain-<режим>/. Сохранения настоящей игры не трогает. Код выхода 0 – всё хорошо.
 const fs = require('fs'), path = require('path'), { spawn, execFileSync } = require('child_process'), { WebSocket } = require('ws');
 const E = require('../core/env.js'), { at, sleep, WIN, MAC, getJson } = E, args = process.argv.slice(2), opt = (k, d) => args.includes(k) ? args[args.indexOf(k) + 1] : d;
-const MODE = args.includes('--hdmi') ? 'hdmi' : args.includes('--window') ? 'window' : 'tv', PART = opt('--part', '4'), SEC = +opt('--sec', 90), FAKE = args.includes('--faketv'), OUT = at('test/out/chain-' + MODE);
+const MODE = args.includes('--hdmi') ? 'hdmi' : args.includes('--window') ? 'window' : 'tv', PART = opt('--part', '4'), SEC = +opt('--sec', 90), FAKE = args.includes('--faketv'), OUT = at('test/out', opt('--out', 'chain-' + MODE));
 const res = [], check = (name, ok, note = '') => { res.push(!!ok); console.log(`${ok ? '✓' : '✗'} ${name}${note !== '' ? ': ' + note : ''}`); return !!ok; }, kids = [];
 const free = () => new Promise(r => { const s = require('net').createServer(); let p = 2401 + Math.floor(Math.random() * 48); s.on('error', () => r(free())); s.listen(p, '127.0.0.1', () => s.close(() => r(p))); });
 const until = async (f, sec, step = 500) => { for (const t = Date.now(); Date.now() - t < sec * 1000; await sleep(step)) { const v = await f().catch(() => null); if (v) return v; } return null; };
@@ -30,7 +30,7 @@ async function main() {
     const py = E.findPython(), mdns = !!process.env.CI, k = spawn(py, [at('test/faketv.py'), mdns ? 8009 : FP, ...(mdns ? ['--mdns'] : [])], { env: { ...process.env, PYTHONUTF8: 1 } }); kids.push(k); let up = false; k.stderr.on('data', d => process.stdout.write('faketv: ' + d)); k.stdout.on('data', d => { const s = String(d); fs.appendFileSync(path.join(OUT, 'faketv.log'), s); if (s.includes('READY')) up = true; const m = /LOAD (\S+)/.exec(s); if (m) loaded = m[1]; }); await until(async () => up, 20);
     if (mdns) delete env.TV_WAIT; else env.TV_IP = '127.0.0.1:' + FP;
   }
-  const cfgWas = E.exists(E.CONFIG) ? fs.readFileSync(E.CONFIG, 'utf8') : null, outf = fs.openSync(path.join(OUT, 'start.log'), 'w'), game = spawn(process.execPath, [at('core/start.js'), PART, '--' + MODE], { cwd: E.ROOT, env, stdio: ['ignore', outf, outf], detached: !WIN }); let over = false; game.on('exit', () => over = true);
+  const partWas = E.exists(at('live/part.txt')) ? fs.readFileSync(at('live/part.txt')) : null, cfgWas = E.exists(E.CONFIG) ? fs.readFileSync(E.CONFIG, 'utf8') : null, outf = fs.openSync(path.join(OUT, 'start.log'), 'w'), game = spawn(process.execPath, [at('core/start.js'), PART, '--' + MODE], { cwd: E.ROOT, env, stdio: ['ignore', outf, outf], detached: !WIN }); let over = false; game.on('exit', () => over = true);
   const llmUp = () => getJson(E.ollamaUrl() + '/api/tags'), llmWas = await llmUp().catch(() => null);
   const status = () => getJson(`http://127.0.0.1:${PORT}/status`);
   try {
@@ -64,6 +64,7 @@ async function main() {
     await sleep(700); const left = Object.entries(run.kids).filter(([, p]) => E.alive(p)).map(x => x[0]); for (const l of all().split('\n')) if (l.includes(at('live', 'prof' + DP)) || (l.includes(at('core')) && !l.includes('test/'))) left.push(l.trim().slice(0, 120));
     if (!llmWas && await llmUp().catch(() => null)) left.push('ollama');
     check('после Ctrl+C процессов не осталось', over && !left.length, left.join(' | ') || `${((Date.now() - t - 700) / 1000).toFixed(1)} с`);
+    if (partWas) fs.writeFileSync(at('live/part.txt'), partWas);
     for (const k of kids) k.kill('SIGKILL'); for (const f of logs) if (E.exists(f)) fs.copyFileSync(f, path.join(OUT, path.basename(f))); if (FAKE && cfgWas === null) { if (E.exists(E.CONFIG)) check('выбор телевизора записан в config.json', /"tvIp"/.test(fs.readFileSync(E.CONFIG, 'utf8'))); fs.rmSync(E.CONFIG, { force: true }); } else if (cfgWas !== null) fs.writeFileSync(E.CONFIG, cfgWas);
   }
 }

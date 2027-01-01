@@ -41,7 +41,7 @@ have ffmpeg && ffmpeg -version | head -1
 step "Python"
 # подходит 3.11 и новее
 py_ok() { [ -n "$1" ] && "$1" -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null; }
-find_py() { local p; for p in python3.13 python3.12 python3.14 python3.11 python3; do p="$(command -v $p)"; py_ok "$p" && { echo "$p"; return; }; done; }
+find_py() { local p; for p in python3.13 python3.12 python3.14 python3.11 python3; do p="$(command -v $p)"; [ "$p" = /usr/bin/python3 ] && ! xcode-select -p >/dev/null 2>&1 && continue; py_ok "$p" && { echo "$p"; return; }; done; }
 if ! py_ok core/venv/bin/python3; then
   PY="$(find_py)"; [ -n "$PY" ] || { brew_get python@3.13; hash -r; PY="$(find_py)"; }
   [ -n "$PY" ] && "$PY" -m venv --clear core/venv

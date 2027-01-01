@@ -11,6 +11,7 @@ def config():
 miss = 0
 while True:
     c = config(); port = os.environ.get('PORT') or c.get('port', 2027); tv = os.environ.get('TV_IP') or c.get('tvIp')
+    tv = tv and tv.split(':')[0]
     try:
         with urllib.request.urlopen(f'http://127.0.0.1:{port}/status', timeout=4) as r: s = json.load(r)
         playing = s['players'] > 0 and not s['phase'].startswith(('lobby', 'podium')); seen = tv in s['screens'] if tv else True
