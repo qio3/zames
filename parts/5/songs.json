@@ -1,80 +1,456 @@
 {
-"lists": {
-"lobby": ["x_mariah", "x_jbr", "x_feliz", "x_n32", "l5", "l2"],
-"act": ["x_gang", "x_apt", "k2", "x_macar", "y_passo", "a1"],
-"fun": ["x_r1", "x_r3", "x_r7", "f2", "k1", "x_barbie", "y_gummy", "x_k1", "y_whatislove", "l3"],
-"quiz": ["s1", "x_r14", "l1", "m1", "t1"],
-"calm": ["s1", "n2", "w1", "y_ballerina"],
-"dark": ["x_r14", "m2"], "meet": ["m1"], "boss": ["b3", "b1", "b2"], "cut": ["l2"],
-"end": ["x_n35", "x_n32", "f4", "x_mariah"],
-"cut_intro": ["x_jbr"], "cut_final": ["l2"], "fin_win": ["x_n32"], "fin_lose": ["n3"],
-"chairs": ["x_gang", "x_apt", "y_gummy", "x_macar", "k2", "y_passo", "t1"],
-"mini_chairs": ["x_gang", "x_apt", "y_gummy", "x_macar", "k2"], "mini_bomb": ["t2", "b3", "x_k1"], "mini_waiter": ["k1", "t1", "x_r1"], "mini_disco": [], "mini_olivie": ["f2", "x_r4", "y_ballerina"], "mini_chief": ["b3", "b1", "b2"]},
-"melody": [
-{"id": "x_r1", "n": "Ленинград – Экспонат (лабутены)", "from": 61}, {"id": "x_r4", "n": "Грибы – Тает лёд", "from": 73}, {"id": "x_r7", "n": "Руки Вверх – 18 мне уже", "from": 44}, {"id": "x_r3", "n": "Cream Soda и Хлеб – Плачу на техно", "from": 59}, {"id": "x_r15", "n": "Серёга – Чёрный бумер", "from": 60},
-{"id": "x_gang", "n": "PSY – Gangnam Style", "from": 68}, {"id": "x_macar", "n": "Los del Rio – Macarena", "from": 23}, {"id": "x_barbie", "n": "Aqua – Barbie Girl", "from": 30}, {"id": "x_n32", "n": "Верка Сердючка – Новогодняя", "from": 31}, {"id": "x_n35", "n": "Ленинград – Новый год", "from": 45},
-{"id": "x_mariah", "n": "Mariah Carey – All I Want for Christmas", "from": 50}, {"id": "x_jbr", "n": "Jingle Bell Rock", "from": 8}, {"id": "x_feliz", "n": "Jose Feliciano – Feliz Navidad", "from": 27}, {"id": "x_apt", "n": "ROSÉ и Bruno Mars – APT.", "from": 30}, {"id": "x_k1", "n": "Тралалеро Тралала", "from": 21}, {"id": "y_ballerina", "n": "Балерина Капучина", "from": 8},
-{"id": "y_gummy", "n": "Мармеладный мишка Гумми Бер", "from": 14}, {"id": "y_whatislove", "n": "Haddaway – What Is Love", "from": 26}, {"id": "x_d1", "n": "MIIA – Dynasty", "from": 62}, {"id": "x_r14", "n": "Прокофьев – Вите надо выйти", "from": 3}, {"id": "k1", "n": "Tommy Cash – Espresso Macchiato", "from": 40}, {"id": "k2", "n": "Yolanda Be Cool – We No Speak Americano", "from": 18},
-{"id": "f4", "n": "HUNTR/X – Golden", "from": 61}, {"id": "f2", "n": "KAJ – Bara Bada Bastu", "from": 48}, {"id": "g1", "n": "Ray Parker Jr. – Ghostbusters", "from": 30}, {"id": "s1", "n": "Розовая пантера", "from": 11}, {"id": "t1", "n": "Шоу Бенни Хилла", "from": 2}, {"id": "c1", "n": "Sia – Chandelier", "from": 49}, {"id": "l1", "n": "Семейка Аддамс", "from": 3}],
-"tracks": [
-{"id": "a1", "n": "Caravan Palace - Lone Digger"},
-{"id": "a2", "n": "Caravan Palace Rock It For Me"},
-{"id": "a3", "n": "Caravan Palace - Miracle"},
-{"id": "a4", "n": "Jamie Berry Delight electro swing"},
-{"id": "w1", "n": "Shostakovich Waltz No. 2"},
-{"id": "w2", "n": "Taco Puttin' on the Ritz"},
-{"id": "w3", "n": "Offenbach Can Can Infernal Galop"},
-{"id": "k1", "n": "Tommy Cash Espresso Macchiato"},
-{"id": "k2", "n": "Yolanda Be Cool We No Speak Americano"},
-{"id": "g1", "n": "Ray Parker Jr Ghostbusters"},
-{"id": "g2", "n": "Spooky Scary Skeletons Living Tombstone remix"},
-{"id": "s1", "n": "Pink Panther Theme Henry Mancini"},
-{"id": "s2", "n": "Mission Impossible theme Lalo Schifrin original"},
-{"id": "t1", "n": "Yakety Sax Benny Hill theme"},
-{"id": "t2", "n": "Sabre Dance Khachaturian orchestra"},
-{"id": "c1", "n": "Sia Chandelier official audio"},
-{"id": "c2", "n": "Baltimora Tarzan Boy"},
-{"id": "l1", "n": "The Addams Family theme original Vic Mizzy"},
-{"id": "l2", "n": "Louis Armstrong Zat You Santa Claus"},
-{"id": "l3", "n": "You're A Mean One Mr Grinch song lyrics"},
-{"id": "l4", "n": "Леонид Утёсов Сердце тебе не хочется покоя"},
-{"id": "l5", "n": "Dean Martin Baby It's Cold Outside"},
-{"id": "f1", "n": "RAYE Where Is My Husband official audio"},
-{"id": "f2", "n": "KAJ Bara Bada Bastu lyrics"},
-{"id": "f3", "n": "Ваня Дмитриенко Шёлк"},
-{"id": "f4", "n": "HUNTR/X Golden KPop Demon Hunters official audio"},
-{"id": "d1", "n": "Король и Шут Лесник"},
-{"id": "d2", "n": "Saint-Saens Danse Macabre"},
-{"id": "m1", "n": "Peter Gunn theme Henry Mancini"},
-{"id": "m2", "n": "Taxi Driver main theme Bernard Herrmann"},
-{"id": "n1", "n": "haunted ballroom 1930s song vintage"},
-{"id": "n2", "n": "La Cumparsita tango instrumental"},
-{"id": "n3", "n": "Gymnopedie No 1 Erik Satie"},
-{"id": "b1", "n": "Bearwolf Годзилла"},
-{"id": "b2", "n": "Carol of the Bells epic trailer version"},
-{"id": "b3", "n": "Grieg In the Hall of the Mountain King electro swing remix"},
-{"id": "e1", "n": "Benny Goodman Sing Sing Sing"},
-{"id": "e2", "n": "Libertango Astor Piazzolla"},
-{"id": "x_r1", "n": "Ленинград – Экспонат (лабутены)"},
-{"id": "x_r4", "n": "Грибы – Тает лёд"},
-{"id": "x_r7", "n": "Руки Вверх – 18 мне уже"},
-{"id": "x_r3", "n": "Cream Soda и Хлеб – Плачу на техно"},
-{"id": "x_gang", "n": "PSY – Gangnam Style"},
-{"id": "x_macar", "n": "Los del Rio – Macarena"},
-{"id": "x_barbie", "n": "Aqua – Barbie Girl"},
-{"id": "x_n32", "n": "Верка Сердючка – Новогодняя"},
-{"id": "x_n35", "n": "Ленинград – Новый год"},
-{"id": "x_mariah", "n": "Mariah Carey – All I Want for Christmas"},
-{"id": "x_jbr", "n": "Jingle Bell Rock"},
-{"id": "x_d1", "n": "MIIA – Dynasty"},
-{"id": "x_r14", "n": "Прокофьев – Вите надо выйти"},
-{"id": "x_r15", "n": "Серёга – Чёрный бумер"},
-{"id": "x_k1", "n": "Тралалеро Тралала"},
-{"id": "x_apt", "n": "ROSÉ и Bruno Mars – APT."},
-{"id": "x_feliz", "n": "Jose Feliciano – Feliz Navidad"},
-{"id": "y_ballerina", "n": "Балерина Капучина"},
-{"id": "y_passo", "n": "Passo Bem Solto"},
-{"id": "y_gummy", "n": "Мармеладный мишка Гумми Бер"},
-{"id": "y_whatislove", "n": "Haddaway – What Is Love"}],
-"sfx": {}
+ "lists": {
+  "lobby": [
+   "x_mariah",
+   "x_jbr",
+   "x_feliz",
+   "x_n32",
+   "l5",
+   "l2"
+  ],
+  "act": [
+   "x_gang",
+   "x_apt",
+   "k2",
+   "x_macar",
+   "y_passo",
+   "a1"
+  ],
+  "fun": [
+   "x_r1",
+   "x_r3",
+   "x_r7",
+   "f2",
+   "k1",
+   "x_barbie",
+   "y_gummy",
+   "x_k1",
+   "y_whatislove",
+   "l3"
+  ],
+  "quiz": [
+   "s1",
+   "x_r14",
+   "l1",
+   "m1",
+   "t1"
+  ],
+  "calm": [
+   "s1",
+   "n2",
+   "w1",
+   "y_ballerina"
+  ],
+  "dark": [
+   "x_r14",
+   "m2"
+  ],
+  "meet": [
+   "m1"
+  ],
+  "boss": [
+   "b3",
+   "b1",
+   "b2"
+  ],
+  "cut": [
+   "l2"
+  ],
+  "end": [
+   "x_n35",
+   "x_n32",
+   "f4",
+   "x_mariah"
+  ],
+  "cut_intro": [
+   "x_jbr"
+  ],
+  "cut_final": [
+   "l2"
+  ],
+  "fin_win": [
+   "x_n32"
+  ],
+  "fin_lose": [
+   "n3"
+  ],
+  "chairs": [
+   "x_gang",
+   "x_apt",
+   "y_gummy",
+   "x_macar",
+   "k2",
+   "y_passo",
+   "t1"
+  ],
+  "mini_chairs": [
+   "x_gang",
+   "x_apt",
+   "y_gummy",
+   "x_macar",
+   "k2"
+  ],
+  "mini_bomb": [
+   "t2",
+   "b3",
+   "x_k1"
+  ],
+  "mini_waiter": [
+   "k1",
+   "t1",
+   "x_r1"
+  ],
+  "mini_disco": [],
+  "mini_olivie": [
+   "f2",
+   "x_r4",
+   "y_ballerina"
+  ],
+  "mini_chief": [
+   "b3",
+   "b1",
+   "b2"
+  ]
+ },
+ "melody": [
+  {
+   "id": "x_r1",
+   "n": "Ленинград – Экспонат (лабутены)",
+   "from": 61
+  },
+  {
+   "id": "x_r4",
+   "n": "Грибы – Тает лёд",
+   "from": 73
+  },
+  {
+   "id": "x_r7",
+   "n": "Руки Вверх – 18 мне уже",
+   "from": 44
+  },
+  {
+   "id": "x_r3",
+   "n": "Cream Soda и Хлеб – Плачу на техно",
+   "from": 59
+  },
+  {
+   "id": "x_r15",
+   "n": "Серёга – Чёрный бумер",
+   "from": 60
+  },
+  {
+   "id": "x_n32",
+   "n": "Верка Сердючка – Новогодняя",
+   "from": 31
+  },
+  {
+   "id": "x_n35",
+   "n": "Ленинград – Новый год",
+   "from": 45
+  },
+  {
+   "id": "x_r14",
+   "n": "Прокофьев – Вите надо выйти",
+   "from": 3
+  },
+  {
+   "id": "z_gaz67",
+   "n": "Газан – 67",
+   "from": 17
+  },
+  {
+   "id": "z_sneg",
+   "n": "Глюкоза – Снег идёт",
+   "from": 116
+  },
+  {
+   "id": "z_veter",
+   "n": "Натали – Ветер с моря дул",
+   "from": 12
+  },
+  {
+   "id": "z_karus",
+   "n": "Ара Мартиросян – Карусели",
+   "from": 47
+  },
+  {
+   "id": "z_kuhni",
+   "n": "Бонд с кнопкой – Кухни",
+   "from": 17
+  },
+  {
+   "id": "z_polechud",
+   "n": "«Поле чудес» – заставка",
+   "from": 0
+  },
+  {
+   "id": "z_bremen",
+   "n": "Бременские – Бяки-буки",
+   "from": 0
+  },
+  {
+   "id": "z_france",
+   "n": "Voskresenskii – Франсе (французский ля парфюм)",
+   "from": 55
+  },
+  {
+   "id": "z_reka",
+   "n": "Кадышева – Широка река",
+   "from": 90
+  },
+  {
+   "id": "z_flam",
+   "n": "Свиридова – Розовый фламинго",
+   "from": 62
+  },
+  {
+   "id": "z_gorod",
+   "n": "Корнелюк – Город, которого нет",
+   "from": 42
+  },
+  {
+   "id": "z_lyub",
+   "n": "NILETTO – Любимка",
+   "from": 61
+  }
+ ],
+ "tracks": [
+  {
+   "id": "a1",
+   "n": "Caravan Palace - Lone Digger"
+  },
+  {
+   "id": "a2",
+   "n": "Caravan Palace Rock It For Me"
+  },
+  {
+   "id": "a3",
+   "n": "Caravan Palace - Miracle"
+  },
+  {
+   "id": "a4",
+   "n": "Jamie Berry Delight electro swing"
+  },
+  {
+   "id": "w1",
+   "n": "Shostakovich Waltz No. 2"
+  },
+  {
+   "id": "w2",
+   "n": "Taco Puttin' on the Ritz"
+  },
+  {
+   "id": "w3",
+   "n": "Offenbach Can Can Infernal Galop"
+  },
+  {
+   "id": "k1",
+   "n": "Tommy Cash Espresso Macchiato"
+  },
+  {
+   "id": "k2",
+   "n": "Yolanda Be Cool We No Speak Americano"
+  },
+  {
+   "id": "g1",
+   "n": "Ray Parker Jr Ghostbusters"
+  },
+  {
+   "id": "g2",
+   "n": "Spooky Scary Skeletons Living Tombstone remix"
+  },
+  {
+   "id": "s1",
+   "n": "Pink Panther Theme Henry Mancini"
+  },
+  {
+   "id": "s2",
+   "n": "Mission Impossible theme Lalo Schifrin original"
+  },
+  {
+   "id": "t1",
+   "n": "Yakety Sax Benny Hill theme"
+  },
+  {
+   "id": "t2",
+   "n": "Sabre Dance Khachaturian orchestra"
+  },
+  {
+   "id": "c1",
+   "n": "Sia Chandelier official audio"
+  },
+  {
+   "id": "c2",
+   "n": "Baltimora Tarzan Boy"
+  },
+  {
+   "id": "l1",
+   "n": "The Addams Family theme original Vic Mizzy"
+  },
+  {
+   "id": "l2",
+   "n": "Louis Armstrong Zat You Santa Claus"
+  },
+  {
+   "id": "l3",
+   "n": "You're A Mean One Mr Grinch song lyrics"
+  },
+  {
+   "id": "l4",
+   "n": "Леонид Утёсов Сердце тебе не хочется покоя"
+  },
+  {
+   "id": "l5",
+   "n": "Dean Martin Baby It's Cold Outside"
+  },
+  {
+   "id": "f1",
+   "n": "RAYE Where Is My Husband official audio"
+  },
+  {
+   "id": "f2",
+   "n": "KAJ Bara Bada Bastu lyrics"
+  },
+  {
+   "id": "f3",
+   "n": "Ваня Дмитриенко Шёлк"
+  },
+  {
+   "id": "f4",
+   "n": "HUNTR/X Golden KPop Demon Hunters official audio"
+  },
+  {
+   "id": "d1",
+   "n": "Король и Шут Лесник"
+  },
+  {
+   "id": "d2",
+   "n": "Saint-Saens Danse Macabre"
+  },
+  {
+   "id": "m1",
+   "n": "Peter Gunn theme Henry Mancini"
+  },
+  {
+   "id": "m2",
+   "n": "Taxi Driver main theme Bernard Herrmann"
+  },
+  {
+   "id": "n1",
+   "n": "haunted ballroom 1930s song vintage"
+  },
+  {
+   "id": "n2",
+   "n": "La Cumparsita tango instrumental"
+  },
+  {
+   "id": "n3",
+   "n": "Gymnopedie No 1 Erik Satie"
+  },
+  {
+   "id": "b1",
+   "n": "Bearwolf Годзилла"
+  },
+  {
+   "id": "b2",
+   "n": "Carol of the Bells epic trailer version"
+  },
+  {
+   "id": "b3",
+   "n": "Grieg In the Hall of the Mountain King electro swing remix"
+  },
+  {
+   "id": "e1",
+   "n": "Benny Goodman Sing Sing Sing"
+  },
+  {
+   "id": "e2",
+   "n": "Libertango Astor Piazzolla"
+  },
+  {
+   "id": "x_r1",
+   "n": "Ленинград – Экспонат (лабутены)"
+  },
+  {
+   "id": "x_r4",
+   "n": "Грибы – Тает лёд"
+  },
+  {
+   "id": "x_r7",
+   "n": "Руки Вверх – 18 мне уже"
+  },
+  {
+   "id": "x_r3",
+   "n": "Cream Soda и Хлеб – Плачу на техно"
+  },
+  {
+   "id": "x_gang",
+   "n": "PSY – Gangnam Style"
+  },
+  {
+   "id": "x_macar",
+   "n": "Los del Rio – Macarena"
+  },
+  {
+   "id": "x_barbie",
+   "n": "Aqua – Barbie Girl"
+  },
+  {
+   "id": "x_n32",
+   "n": "Верка Сердючка – Новогодняя"
+  },
+  {
+   "id": "x_n35",
+   "n": "Ленинград – Новый год"
+  },
+  {
+   "id": "x_mariah",
+   "n": "Mariah Carey – All I Want for Christmas"
+  },
+  {
+   "id": "x_jbr",
+   "n": "Jingle Bell Rock"
+  },
+  {
+   "id": "x_d1",
+   "n": "MIIA – Dynasty"
+  },
+  {
+   "id": "x_r14",
+   "n": "Прокофьев – Вите надо выйти"
+  },
+  {
+   "id": "x_r15",
+   "n": "Серёга – Чёрный бумер"
+  },
+  {
+   "id": "x_k1",
+   "n": "Тралалеро Тралала"
+  },
+  {
+   "id": "x_apt",
+   "n": "ROSÉ и Bruno Mars – APT."
+  },
+  {
+   "id": "x_feliz",
+   "n": "Jose Feliciano – Feliz Navidad"
+  },
+  {
+   "id": "y_ballerina",
+   "n": "Балерина Капучина"
+  },
+  {
+   "id": "y_passo",
+   "n": "Passo Bem Solto"
+  },
+  {
+   "id": "y_gummy",
+   "n": "Мармеладный мишка Гумми Бер"
+  },
+  {
+   "id": "y_whatislove",
+   "n": "Haddaway – What Is Love"
+  }
+ ],
+ "sfx": {}
 }

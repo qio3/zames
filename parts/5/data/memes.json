@@ -1,6 +1,156 @@
 [
  {
   "q": {
+   "ru": "Опрос «Главный мем 2026 года»: кто обогнал тигра с собачкой?",
+   "en": "Poll “Top Russian meme of 2026”: who beat the tiger and the dog?"
+  },
+  "a": [
+   {
+    "ru": "Жираф из лотереи",
+    "en": "A giraffe from a lottery"
+   },
+   {
+    "ru": "Щука по велению",
+    "en": "A magic pike"
+   },
+   {
+    "ru": "Колобок",
+    "en": "Kolobok, the talking bun"
+   },
+   {
+    "ru": "Баба-яга на самокате",
+    "en": "Baba Yaga on a scooter"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "За Колобка из «Последнего богатыря» был каждый четвёртый. За кого ещё голосовать.",
+   "en": "One in four voted for the bun. Who else is there to vote for."
+  },
+  "src": "https://lenta.ru/news/2026/11/26/kolobok-protiv-sobachki-rossiyane-nazvali-glavnye-memy-2026-goda/"
+ },
+ {
+  "q": {
+   "ru": "«Возьми телефон, детка». Когда эту песню включали весь 2026-й?",
+   "en": "“Pick up the phone, baby.” When did people play this song in 2026?"
+  },
+  "a": [
+   {
+    "ru": "Когда звонит бывшая",
+    "en": "When an ex calls"
+   },
+   {
+    "ru": "Когда звонят из банка",
+    "en": "When the bank calls"
+   },
+   {
+    "ru": "Когда села батарея",
+    "en": "When the battery died"
+   },
+   {
+    "ru": "Когда не дозвониться",
+    "en": "When nobody picks up"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Рэпер Toxi$ станцевал дома на стриме под свой же трек. Этого хватило.",
+   "en": "Rapper Toxi$ danced to his own track at home on a stream. That was enough."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "«Могнуть» – главное новое слово 2026-го по Яндексу. Это как?",
+   "en": "“Mognut” is Yandex’s new word of 2026. What does it mean?"
+  },
+  "a": [
+   {
+    "ru": "Уснуть на планёрке",
+    "en": "To fall asleep in a meeting"
+   },
+   {
+    "ru": "Затмить всех красотой",
+    "en": "Outshine everyone with looks"
+   },
+   {
+    "ru": "Смочь, но завтра",
+    "en": "To manage, but tomorrow"
+   },
+   {
+    "ru": "Уронить шаурму",
+    "en": "To drop a kebab"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Виновата песня «Я тебя могну». Клип к ней нарисовали нейросети.",
+   "en": "Blame the song. Its video was drawn by neural networks."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "Рэпер Макан отслужил в армии. Что завирусилось в декабре 2026-го?",
+   "en": "Rapper Macan finished his army service. What went viral in December 2026?"
+  },
+  "a": [
+   {
+    "ru": "Его берет",
+    "en": "His beret"
+   },
+   {
+    "ru": "Его портянки",
+    "en": "His foot wraps"
+   },
+   {
+    "ru": "Его каша",
+    "en": "His porridge"
+   },
+   {
+    "ru": "Его походка",
+    "en": "His walk"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Вышел из части так, что повторяла вся страна. Участковые тоже.",
+   "en": "He walked out in a way the whole country copied. Policemen too."
+  },
+  "src": "https://habr.com/ru/companies/speshu_ai/articles/1124566/"
+ },
+ {
+  "q": {
+   "ru": "Что депутат из Брянска назвал угрозой нацбезопасности?",
+   "en": "What did a Bryansk deputy call a threat to national security?"
+  },
+  "a": [
+   {
+    "ru": "Громкий чих",
+    "en": "Loud sneezing"
+   },
+   {
+    "ru": "Танцы на парковке",
+    "en": "Parking lot dances"
+   },
+   {
+    "ru": "Мем «сикс-севен»",
+    "en": "The “six seven” meme"
+   },
+   {
+    "ru": "Оливье без горошка",
+    "en": "Salad without peas"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Мем набрал два миллиона упоминаний. Смысла в нём по-прежнему ноль.",
+   "en": "The meme got two million mentions. It still means nothing."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
    "ru": "Август 2025: подтанцовка Татьяны Булановой взорвала интернет. Чем?",
    "en": "August 2025: the backing dancers of Russian pop star Tatyana Bulanova went viral. Why?"
   },
@@ -28,36 +178,6 @@
    "en": "It was named “energy-saving dancing”. The singer was honest: they just weren't trying very hard."
   },
   "src": "https://msk1.ru/text/entertainment/2025/08/14/75826203/"
- },
- {
-  "q": {
-   "ru": "Глазго, 2024: билет на «фабрику Вонки» стоил 35 фунтов. Чем угощали детей?",
-   "en": "Glasgow, 2024: a “Willy Wonka” ticket cost £35. What treats did the kids get?"
-  },
-  "a": [
-   {
-    "ru": "Мармеладкой и глотком лимонада",
-    "en": "A jelly bean and a sip of lemonade"
-   },
-   {
-    "ru": "Рыбными палочками",
-    "en": "Fish fingers"
-   },
-   {
-    "ru": "Шоколадкой, одной на всех",
-    "en": "One chocolate bar between them"
-   },
-   {
-    "ru": "Запахом какао",
-    "en": "The smell of cocoa"
-   }
-  ],
-  "c": 0,
-  "fact": {
-   "ru": "Приехала полиция, деньги вернули. Зато злодей, который вылезал из-за зеркала, стал звездой.",
-   "en": "Police came, tickets were refunded, and the villain who crept out from behind a mirror became a star."
-  },
-  "src": "https://en.wikipedia.org/wiki/Willy%27s_Chocolate_Experience"
  },
  {
   "q": {
@@ -91,36 +211,6 @@
  },
  {
   "q": {
-   "ru": "2026 год, сайт-хит: пишешь чат-боту, а на самом деле отвечает…",
-   "en": "2026's hit website: you message a chatbot, but the one answering is…"
-  },
-  "a": [
-   {
-    "ru": "Мама программиста",
-    "en": "The programmer's mum"
-   },
-   {
-    "ru": "Человек, который играет робота",
-    "en": "A human pretending to be a bot"
-   },
-   {
-    "ru": "Попугай с клавиатурой",
-    "en": "A parrot with a keyboard"
-   },
-   {
-    "ru": "Никто, там обед",
-    "en": "Nobody, it's lunchtime"
-   }
-  ],
-  "c": 1,
-  "fact": {
-   "ru": "У сайта уже 25 миллионов гостей. На ответ даётся около минуты, и врать можно как настоящий ИИ.",
-   "en": "25 million visitors so far. You get about a minute to answer, and you may make things up like a real AI."
-  },
-  "src": "https://www.npr.org/2026/04/14/nx-s1-5776842/ai-chatbot-comedy-ben-palmer-chatgpt"
- },
- {
-  "q": {
    "ru": "Розыгрыш лета 2026: друг открыл ссылку, и его айфон начал…",
    "en": "The prank of summer 2026: your friend taps a link and their iPhone starts to…"
   },
@@ -151,36 +241,6 @@
  },
  {
   "q": {
-   "ru": "Мем «Стоять, ковбой»: кто пляшет в шляпе под Cotton Eye Joe?",
-   "en": "The cowboy meme of 2024: who is that dancing in a hat to Cotton Eye Joe?"
-  },
-  "a": [
-   {
-    "ru": "Куриный наггетс",
-    "en": "A chicken nugget"
-   },
-   {
-    "ru": "Кактус с усами",
-    "en": "A cactus with a moustache"
-   },
-   {
-    "ru": "Огурец в сапогах",
-    "en": "A gherkin in boots"
-   },
-   {
-    "ru": "Грустный пельмень",
-    "en": "A sad dumpling"
-   }
-  ],
-  "c": 0,
-  "fact": {
-   "ru": "Потом к нему пришли друзья: куриная ножка и макаронина. Вот и весь корпоратив.",
-   "en": "Then his friends showed up: a drumstick and a piece of pasta. And that's the office party."
-  },
-  "src": "https://t-j.ru/list/best-memes-2024/"
- },
- {
-  "q": {
    "ru": "Рыбацкая мудрость, от которой в конце 2024-го стонал весь рунет. Карась дуреет…",
    "en": "A line from Russian fishing videos took over the internet in late 2024. The carp goes crazy for…"
   },
@@ -208,66 +268,6 @@
    "en": "The phrase came from clickbait fishing titles. People started using it for their cats and dinners."
   },
   "src": "https://hi-tech.mail.ru/review/120057-karas-dureet/"
- },
- {
-  "q": {
-   "ru": "Самое обсуждаемое утро 2025-го: блогер встаёт до четырёх и трёт лицо…",
-   "en": "2025's most viral morning routine: a fitness guy gets up before 4 a.m. and rubs his face with…"
-  },
-  "a": [
-   {
-    "ru": "Холодцом",
-    "en": "Meat jelly"
-   },
-   {
-    "ru": "Банановой кожурой",
-    "en": "Banana peel"
-   },
-   {
-    "ru": "Вчерашней пиццей",
-    "en": "Last night's pizza"
-   },
-   {
-    "ru": "Тёплым ноутбуком",
-    "en": "A warm laptop"
-   }
-  ],
-  "c": 1,
-  "fact": {
-   "ru": "А ещё макает его в лёд с дорогой минералкой. Врачи говорят: кожура не поможет.",
-   "en": "He also dunks it in ice with fancy mineral water. Dermatologists say the peel does nothing."
-  },
-  "src": "https://tribune.com.pk/story/2535967/fitness-influencer-ashton-halls-ice-water-and-banana-peel-morning-routine-goes-viral"
- },
- {
-  "q": {
-   "ru": "Нью-Йорк, 2024: конкурс двойников Тимоти Шаламе. Кто внезапно пришёл?",
-   "en": "New York, 2024: a Timothée Chalamet lookalike contest. Who turned up out of nowhere?"
-  },
-  "a": [
-   {
-    "ru": "Его мама с критикой",
-    "en": "His mum, with notes"
-   },
-   {
-    "ru": "Сорок Ди Каприо",
-    "en": "Forty DiCaprios"
-   },
-   {
-    "ru": "Нотариус",
-    "en": "A notary"
-   },
-   {
-    "ru": "Сам Тимоти Шаламе",
-    "en": "Timothée Chalamet himself"
-   }
-  ],
-  "c": 3,
-  "fact": {
-   "ru": "Победитель получил 50 долларов. Настоящий Шаламе не участвовал: мало ли, проиграет.",
-   "en": "The winner got $50. The real one didn't compete. Imagine losing."
-  },
-  "src": "https://www.nbcnews.com/pop-culture/timothee-chalamet-appearance-lookalike-contest-washington-square-park-rcna177055"
  },
  {
   "q": {

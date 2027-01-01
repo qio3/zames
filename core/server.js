@@ -162,7 +162,7 @@ function handle(ws, m) {
   if (m.t === 'ans') return answer(p, m.v); if (m.t === 'act') return roles.act(p.id, m);
   if (m.t === 'emo') { toStage({ t: 'emo', id: p.id, e: String(m.e).slice(0, 8) }); if (R._emo) R._emo(p.id, m.e); flash(p.color, 500, 'up'); return; }
   if (m.t === 'snow' && S.phase === 'lobby') { toStage({ t: 'snow', id: p.id, to: players.get(m.id)?.on ? m.id : null }); return; } // снежок в лобби
-  if (m.t === 'toy') { const f = /^data:image\/png;base64,(.+)$/.exec(m.v || ''); if (!f || f[1].length > 6e5) return; const n = `${Date.now()}_${p.id}.png`; fs.writeFileSync(at('live/toys', n), Buffer.from(f[1], 'base64')); saga.toy(p.name, { color: p.color, art: 'toys/' + n }); toStage({ t: 'toy', id: p.id, name: p.name, color: p.color, art: 'toys/' + n }); flash(p.color, 1500, 'up'); push(); return; }
+  if (m.t === 'toy') { const f = /^data:image\/png;base64,(.+)$/.exec(m.v || ''); if (!f || f[1].length > 14e5) return; const n = `${Date.now()}_${p.id}.png`; fs.writeFileSync(at('live/toys', n), Buffer.from(f[1], 'base64')); saga.toy(p.name, { color: p.color, art: 'toys/' + n }); toStage({ t: 'toy', id: p.id, name: p.name, color: p.color, art: 'toys/' + n }); flash(p.color, 1500, 'up'); push(); return; }
   if (p.id !== hostId()) return;
   if (m.t === 'start') run(m.from ?? progPos, m.only); if (m.t === 'skip' && waiter) waiter.skip = true; if (m.t === 'pause') { paused = !paused; push(); } if (m.t === 'set') { if ('en' in m) SET.en = !!m.en; fs.writeFile(at('live/settings.json'), JSON.stringify(SET), () => { }); push(); } if (m.t === 'lobby') lobby(m.reset);
   if (m.t === 'kick' && players.has(m.id) && m.id !== p.id) { toPhone(m.id, { t: 'me', id: null }); players.delete(m.id); push(); }

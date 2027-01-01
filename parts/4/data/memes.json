@@ -1,6 +1,246 @@
 [
  {
   "q": {
+   "ru": "Советский диктор всерьёз рассказывает про Черемшу. Кто это?",
+   "en": "A Soviet announcer solemnly tells us about Cheremsha. What is it?"
+  },
+  "a": [
+   {
+    "ru": "Сосед по даче",
+    "en": "The neighbour at the dacha"
+   },
+   {
+    "ru": "Бабка с рынка",
+    "en": "A granny from the market"
+   },
+   {
+    "ru": "Помесь льва и зайца",
+    "en": "A lion crossed with a hare"
+   },
+   {
+    "ru": "Подводная лодка",
+    "en": "A submarine"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Картинка французская, 2020 года. Слово «Черемша» приписали в 2025-м. Просто так.",
+   "en": "The picture is French, from 2020. The word was added in 2025. For no reason."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "«Вот такие дела, собачка». Кто это говорит собаке?",
+   "en": "“That is how it is, doggy.” Who says it to the dog?"
+  },
+  "a": [
+   {
+    "ru": "Ветеринар после смены",
+    "en": "A vet after his shift"
+   },
+   {
+    "ru": "Дед Мороз под ёлкой",
+    "en": "Santa under the tree"
+   },
+   {
+    "ru": "Кот из холодильника",
+    "en": "A cat in the fridge"
+   },
+   {
+    "ru": "Тигр в дачном бассейне",
+    "en": "A tiger in a paddling pool"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Тигр рассказывает овчарке, как прошёл его день. Прошёл он хреново.",
+   "en": "The tiger tells a shepherd dog about his day. It was a crappy day."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "Стример просит мальчика продиктовать ID. Что тот отвечает?",
+   "en": "A streamer asks a boy to dictate his ID. What does the boy say?"
+  },
+  "a": [
+   {
+    "ru": "«Мама не разрешает»",
+    "en": "“Mom said no”"
+   },
+   {
+    "ru": "«Данил Колбасенко!»",
+    "en": "“Danil Kolbasenko!”"
+   },
+   {
+    "ru": "«Один, два, ёлочка»",
+    "en": "“One, two, Christmas tree”"
+   },
+   {
+    "ru": "«Сначала вы»",
+    "en": "“You first”"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Стример переспросил. Мальчик подумал и повторил: «Данил Колбасенко».",
+   "en": "The streamer asked again. The boy thought and repeated it."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "«Можно. А зачем?» Кто подарил стране лучший отказ от работы?",
+   "en": "“We could. But why?” Who gave the nation its best excuse not to work?"
+  },
+  "a": [
+   {
+    "ru": "Охранник «Пятёрочки»",
+    "en": "A supermarket guard"
+   },
+   {
+    "ru": "Сантехник из Твери",
+    "en": "A plumber from Tver"
+   },
+   {
+    "ru": "Директор с АвтоВАЗа",
+    "en": "A director at Lada"
+   },
+   {
+    "ru": "Кот Матроскин",
+    "en": "A cartoon cat"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Его спросили про «Ладу» не хуже BMW. Фразу потом зарегистрировали как товарный знак.",
+   "en": "He was asked about a Lada as good as a BMW. The phrase is now a trademark."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "Мальчику мяукают в телефонную трубку. Что он спрашивает?",
+   "en": "Someone meows into the phone at a boy. What does he ask?"
+  },
+  "a": [
+   {
+    "ru": "«Вы из банка?»",
+    "en": "“Are you from the bank?”"
+   },
+   {
+    "ru": "«Муся, это ты?»",
+    "en": "“Musya, is that you?”"
+   },
+   {
+    "ru": "«Папа, ты опять пил?»",
+    "en": "“Dad, drunk again?”"
+   },
+   {
+    "ru": "«Какой у вас номер?»",
+    "en": "“What is your number?”"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Потом Мусю нашли в болоте. Там же сидели тигр, манул и попугай Кеша.",
+   "en": "Musya was later found in a swamp, next to a tiger, a manul and a parrot."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "Рэпер Ганвест: «Фа, шнейне!» Что такое «шнейне»?",
+   "en": "Rapper Ganvest says: “Fa, shneine!” What is “shneine”?"
+  },
+  "a": [
+   {
+    "ru": "Снег с дождём",
+    "en": "Sleet"
+   },
+   {
+    "ru": "Чих с акцентом",
+    "en": "A sneeze with an accent"
+   },
+   {
+    "ru": "Всё дорогое, от «Шанель»",
+    "en": "Anything fancy, from “Chanel”"
+   },
+   {
+    "ru": "Немецкий суп",
+    "en": "A German soup"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "«Фа» – это «да». «Пепе» притягивает деньги. «Ватафа» – когда ты в ахуе.",
+   "en": "“Fa” means yes. “Pepe” attracts money. “Vatafa” is when you are shocked."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "Миллион упоминаний за 2026 год. Что такое бурмалда?",
+   "en": "A million mentions in 2026. What is “burmalda”?"
+  },
+  "a": [
+   {
+    "ru": "Суп из вчерашнего",
+    "en": "Yesterday’s soup"
+   },
+   {
+    "ru": "Причёска с начёсом",
+    "en": "A backcombed hairdo"
+   },
+   {
+    "ru": "Город под Рязанью",
+    "en": "A town near Ryazan"
+   },
+   {
+    "ru": "Бессмыслица. Или зверь",
+    "en": "Nonsense. Or an animal"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Зверя нарисовала нейросеть. Что он такое, не знает даже она.",
+   "en": "A neural network drew the animal. Even the network does not know what it is."
+  },
+  "src": "https://snob.ru/amp/3123982/"
+ },
+ {
+  "q": {
+   "ru": "«Ты не бойся ночи». С чем весь рунет танцевал под эту песню?",
+   "en": "“Do not fear the night.” What did the whole Runet dance with?"
+  },
+  "a": [
+   {
+    "ru": "Со шваброй",
+    "en": "A mop"
+   },
+   {
+    "ru": "С аэрогрилем",
+    "en": "An air fryer"
+   },
+   {
+    "ru": "С огнетушителем",
+    "en": "A fire extinguisher"
+   },
+   {
+    "ru": "С тёщей",
+    "en": "A mother-in-law"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Песню написала нейросеть. Аэрогриль не возражал.",
+   "en": "The song was written by AI. The air fryer did not object."
+  },
+  "src": "https://t-j.ru/best-internet-songs-2026/"
+ },
+ {
+  "q": {
    "ru": "2024 год, все тапают хомяка. Что скупали в России, чтобы тапать быстрее?",
    "en": "2024: everyone taps a cartoon hamster for crypto. What did Russians buy to tap faster?"
   },
@@ -28,126 +268,6 @@
    "en": "Demand on one marketplace jumped 179% in a month. Not a single neck got massaged."
   },
   "src": "https://snob.ru/news/v-rossii-vyros-spros-na-massazhery-kotorye-ispolzuiut-dlia-igry-v-hamster-combat/"
- },
- {
-  "q": {
-   "ru": "Мем 2024-го: на заводе треугольников по ленте едет кружок. Что говорит рабочий?",
-   "en": "2024 meme: a circle rolls down the line at the triangle factory. What does a worker say?"
-  },
-  "a": [
-   {
-    "ru": "«Видимо, теперь делаем круги»",
-    "en": "“I guess we doin' circles now”"
-   },
-   {
-    "ru": "«Это не наша смена»",
-    "en": "“Not my shift”"
-   },
-   {
-    "ru": "«Приделайте ему углы»",
-    "en": "“Give it some corners”"
-   },
-   {
-    "ru": "«Звоните квадратам»",
-    "en": "“Call the squares”"
-   }
-  ],
-  "c": 0,
-  "fact": {
-   "ru": "Комикс из Paint собрал 246 000 лайков за три дня. Вся взрослая работа в двух картинках.",
-   "en": "The MS Paint comic got 246,000 likes in three days. Every job you've ever had, in two panels."
-  },
-  "src": "https://knowyourmeme.com/memes/a-circle-in-the-triangle-factory-i-guess-we-doin-circles-now"
- },
- {
-  "q": {
-   "ru": "2026 год. Что люди пишут поиску Google, чтобы нейросеть растрогалась?",
-   "en": "2026. What do people type into Google to make its AI go all misty-eyed?"
-  },
-  "a": [
-   {
-    "ru": "«Мама сказала, ты умный»",
-    "en": "“Mum says you're clever”"
-   },
-   {
-    "ru": "«Я твой отец»",
-    "en": "“I am your father”"
-   },
-   {
-    "ru": "«Привет, я только что родился»",
-    "en": "“Hi, I was just born”"
-   },
-   {
-    "ru": "«Ты сегодня хоть поел?»",
-    "en": "“Have you eaten today?”"
-   }
-  ],
-  "c": 2,
-  "fact": {
-   "ru": "ИИ поздравляет с прибытием и удивляется, что новорождённый уже умеет печатать.",
-   "en": "The AI congratulates you on your arrival and marvels that a newborn can already type."
-  },
-  "src": "https://meme.com/meme-of-the-year/2026"
- },
- {
-  "q": {
-   "ru": "Из-за чего весной 2025 года переругался весь интернет?",
-   "en": "What was the whole internet fighting about in spring 2025?"
-  },
-  "a": [
-   {
-    "ru": "Есть ли у пингвинов колени",
-    "en": "Do penguins have knees"
-   },
-   {
-    "ru": "Суп – это мокрый салат?",
-    "en": "Is soup just a wet salad"
-   },
-   {
-    "ru": "Кто доел последний мандарин",
-    "en": "Who ate the last tangerine"
-   },
-   {
-    "ru": "Побьют ли сто мужиков одну гориллу",
-    "en": "Could 100 men beat one gorilla"
-   }
-  ],
-  "c": 3,
-  "fact": {
-   "ru": "Учёные ответили всерьёз: побьют, если будут слаженно работать в команде. То есть нет.",
-   "en": "Scientists weighed in: yes, if the men stay organised and selfless. So, no."
-  },
-  "src": "https://www.yahoo.com/entertainment/articles/best-memes-2025-6-7-100000793.html"
- },
- {
-  "q": {
-   "ru": "Сентябрь 2026. Учёные выложили карту мозга мухи. Что с ней сделали программисты?",
-   "en": "September 2026. Scientists publish a map of a fly's brain. What did coders do with it?"
-  },
-  "a": [
-   {
-    "ru": "Записали к психологу",
-    "en": "Booked it a therapist"
-   },
-   {
-    "ru": "Посадили играть в Doom",
-    "en": "Sat it down to play Doom"
-   },
-   {
-    "ru": "Назначили начальником отдела",
-    "en": "Made it head of department"
-   },
-   {
-    "ru": "Подключили к мухобойке",
-    "en": "Wired it to a fly swatter"
-   }
-  ],
-  "c": 1,
-  "fact": {
-   "ru": "Ещё цифровая муха паркует машину. У некоторых мозг побольше, а права всё никак.",
-   "en": "It also parks a car. Some of us have much bigger brains and still no licence."
-  },
-  "src": "https://t-j.ru/brain-fly-meme/"
  },
  {
   "q": {
@@ -208,95 +328,5 @@
    "en": "The meme was named “self-inflation”. The buyer even sent a photo in a wet, foamy puffer."
   },
   "src": "https://daily.afisha.ru/infoporn/39180-ochen-neobychnyy-god-zayka-vspominaem-memy-2026-go-ot-neyrofruktov-do-gimna-aerogrilya/"
- },
- {
-  "q": {
-   "ru": "2025 год. Мир влюбился в «сыщика» в шляпе у ограбленного Лувра. Кем он оказался?",
-   "en": "2025. The world fell for a dapper “detective” outside the robbed Louvre. Who was he?"
-  },
-  "a": [
-   {
-    "ru": "Продавцом шляп",
-    "en": "A hat salesman"
-   },
-   {
-    "ru": "Призраком оперы в отпуске",
-    "en": "The Phantom on holiday"
-   },
-   {
-    "ru": "Школьником пятнадцати лет",
-    "en": "A fifteen-year-old schoolboy"
-   },
-   {
-    "ru": "Картинкой из нейросети",
-    "en": "An AI picture"
-   }
-  ],
-  "c": 2,
-  "fact": {
-   "ru": "Пришёл с семьёй в музей, а там закрыто. Говорит, он и в школу так ходит.",
-   "en": "He'd come to see the museum with his family, but it was shut. He says he goes to school like that."
-  },
-  "src": "https://npr.org/2025/11/09/nx-s1-5603370/louvre-heist-picture-teen-interview"
- },
- {
-  "q": {
-   "ru": "Олимпиада в Париже, 2024. Кого изобразила брейк-дансерша Рэйган?",
-   "en": "Paris Olympics, 2024. Which animal did breakdancer Raygun bring to the floor?"
-  },
-  "a": [
-   {
-    "ru": "Креветку на пенсии",
-    "en": "A retired shrimp"
-   },
-   {
-    "ru": "Кенгуру",
-    "en": "A kangaroo"
-   },
-   {
-    "ru": "Страуса, который ищет ключи",
-    "en": "An ostrich looking for its keys"
-   },
-   {
-    "ru": "Коалу в понедельник",
-    "en": "A koala on a Monday"
-   }
-  ],
-  "c": 1,
-  "fact": {
-   "ru": "Судьи дали ноль баллов, интернет – вечную славу. У неё, кстати, учёная степень по брейк-дансу.",
-   "en": "Zero points from the judges, eternal glory from the internet. She has a PhD in breaking, too."
-  },
-  "src": "https://ca.sports.yahoo.com/news/meet-the-36-year-old-aussie-college-professor-who-lit-up-breaking-at-the-paris-olympics-and-didnt-score-a-point-191414440.html"
- },
- {
-  "q": {
-   "ru": "Мем «АВАВА»: маленький пушистый даман орёт на весь интернет. Кто его родня?",
-   "en": "The “AWAWA” meme: a tiny fluffy hyrax screams at the internet. Who is its relative?"
-  },
-  "a": [
-   {
-    "ru": "Хомяк",
-    "en": "The hamster"
-   },
-   {
-    "ru": "Чайка",
-    "en": "The seagull"
-   },
-   {
-    "ru": "Соседка снизу",
-    "en": "The lady downstairs"
-   },
-   {
-    "ru": "Слон",
-    "en": "The elephant"
-   }
-  ],
-  "c": 3,
-  "fact": {
-   "ru": "У дамана даже есть крошечные бивни. Остальное он добирает громкостью.",
-   "en": "It even has tiny tusks. It makes up the rest in volume."
-  },
-  "src": "https://www.smithsonianmag.com/science-nature/what-in-the-world-is-a-rock-hyrax-89077364/"
  }
 ]

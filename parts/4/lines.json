@@ -15,6 +15,7 @@
   "t_emoji": ["Кино из смайликов. Кто угадает последним, тот смотрит титры.", "Movies made of emojis. The slowest one watches the credits.", "n"],
   "t_duel": ["Дуэль! Оружие – язык. У некоторых оно заряжено с утра.", "A duel! The weapon is your tongue. Some have been loaded since morning.", "n"],
   "t_quiz": ["Экзамен! Шпаргалки в оливье искать бесполезно, я проверила.", "An exam! No cheat sheets in the salad, I checked.", "goat"],
+  "t_memes": ["Мемный экзамен! Сейчас узнаем, кто из вас живёт в интернете.", "Meme exam! Let us find out who lives on the internet.", "goat"],
   "t_caption": ["Картинка есть, мозгов нет. Придумай подпись!", "We have a picture and no brains. Write a caption!", "f"],
   "t_tf": ["Правда или пиздёж? Половину придумала жизнь, половину – коза.", "True or bullshit? Life made up half of it, the goat did the rest.", "n"],
   "t_phone": ["Испорченный телефон. Художники, готовьтесь к позору!", "Broken telephone. Artists, prepare for shame!", "f"],

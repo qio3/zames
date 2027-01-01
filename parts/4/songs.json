@@ -356,36 +356,6 @@
  },
  "melody": [
   {
-   "id": "x_lastxmas",
-   "n": "Wham! – Last Christmas",
-   "from": 17
-  },
-  {
-   "id": "x_abba",
-   "n": "ABBA – Happy New Year",
-   "from": 59
-  },
-  {
-   "id": "x_rick",
-   "n": "Rick Astley – Never Gonna Give You Up",
-   "from": 42
-  },
-  {
-   "id": "l2",
-   "n": "a-ha – Take On Me",
-   "from": 53
-  },
-  {
-   "id": "e1",
-   "n": "Europe – The Final Countdown",
-   "from": 116
-  },
-  {
-   "id": "l1",
-   "n": "Земляне – Трава у дома",
-   "from": 67
-  },
-  {
    "id": "x_avariya",
    "n": "Дискотека Авария – Новогодняя",
    "from": 60
@@ -394,6 +364,21 @@
    "id": "x_steklovata",
    "n": "Стекловата – Новый год",
    "from": 82
+  },
+  {
+   "id": "x_elki",
+   "n": "Верка Сердючка – Ёлки",
+   "from": 37
+  },
+  {
+   "id": "x_potolok",
+   "n": "Эдуард Хиль – Потолок ледяной",
+   "from": 50
+  },
+  {
+   "id": "e2",
+   "n": "Три белых коня («Чародеи»)",
+   "from": 35
   },
   {
    "id": "x_r2",
@@ -411,79 +396,99 @@
    "from": 74
   },
   {
-   "id": "x_pedro",
-   "n": "Raffaella Carrà – Pedro",
+   "id": "x_r9",
+   "n": "Катя Лель – Мой мармеладный",
+   "from": 40
+  },
+  {
+   "id": "l1",
+   "n": "Земляне – Трава у дома",
+   "from": 67
+  },
+  {
+   "id": "z_cheremsha",
+   "n": "Газан – Черемша",
+   "from": 6
+  },
+  {
+   "id": "z_sent",
+   "n": "Шуфутинский – Третье сентября",
+   "from": 84
+  },
+  {
+   "id": "z_bozhe",
+   "n": "Натали – О боже, какой мужчина!",
    "from": 44
   },
   {
-   "id": "f1",
-   "n": "Blue Swede – Hooked on a Feeling",
-   "from": 0
-  },
-  {
-   "id": "x_crab",
-   "n": "Noisestorm – Crab Rave",
-   "from": 43
-  },
-  {
-   "id": "x_astro",
-   "n": "Vicetone – Astronomia (танец с гробом)",
+   "id": "z_kon",
+   "n": "Любэ – Конь",
    "from": 30
   },
   {
-   "id": "x_sand",
-   "n": "Darude – Sandstorm",
-   "from": 91
+   "id": "z_centr",
+   "n": "Михаил Круг – Владимирский централ",
+   "from": 85
   },
   {
-   "id": "x_levan",
-   "n": "Loituma – Ievan Polkka",
-   "from": 28
+   "id": "z_taxi",
+   "n": "Боярский – Зеленоглазое такси",
+   "from": 55
   },
   {
-   "id": "x_d17",
-   "n": "Bag Raiders – Shooting Stars",
-   "from": 22
+   "id": "z_rozvino",
+   "n": "Элджей и Feduk – Розовое вино",
+   "from": 4
   },
   {
-   "id": "y_crazyfrog",
-   "n": "Crazy Frog – Axel F",
-   "from": 14
+   "id": "z_mognu",
+   "n": "ЦУЕФА – Я тебя могну",
+   "from": 41
   },
   {
-   "id": "y_chipi",
-   "n": "Chipi Chipi Chapa Chapa",
-   "from": 32
+   "id": "z_dinast",
+   "n": "VILLIAN и Madk1d – Династия",
+   "from": 60
   },
   {
-   "id": "y_oiia",
-   "n": "OIIA OIIA (кот крутится)",
-   "from": 32
-  },
-  {
-   "id": "x_potolok",
-   "n": "Эдуард Хиль – Потолок ледяной",
-   "from": 50
-  },
-  {
-   "id": "x_elki",
-   "n": "Верка Сердючка – Ёлки",
+   "id": "z_nobody",
+   "n": "Toxi$ – NOBODY (Возьми телефон, детка)",
    "from": 0
   },
   {
-   "id": "x_r9",
-   "n": "Катя Лель – Мой мармеладный",
+   "id": "z_noch",
+   "n": "ENZRO – Ты не бойся ночи (гимн аэрогриля)",
+   "from": 49
+  },
+  {
+   "id": "z_tanyuha2",
+   "n": "Игорёк – My Love Танюха",
+   "from": 18
+  },
+  {
+   "id": "z_pchela",
+   "n": "«Ну, погоди!»",
    "from": 0
   },
   {
-   "id": "e2",
-   "n": "Три белых коня («Чародеи»)",
-   "from": 35
+   "id": "z_bumaga",
+   "n": "«Бригада» – та самая тема",
+   "from": 58
   },
   {
-   "id": "l3",
-   "n": "David Bowie – Starman",
-   "from": 57
+   "id": "z_imper",
+   "n": "Аллегрова – Императрица",
+   "from": 90
+  },
+  {
+   "id": "z_mirazh",
+   "n": "Мираж – Музыка нас связала",
+   "from": 52
+  },
+  {
+   "id": "z_babki",
+   "n": "Бурановские бабушки – Party for Everybody",
+   "from": 142
   }
  ]
 }

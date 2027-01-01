@@ -92,6 +92,7 @@ exports.make = R => ({
     baba: { n: B('БОСС: Снежная баба', 'BOSS: The Snow Hag'), icon: '⛄', ctl: { t: 'lrb', l: B('СНЕЖОК', 'SNOWBALL') }, how: B('Все на бабу! Кидай снежки, беги из красных зон.', 'All against the hag! Throw snowballs, flee red zones.') },
     emoji: { n: B('Кино из эмодзи', 'Emoji Cinema'), icon: '🍿', how: B('Угадай фильм или песню. Быстрее – больше очков.', 'Guess the film or song. Faster means more points.') },
     duel: { n: B('Дуэль на языках', 'Battle of Tongues'), icon: '⚔️', how: B('Двое дописывают одну фразу, остальные судят.', 'Two finish the same phrase, the rest judge.') },
+    memes: { n: B('Мемный экзамен', 'Meme Exam'), icon: '🐸', how: B('Русские мемы последних лет. Быстрее – больше очков.', 'Russian memes of recent years. Faster means more points.') },
     quiz: { n: B('Новогодний экзамен', 'New Year Exam'), icon: '🎄', how: B('Вопросы для трезвых. Отвечай быстро, сколько есть.', 'Questions for the sober. Answer fast anyway.') },
     caption: { n: B('Подпиши это', 'Caption This'), icon: '✍️', how: B('Придумай подпись. Самая смешная побеждает.', 'Write a caption. The funniest one wins.') },
     tf: { n: B('Правда или пиздёж', 'True or Bullshit'), icon: '🤥', how: B('Было на самом деле или коза придумала?', 'Did it really happen or did the goat make it up?') },
@@ -104,8 +105,8 @@ exports.make = R => ({
     joke: { n: B('Продолжи фразу', 'Finish the Phrase'), icon: '🤡', how: B('Допиши одно слово или два. Краснеть разрешается.', 'Add a word or two. Blushing is allowed.') },
     wheel: { n: B('Колесо судьбы', 'Wheel of Doom'), icon: '🎡', how: B('Колесо выбирает жертву. Жертва не спорит.', 'The wheel picks a victim. The victim obeys.') },
   },
-  program: [{ k: 'last' }, { k: 'cut', c: 'intro' }, { k: 'mini', g: 'rope' }, { k: 'emoji', n: 3 }, { k: 'duel' }, { k: 'mini', g: 'snowball' }, { k: 'quiz', n: 3 }, { k: 'caption', n: 1 }, { k: 'scores' },
-    { k: 'mini', g: 'hush' }, { k: 'tf', n: 4 }, { k: 'phone' }, { k: 'micro' }, { k: 'persuade' }, { k: 'mini', g: 'catch' }, { k: 'mug' }, { k: 'melody', n: 4 }, { k: 'scores' },
+  program: [{ k: 'last' }, { k: 'cut', c: 'intro' }, { k: 'mini', g: 'rope' }, { k: 'emoji', n: 3 }, { k: 'duel' }, { k: 'mini', g: 'snowball' }, { k: 'memes', n: 4 }, { k: 'caption', n: 1 }, { k: 'scores' },
+    { k: 'mini', g: 'hush' }, { k: 'tf', n: 4 }, { k: 'phone' }, { k: 'micro' }, { k: 'persuade' }, { k: 'mini', g: 'catch' }, { k: 'mug' }, { k: 'melody', n: 5 }, { k: 'scores' },
     { k: 'mini', g: 'rink' }, { k: 'who', n: 3 }, { k: 'joke', n: 1 }, { k: 'wheel' }, { k: 'mini', g: 'baba', boss: true }, { k: 'cut', c: 'final' }],
   data: {
     jokes, phrases, who, wheel,

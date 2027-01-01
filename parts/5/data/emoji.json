@@ -22,28 +22,6 @@
   "c": 2
  },
  {
-  "e": "😈👠👜☕",
-  "a": [
-   {
-    "ru": "Дьявол носит Prada",
-    "en": "The Devil Wears Prada"
-   },
-   {
-    "ru": "Секс в большом городе",
-    "en": "Sex and the City"
-   },
-   {
-    "ru": "Круэлла",
-    "en": "Cruella"
-   },
-   {
-    "ru": "Красотка",
-    "en": "Pretty Woman"
-   }
-  ],
-  "c": 0
- },
- {
   "e": "👣🏢💥🎄",
   "a": [
    {
@@ -64,28 +42,6 @@
    }
   ],
   "c": 3
- },
- {
-  "e": "🐺💵🛥️💊",
-  "a": [
-   {
-    "ru": "Танцующий с волками",
-    "en": "Dances with Wolves"
-   },
-   {
-    "ru": "Волк с Уолл-стрит",
-    "en": "The Wolf of Wall Street"
-   },
-   {
-    "ru": "Великий Гэтсби",
-    "en": "The Great Gatsby"
-   },
-   {
-    "ru": "Ну, погоди!",
-    "en": "Nu, pogodi! (Well, Just You Wait!)"
-   }
-  ],
-  "c": 1
  },
  {
   "e": "🧙‍♀️🏢🐴🐴🐴",
@@ -110,50 +66,6 @@
   "c": 0
  },
  {
-  "e": "🐼🥋🍜🐢",
-  "a": [
-   {
-    "ru": "Черепашки-ниндзя",
-    "en": "Teenage Mutant Ninja Turtles"
-   },
-   {
-    "ru": "Карате-пацан",
-    "en": "The Karate Kid"
-   },
-   {
-    "ru": "Кунг-фу Панда",
-    "en": "Kung Fu Panda"
-   },
-   {
-    "ru": "Братец медвежонок",
-    "en": "Brother Bear"
-   }
-  ],
-  "c": 2
- },
- {
-  "e": "🧝🗽🍝🎅",
-  "a": [
-   {
-    "ru": "Властелин колец",
-    "en": "The Lord of the Rings"
-   },
-   {
-    "ru": "Один дома 2",
-    "en": "Home Alone 2"
-   },
-   {
-    "ru": "Плохой Санта",
-    "en": "Bad Santa"
-   },
-   {
-    "ru": "Эльф",
-    "en": "Elf"
-   }
-  ],
-  "c": 3
- },
- {
   "e": "💎🦾🚢🏝️",
   "a": [
    {
@@ -176,25 +88,113 @@
   "c": 1
  },
  {
-  "e": "🇬🇧❤️🪧🎄",
+  "e": "🪖👨‍🏫🧑‍🦲🧸",
   "a": [
    {
-    "ru": "Реальная любовь",
-    "en": "Love Actually"
+    "ru": "Кавказская пленница",
+    "en": "Kidnapping, Caucasian Style"
    },
    {
-    "ru": "Дневник Бриджит Джонс",
-    "en": "Bridget Jones's Diary"
+    "ru": "Операция «Ы»",
+    "en": "Operation Y"
    },
    {
-    "ru": "Четыре свадьбы и похороны",
-    "en": "Four Weddings and a Funeral"
+    "ru": "Иван Васильевич меняет профессию",
+    "en": "Ivan Vasilievich"
    },
    {
-    "ru": "Ноттинг-Хилл",
-    "en": "Notting Hill"
+    "ru": "Джентльмены удачи",
+    "en": "Gentlemen of Fortune"
+   }
+  ],
+  "c": 3
+ },
+ {
+  "e": "🍊👂🐊🎂",
+  "a": [
+   {
+    "ru": "Чебурашка",
+    "en": "Cheburashka"
+   },
+   {
+    "ru": "38 попугаев",
+    "en": "38 Parrots"
+   },
+   {
+    "ru": "Ну, погоди!",
+    "en": "Well, Just You Wait!"
+   },
+   {
+    "ru": "Простоквашино",
+    "en": "Prostokvashino"
    }
   ],
   "c": 0
+ },
+ {
+  "e": "🏗️😴👮🎓",
+  "a": [
+   {
+    "ru": "Афоня",
+    "en": "Afonya"
+   },
+   {
+    "ru": "Операция «Ы»",
+    "en": "Operation Y"
+   },
+   {
+    "ru": "Джентльмены удачи",
+    "en": "Gentlemen of Fortune"
+   },
+   {
+    "ru": "Девчата",
+    "en": "The Girls"
+   }
+  ],
+  "c": 1
+ },
+ {
+  "e": "☀️🏜️👳‍♀️💣",
+  "a": [
+   {
+    "ru": "Иван Васильевич меняет профессию",
+    "en": "Ivan Vasilievich"
+   },
+   {
+    "ru": "Кавказская пленница",
+    "en": "Kidnapping, Caucasian Style"
+   },
+   {
+    "ru": "Неуловимые мстители",
+    "en": "The Elusive Avengers"
+   },
+   {
+    "ru": "Белое солнце пустыни",
+    "en": "White Sun of the Desert"
+   }
+  ],
+  "c": 3
+ },
+ {
+  "e": "🎄✈️🥋📞",
+  "a": [
+   {
+    "ru": "Экипаж",
+    "en": "Air Crew"
+   },
+   {
+    "ru": "Ёлки",
+    "en": "Yolki"
+   },
+   {
+    "ru": "Самый лучший день",
+    "en": "The Best Day Ever"
+   },
+   {
+    "ru": "Ирония судьбы",
+    "en": "The Irony of Fate"
+   }
+  ],
+  "c": 1
  }
 ]

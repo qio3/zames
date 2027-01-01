@@ -30,7 +30,7 @@ exports.make = () => ({
   program: [
     { k: 'last' }, { k: 'cut', c: 'intro' }, { k: 'mini', g: 'chairs' }, { k: 'memes', n: 3 }, { k: 'joke', n: 2 }, { k: 'mini', g: 'bomb' }, { k: 'tf', n: 4 }, { k: 'cards', n: 1 }, { k: 'scores' },
     { k: 'mini', g: 'waiter' }, { k: 'zoom', n: 3 }, { k: 'sync', n: 3 }, { k: 'persuade' }, { k: 'mini', g: 'disco' }, { k: 'caption', n: 1, src: 'selfie' }, { k: 'mug' }, { k: 'emoji', n: 3 }, { k: 'scores' },
-    { k: 'mini', g: 'olivie' }, { k: 'wrote', n: 2 }, { k: 'croc', n: 2 }, { k: 'melody', n: 4 }, { k: 'mini', g: 'chief', boss: true }, { k: 'cut', c: 'final' }],
+    { k: 'mini', g: 'olivie' }, { k: 'wrote', n: 2 }, { k: 'croc', n: 2 }, { k: 'melody', n: 5 }, { k: 'mini', g: 'chief', boss: true }, { k: 'cut', c: 'final' }],
   data: {
     caption: 'selfie',
     mug: { q: B('Нарисуй начальника', 'Draw the boss'), as: 'chief', icon: '👔', vote: B('Кого сажаем в кресло?', 'Who gets the big chair?'), win: B('Эта рожа ждёт вас в финале', 'This face is waiting for you in the finale') },
