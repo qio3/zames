@@ -1,0 +1,76 @@
+{
+ "v": 1,
+ "parts": {
+  "3": {
+   "n": "3",
+   "at": 1798765243232,
+   "won": false,
+   "end": "lost",
+   "good": -1,
+   "endN": {
+    "ru": "Грустный Крампус",
+    "en": "Sad Krampus"
+   },
+   "spirit": 60,
+   "stars": {
+    "got": 4,
+    "max": 4
+   },
+   "champ": "Артем",
+   "last": "Алина",
+   "traitors": [],
+   "jailed": [],
+   "caught": 0,
+   "scores": [
+    {
+     "id": "d3hbby2",
+     "name": "Артем",
+     "emoji": "🎅",
+     "color": "#1e90ff",
+     "score": 12300
+    },
+    {
+     "id": "hp3k642",
+     "name": "Даня",
+     "emoji": "🐐",
+     "color": "#ff4757",
+     "score": 10920
+    },
+    {
+     "id": "wh8djty",
+     "name": "Сашичъ",
+     "emoji": "🦄",
+     "color": "#2ed573",
+     "score": 8390
+    },
+    {
+     "id": "4gsyspn",
+     "name": "Антон",
+     "emoji": "🎅",
+     "color": "#18dcff",
+     "score": 7230
+    },
+    {
+     "id": "j1vq0p6",
+     "name": "Алина",
+     "emoji": "🦄",
+     "color": "#ffa502",
+     "score": 6210
+    }
+   ],
+   "ch": {
+    "way": "crank"
+   },
+   "flags": {
+    "krampus": "boss"
+   }
+  }
+ },
+ "seen": {
+  "3": [
+   "friend",
+   "lost"
+  ]
+ },
+ "hist": []
+}
