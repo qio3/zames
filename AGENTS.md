@@ -23,7 +23,7 @@ bash setup.sh
 
 Агенту: ключ не вводить, не просить прислать его в чат и не читать файл `live/deepseek.key`. Попросите человека вставить ключ самому. Есть он или нет, покажет `node core/doctor.js`.
 
-Людям: имена и фразы игроков уходят в DeepSeek, а без ключа ничего никуда не отправляется.
+Людям: с ключом имена и фразы игроков уходят в DeepSeek, без ключа – нет. Фразы, которые игра читает вслух, в любом случае озвучивает интернет-голос Microsoft Edge.
 
 Запасной вариант без интернета: `bash setup.sh --local-llm` ставит Ollama и модель на 4–10 ГБ. Она работает, только когда ключа нет.
 
@@ -115,7 +115,7 @@ node core/start.js 4 --tv     # Android TV or Chromecast over Wi-Fi, found autom
 ```
 
 - Start it in Terminal so it outlives your session: `open Играть.command`. Stop with Ctrl+C or `node core/start.js --stop`.
-- On first start the game asks a human for a DeepSeek API key, Enter skips it. Agents: never type the key, never ask for it in chat, never read `live/deepseek.key`. The key page is `http://127.0.0.1:2027/key`, on this computer only. Names and phrases of the players are sent to DeepSeek; without a key nothing is sent anywhere.
+- On first start the game asks a human for a DeepSeek API key, Enter skips it. Agents: never type the key, never ask for it in chat, never read `live/deepseek.key`. The key page is `http://127.0.0.1:2027/key`, on this computer only. With a key, names and phrases of the players are sent to DeepSeek, without it they are not. Phrases read aloud are always sent to the Microsoft Edge online voice.
 - Players: join the same Wi-Fi as the computer, scan the code on the TV, choose English, take a selfie. Nothing to install.
 - No sound on the TV: System Settings → Sound → Output → the TV. Phones cannot connect: same Wi-Fi, not a guest network, allow incoming connections for `node` in the firewall. TV not found: allow Local Network access for your terminal app.
 - Never commit `config.json`, `live/`, music, voices or photos: the repository is public.

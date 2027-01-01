@@ -5,7 +5,7 @@
 # Запускать можно сколько угодно раз: готовое не трогает, недостающее доделывает.
 Set-Location $PSScriptRoot
 [Console]::OutputEncoding = [Text.Encoding]::UTF8; $env:PYTHONUTF8 = '1'
-$llm = $false; $voice = $true; $model = $env:LLM_MODEL; $parts = ''; $langs = @('--ru'); $bad = @()
+$llm = $false; $voice = $true; $model = $env:LLM_MODEL; $parts = ''; $langs = @('--ru'); $fresh = $false; $bad = @()
 for ($i = 0; $i -lt $args.Count; $i++) {
   switch -regex ($args[$i]) {
     '^--?local-?llm$' { $llm = $true } '^--?no-?voice$' { $voice = $false } '^--?en$' { $langs = @() } '^--?model$' { $model = $args[++$i] } '^--?parts$' { $parts = $args[++$i] }
@@ -18,7 +18,7 @@ function Test-Cmd($n) { [bool](Get-Command $n -ErrorAction SilentlyContinue) }
 function Update-Path { $env:Path = (@($env:Path) + [Environment]::GetEnvironmentVariable('Path', 'User') + [Environment]::GetEnvironmentVariable('Path', 'Machine')) -join ';' }
 function Install-App($id, $name) {
   if (-not (Test-Cmd winget)) { Write-Host "Нет winget. Поставьте $name сами и запустите ещё раз."; $script:bad += $name; return }
-  winget install --id $id -e --silent --accept-package-agreements --accept-source-agreements | Out-Host; Update-Path
+  $script:fresh = $true; winget install --id $id -e --silent --accept-package-agreements --accept-source-agreements | Out-Host; Update-Path
 }
 function Test-Node { (Test-Cmd node) -and ([int](node -p 'process.versions.node.split(String.fromCharCode(46))[0]') -ge 20) }
 function Test-Py($p) { if (-not $p) { return $false }; try { & $p -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>$null; $LASTEXITCODE -eq 0 } catch { $false } }
@@ -77,4 +77,5 @@ if ($llm) {
 Write-Step 'Проверка'
 node core/doctor.js; $ok = $LASTEXITCODE
 if ($bad) { Write-Host "`nНе получилось: $($bad -join '; ')`nЗапустите setup.ps1 ещё раз: готовое он пропустит."; exit 1 }
+if ($fresh) { Write-Host "`nПоставлены новые программы. Игру запускайте из нового окна, в этом их ещё не видно." }
 exit $ok

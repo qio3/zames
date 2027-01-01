@@ -69,7 +69,7 @@ const TTY = process.stdin.isTTY && process.stdout.isTTY, SILENT = cfg.llm === fa
 // ключ спрашиваем один раз и только у человека в терминале; вместо символов точки
 const askKey = () => new Promise(done => {
   const I = process.stdin; if (SILENT || E.hasKey() || !TTY) return done();
-  say('Герои отвечают живыми фразами через DeepSeek. Имена и фразы игроков уходят туда, без ключа ничего никуда не отправляется.'); const ask = 'Вставь ключ DeepSeek (Enter – играть без него): '; let v = '';
+  say('Герои отвечают живыми фразами через DeepSeek. Имена и фразы игроков уходят туда; без ключа – нет, герои отвечают заготовками.'); const ask = 'Вставь ключ DeepSeek (Enter – играть без него): '; let v = '';
   const end = () => { I.setRawMode(false); I.pause(); I.off('data', on); process.stdout.write('\n'); }, on = d => {
     for (const c of d.replace(/\x1b\[20[01]~/g, '')) {
       if (c === '\x03') { end(); return process.exit(130); }
