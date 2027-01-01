@@ -23,9 +23,9 @@ for (const p of readJ(PEOPLE, [])) players.set(p.id, { ...p, score: 0, on: false
 let saveT = null; const save = () => { if (saveT) return; saveT = setTimeout(() => { saveT = null; const L = [...players.values()]; fs.writeFile(SAVE, JSON.stringify({ at: Date.now(), used, progPos, mem, stars, roles: roles && roles.dump(), fin: doneEnd, scores: Object.fromEntries(L.map(p => [p.id, p.score])) }), () => { }); fs.writeFile(PEOPLE, JSON.stringify(L.map(({ id, name, emoji, color, face, lang, joined }) => ({ id, name, emoji, color, face, lang, joined }))), () => { }); }, 250); };
 const live = () => [...players.values()].filter(p => p.on).sort((a, b) => a.joined - b.joined), hostId = () => (live()[0] || {}).id, name = id => players.get(id)?.name || '?', ids = () => live().map(p => p.id);
 const send = (ws, o) => { if (ws && ws.readyState === 1) ws.send(typeof o === 'string' ? o : JSON.stringify(o)); }, toStage = o => send(stage, o), toPhone = (id, o) => send(players.get(id)?.ws, o), buzz = (id, ms, c) => toPhone(id, { t: 'buzz', ms, c });
-const bilingual = () => live().some(p => p.lang === 'en'); // английский включается сам, если его выбрал хоть один игрок
+const SET = { en: false, ...readJ(at('live/settings.json'), {}) }, bilingual = () => SET.en || live().some(p => p.lang === 'en'); // английский включается сам, если его выбрал хоть один игрок; ведущий может включить его насовсем
 const starSum = () => ({ got: stars.reduce((s, x) => s + x.got, 0), max: stars.reduce((s, x) => s + x.max, 0), list: stars });
-const pub = () => ({ t: 's', v: BOOT, now: Date.now(), s: S, paused, host: hostId(), url: URL_, qr, en: bilingual(), part: PARTN, parts: PARTS.filter(n => n !== '0' || PARTN === '0').map(n => ({ n, ...headOf(n) })), meta: META, progPos, prog: PROGRAM.map(r => part.names[r.g || r.k]?.n || B(r.k)), hide: PROGRAM.map(r => part.names[r.g || r.k] ? 0 : 1), stars: starSum(), need: NEED, spirit: mem.spirit, saga: saga.pub(), llm: llm.ok, known: S.phase === 'lobby' ? [...players.values()].filter(p => !p.on && p.name && p.face).map(p => ({ id: p.id, name: p.name, emoji: p.emoji, color: p.color, face: p.face })) : undefined, tree: TREE.ok, jail: roles.publicJail(), players: [...players.values()].filter(p => p.on || p.score).map(p => ({ id: p.id, name: p.name, emoji: p.emoji, color: p.color, face: p.face || 0, score: p.score, on: p.on })) });
+const pub = () => ({ t: 's', v: BOOT, now: Date.now(), s: S, paused, host: hostId(), url: URL_, qr, en: bilingual(), set: SET, part: PARTN, parts: PARTS.filter(n => n !== '0' || PARTN === '0').map(n => ({ n, ...headOf(n) })), meta: META, progPos, prog: PROGRAM.map(r => part.names[r.g || r.k]?.n || B(r.k)), hide: PROGRAM.map(r => part.names[r.g || r.k] ? 0 : 1), stars: starSum(), need: NEED, spirit: mem.spirit, saga: saga.pub(), llm: llm.ok, known: S.phase === 'lobby' ? [...players.values()].filter(p => !p.on && p.name).slice(0, 30).map(p => ({ id: p.id, name: p.name, emoji: p.emoji, color: p.color, face: p.face })) : undefined, tree: TREE.ok, jail: roles.publicJail(), players: [...players.values()].filter(p => p.on || p.score).map(p => ({ id: p.id, name: p.name, emoji: p.emoji, color: p.color, face: p.face || 0, score: p.score, on: p.on, lang: p.lang })) });
 let dirty = false; const push = () => { if (dirty) return; dirty = true; setTimeout(() => { dirty = false; const m = JSON.stringify(pub()); wss.clients.forEach(w => send(w, m)); save(); }, 12); };
 
 // ---------- время: ожидание с паузой и пропуском
@@ -41,10 +41,16 @@ function team(x, label, max = 3) { const got = x >= .8 ? max : x >= .5 ? Math.ce
 
 // ---------- голос и перевод чужих фраз
 const getJ = (u, ms = 14000) => new Promise((s, j) => { const q = http.get(TTS + u, { timeout: ms }, r => { let b = ''; r.on('data', d => b += d); r.on('end', () => { try { s(JSON.parse(b)); } catch (e) { j(e); } }); }); q.on('error', j); q.on('timeout', () => q.destroy(new Error('timeout'))); });
-const prep = (text, v) => getJ('/read?t=' + encodeURIComponent(text) + (v ? `&v=${v}&p=${PARTN}` : '')).catch(e => { console.log('tts', e.message); return { ru: text, en: text, url: null, dur: 2.5 }; });
+// голос и перевод фразы. v – голос героя (тогда без перевода), en – готовый английский текст. Фразы игроков при двух языках звучат дважды: оригинал и перевод
+const voice1 = (text, v) => getJ('/read?t=' + encodeURIComponent(text) + (v ? `&v=${v}&p=${PARTN}` : '')).catch(e => { console.log('tts', e.message); return { ru: text, en: text, src: /[а-яё]/i.test(text) ? 'ru' : 'en', url: null, dur: 2.5 }; });
+async function prep(text, v, en) {
+  const two = !v && bilingual(), cloud = two && !en && llm.kind === 'ds' ? story.trs([text]) : null, r = await voice1(text, v); if (!two) return r; const [c] = cloud ? await cloud : []; // переводит DeepSeek, без него – местный переводчик или модель
+  if (en) { r.ru = text; r.en = en; r.src = 'ru'; } else if (c) { r.ru = c.ru; r.en = c.en; r.src = /[а-яё]/i.test(text) ? 'ru' : 'en'; } else if (r.ru === r.en) { const [t] = await story.trs([text]); if (t) { r.ru = t.ru; r.en = t.en; } }
+  const other = r.src === 'en' ? r.ru : r.en; if (other && other !== text && r.url) { const q = await voice1(other); if (q.url) { r.url += '|' + q.url; r.dur += q.dur + .25; } } return r;
+}
 const line = async (pr, text) => { const r = await (pr || prep(text)); return { orig: text, tr: B(r.ru, r.en), lang: r.src || 'ru', url: r.url, dur: r.dur || Math.max(2, text.length / 14) }; };
 const say = (v, w) => toStage({ t: 'say', v, w }), play = url => url && toStage({ t: 'play', url });
-const DUR = readJ(PD('voice/dur.json'), {}), durOf = k => { const d = DUR[k]; return d ? d[0] + (bilingual() ? d[1] : 0) : 4; }; // секунды озвучки реплики
+const DUR = readJ(PD('voice/dur.json'), {}), durOf = k => { const d = DUR[k]; return d ? d[0] + (bilingual() ? .7 : 0) : 4; }; // секунды озвучки реплики
 
 // ---------- сбор ответов с телефонов
 // acc: text | multi | img | num | json. ids – кто отвечает, speak – сразу озвучивать, own[v] – чей это вариант (за себя нельзя)
@@ -85,6 +91,9 @@ const TREE = cfg.tree && !process.env.NOTREE ? require('./tree.js')(cfg.tree, at
 const light = (m, real) => { if (real) real(); toStage(m); if (S.phase !== 'mini') wss.clients.forEach(w => w.pid && send(w, m)); }, flash = (c, ms = 450, kind = 'all') => light({ t: 'gl', c, ms, kind }, () => TREE.flash(c, ms, kind));
 const headOf = n => { try { return require(at('parts', n, 'part.js')).head; } catch { return {}; } }, partDef = require(PD('part.js')), part = partDef.make(R), PROGRAM = part.program, META = { ...partDef.head, roles: part.roles || {} }, NEED = part.need ?? .6;
 const roles = require('./roles.js')(R, part, () => stars), LIB = require('./rounds.js')(R, part); { const s = readJ(SAVE, null); if (s && s.roles) roles.load(s.roles); if (s) doneEnd = !!s.fin; }
+// кто играл раньше (в том числе на другом компьютере), того можно выбрать при входе
+for (const r of [...saga.raw.hist, ...Object.values(saga.raw.parts)]) for (const s of r.scores || []) if (s.name && s.id && !players.has(s.id) && ![...players.values()].some(p => saga.norm(p.name) === saga.norm(s.name))) players.set(s.id, { id: s.id, name: s.name, emoji: s.emoji || '🎅', color: s.color, score: 0, on: false });
+const HIST = process.env.SAVE ? { later() { } } : require('./history.js')(at, { push: cfg.historyPush });
 const story = require('./story.js')(R, part, { saga, llm, at, roles: () => roles, starSum, meta: () => META });
 
 // ---------- раунды движка
@@ -105,7 +114,7 @@ async function run(from, only) {
   const my = ++runId; paused = false; col = null; R._in = null; await new Promise(r => setTimeout(r, 120)); if (from === 0) { players.forEach(p => p.score = 0); mem = {}; stars = []; roles.reset(); doneEnd = false; } story.init(); story.prepare();
   try {
     for (let i = from; i < PROGRAM.length; i++) { progPos = i; const r = PROGRAM[i], f = (part.rounds || {})[r.k] || story.rounds[r.k] || LIB[r.k] || ENGINE[r.k]; if (r.if && !r.if(mem)) continue; if (!f) { console.error('ERR нет раунда', r.k); continue; } if (i >= 1 && from > 0 && r.k !== 'roles') roles.ensure(); if (r.k === 'mini' || (part.names[r.k] && !r.notitle)) await title(r); await f(r); R._in = null; if (['mini', 'meet', 'choice', 'talk'].includes(r.k) && PROGRAM.slice(i + 1, i + 4).some(x => x.k === 'scores')) story.roast(); progPos = i + 1 < PROGRAM.length ? i + 1 : 0; if (only) break; }
-    if (!doneEnd) { roles.finish(); doneEnd = true; if (PROGRAM.some(r => r.k === 'ending')) story.final(); } set({ phase: 'podium', evil: roles.evilIds(), rolesOf: roles.reveal(), won: mem.won }); R.tree(null); say('podium', 800); R.tree({ k: 'party' }); await wait(1e9);
+    if (!doneEnd) { roles.finish(); doneEnd = true; if (PROGRAM.some(r => r.k === 'ending')) { story.final(); HIST.later(`Часть ${PARTN}: концовка «${(part.endings || []).find(e => e.k === mem.end)?.n?.ru || mem.end}»`); } } set({ phase: 'podium', evil: roles.evilIds(), rolesOf: roles.reveal(), won: mem.won }); R.tree(null); say('podium', 800); R.tree({ k: 'party' }); await wait(1e9);
   } catch (e) { if (e !== 'cancel') { console.error('ERR', e); if (my === runId) set({ phase: 'lobby' }); } }
 }
 function lobby(reset) { ++runId; paused = false; col = null; R.tree(null); if (reset) { players.forEach(p => p.score = 0); progPos = 0; mem = {}; stars = []; roles.reset(); doneEnd = false; } setTimeout(() => set({ phase: 'lobby' }), 150); }
@@ -115,6 +124,12 @@ const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=u
 const ROOTS = { part: PD(), three: at('node_modules/three'), face: at('live/faces'), art: at('live/art'), tts: at('live/voice'), toys: at('live/toys'), sfx: at('core/sfx'), music: PD('music'), voice: PD('voice'), partof: at('parts') };
 const srv = http.createServer((q, r) => {
   let u = decodeURIComponent(q.url.split('?')[0]); if (u === '/status') { r.writeHead(200, { 'Content-Type': 'application/json' }); return r.end(JSON.stringify({ stage: !!stage, screens: [...screens.values()].map(w => w.ip), part: PARTN, phase: S.phase + '/' + (S.g || S.kind || S.c || S.st || ''), prog: progPos, players: live().length, stars: starSum().got + '/' + starSum().max, tree: TREE.ok, dims })); }
+  if (u === '/key' || u === '/key/state' || u === '/key.html') { // ключ модели: только с этого же компьютера, не по сети
+    const loc = /^(::1|127\.|::ffff:127\.)/.test(q.socket.remoteAddress) && /^(127\.0\.0\.1|localhost)(:\d+)?$/.test(q.headers.host || ''); if (!loc) { r.writeHead(403, { 'Content-Type': MIME.html }); return r.end('Открой эту страницу на компьютере с игрой: http://127.0.0.1:' + PORT + '/key'); }
+    const out = o => { r.writeHead(200, { 'Content-Type': MIME.json, 'Cache-Control': 'no-store' }); r.end(JSON.stringify(o)); }; if (u === '/key/state') return out({ state: llm.state, on: llm.ok });
+    if (q.method === 'POST') { if (!/^application\/json/.test(q.headers['content-type'] || '') || (q.headers.origin && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(q.headers.origin))) { r.writeHead(403); return r.end(); } let b = ''; q.on('data', d => { b += d; if (b.length > 2000) q.destroy(); }); q.on('end', async () => { let k = ''; try { k = JSON.parse(b).key; } catch { } out({ state: await llm.setKey(k) }); }); return; }
+    u = '/key.html';
+  }
   if (u === '/vo') { r.writeHead(200, { 'Content-Type': MIME.json, 'Cache-Control': 'no-cache' }); const L = { ...readJ(at('core/lines.json'), {}), ...readJ(PD('lines.json'), {}) }; delete L._voices; return r.end(JSON.stringify(Object.fromEntries(Object.entries(L).map(([k, v]) => [k, v.slice(0, 2)])))); } if (u === '/favicon.ico') { r.writeHead(204); return r.end(); } if (u === '/') u = '/phone.html'; if (u === '/tv') u = '/tv.html'; const [, a, ...rest] = u.split('/'), base = ROOTS[a] || at('core/public'); let f = path.normalize(path.join(base, ROOTS[a] ? rest.join('/') : u)); if (!f.startsWith(base)) { r.writeHead(403); return r.end(); }
   if (a === 'sfx' && !fs.existsSync(f)) f = PD('sfx', rest.join('/')); // звуки части дополняют общие
   fs.stat(f, (e, st) => { if (e || !st.isFile()) { r.writeHead(404); return r.end('нет такого'); } const h = { 'Content-Type': MIME[f.split('.').pop().toLowerCase()] || 'application/octet-stream', 'Accept-Ranges': 'bytes', 'Cache-Control': a === 'three' || a === 'fonts' ? 'max-age=86400' : 'no-cache' }, m = /bytes=(\d*)-(\d*)/.exec(q.headers.range || ''); if (m && st.size) { const s = +m[1] || 0, en = m[2] ? Math.min(+m[2], st.size - 1) : st.size - 1; r.writeHead(206, { ...h, 'Content-Range': `bytes ${s}-${en}/${st.size}`, 'Content-Length': en - s + 1 }); fs.createReadStream(f, { start: s, end: en }).pipe(r); } else { r.writeHead(200, { ...h, 'Content-Length': st.size }); fs.createReadStream(f).pipe(r); } });
@@ -145,7 +160,7 @@ function handle(ws, m) {
   if (m.t === 'snow' && S.phase === 'lobby') { toStage({ t: 'snow', id: p.id, to: players.get(m.id)?.on ? m.id : null }); return; } // снежок в лобби
   if (m.t === 'toy') { const f = /^data:image\/png;base64,(.+)$/.exec(m.v || ''); if (!f || f[1].length > 6e5) return; const n = `${Date.now()}_${p.id}.png`; fs.writeFileSync(at('live/toys', n), Buffer.from(f[1], 'base64')); saga.toy(p.name, { color: p.color, art: 'toys/' + n }); toStage({ t: 'toy', id: p.id, name: p.name, color: p.color, art: 'toys/' + n }); flash(p.color, 1500, 'up'); push(); return; }
   if (p.id !== hostId()) return;
-  if (m.t === 'start') run(m.from ?? progPos, m.only); if (m.t === 'skip' && waiter) waiter.skip = true; if (m.t === 'pause') { paused = !paused; push(); } if (m.t === 'lobby') lobby(m.reset);
+  if (m.t === 'start') run(m.from ?? progPos, m.only); if (m.t === 'skip' && waiter) waiter.skip = true; if (m.t === 'pause') { paused = !paused; push(); } if (m.t === 'set') { if ('en' in m) SET.en = !!m.en; fs.writeFile(at('live/settings.json'), JSON.stringify(SET), () => { }); push(); } if (m.t === 'lobby') lobby(m.reset);
   if (m.t === 'kick' && players.has(m.id) && m.id !== p.id) { toPhone(m.id, { t: 'me', id: null }); players.delete(m.id); push(); }
   if (m.t === 'part' && PARTS.includes(String(m.n)) && S.phase === 'lobby') { fs.writeFileSync(at('live/part.txt'), String(m.n)); console.log('часть', m.n); setTimeout(() => process.exit(7), 300); } // цикл запуска поднимет сервер с новой частью
 }
@@ -155,5 +170,5 @@ function fromStage(m) {
   else if (m.t === 'mus') TREE.music(m.id ? m : null); else if (m.t === 'tr') R.tree(m.o); else if (m.t === 'key') { if (S.phase === 'lobby') { if (live().length) run(progPos); } else if (waiter) waiter.skip = true; }
 }
 setInterval(() => wss.clients.forEach(w => { if (!w.alive) return w.terminate(); w.alive = false; w.ping(); }), 8000);
-TREE.start(() => ({ S, players: [...players.values()], paused, stars: starSum() }), PD('music/env.json')); srv.listen(PORT, '0.0.0.0', () => console.log(`Замес ${PARTN}: ${URL_}`));
+TREE.start(() => ({ S, players: [...players.values()], paused, stars: starSum() }), PD('music/env.json')); srv.listen(PORT, '0.0.0.0', () => { console.log(`Замес ${PARTN}: ${URL_}`); setTimeout(() => { if (!llm.ok && !process.env.NOLLM) console.log(`Ключ DeepSeek можно вставить здесь: http://127.0.0.1:${PORT}/key`); }, 4000); });
 process.on('uncaughtException', e => console.error('ERR', e)); process.on('unhandledRejection', e => console.error('REJ', e));

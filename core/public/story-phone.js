@@ -9,15 +9,15 @@ export default api => {
       return `${head ? `<div class="pill mid">${s.mode === 'each' ? '🤫 ' : ''}<b>${esc(head)}</b></div>` : ''}${H2(s.q)}<div class="ans one ${got() ? 'off' : ''}">${s.opts.map((o, i) => `<button data-a="${i}" class="${sel(i)}"><span style="font-size:38px">${o.icon || ''}</span><br>${esc(T(o.n))}${o.d ? `<div class="dim" style="font-size:14px;font-weight:500">${esc(T(o.d))}</div>` : ''}${o.pts ? `<div style="color:#fff6a8">${o.pts > 0 ? '+' : ''}${o.pts}</div>` : ''}</button>`).join('')}</div>`;
     },
     talk(s) {
-      if (s.st === 'ask') return got() ? ok() + api.tamHtml() : `<div class="pill">🎯 <b>${esc(T(s.goal))}</b></div>${s.last ? `<div class="dim mid">«${esc(s.last)}»</div>` : ''}${timer}${api.wordHtml()}${ta('tx', 3, 90)}${send()}${api.tamHtml()}`;
+      if (s.st === 'ask') return got() ? ok() + api.tamHtml() : `<div class="pill">🎯 <b>${esc(T(s.goal))}</b></div>${s.last ? `<div class="dim mid">«${esc(T(s.last))}»</div>` : ''}${timer}${api.wordHtml()}${ta('tx', 3, 90)}${send()}${api.tamHtml()}`;
       if (s.st === 'reply') return s.best === me() ? W('🏆', t('Твоя фраза сработала!', 'Your line worked!'), `<h2 style="color:#6dff9d">+${s.gains[me()] || 0}</h2>`) : s.worst === me() ? W('🙈', t('Это было лишнее', 'That did not help')) : W('👂', t('Слушай ответ', 'Listen to the reply')); if (s.st === 'res') return W(s.ok ? '🎉' : '💔', s.ok ? t('Уговорили!', 'Convinced!') : t('Не вышло', 'No luck')); return W(s.icon || '🗣️', esc(T(s.who)));
     },
     toast(s) {
       if (s.st === 'ask') return got() ? ok() : `<div class="c" style="flex:none"><div style="font-size:84px">🥂</div></div>${H2(s.q)}${api.wordHtml()}${line('tx', 22, t('одно слово', 'one word'))}${send()}`;
-      if (s.st === 'clink') return got() ? W('🥂', t('Дзынь!', 'Clink!')) : `<button id="gls" class="key red" style="flex:1;font-size:150px">🥂<small style="font-size:22px">${t('Жми ровно на «ДЗЫНЬ!»', 'Tap exactly on “ДЗЫНЬ!”')}</small></button>`;
+      if (s.st === 'clink') return got() ? W('🥂', t('Дзынь!', 'Clink!')) : `<button id="gls" class="key red" style="flex:1;font-size:150px">🥂<small style="font-size:22px">${t('Жми ровно на «ДЗЫНЬ!»', 'Tap exactly on “CLINK!”')}</small></button>`;
       if (s.st === 'res') { const g = s.gains[me()]; return g ? W('🥂', `<span style="color:#6dff9d;font-size:44px">+${g}</span>`) : W('🍷', t('Мимо бокала', 'You missed the glass')); } return W('🥂', t('Слушай тост', 'Listen to the toast'));
     },
-    ending(s) { if (s.st === 'card') return W(s.icon || '🎬', esc(T(s.n))); const x = (s.items || []).find(x => x.id === me()); return x && x.t ? W('📜', esc(P(me()).name + ' ' + x.t)) : W('📜', t('Сейчас узнаешь свою судьбу', 'Your fate is coming')); },
+    ending(s) { if (s.st === 'card') return W(s.icon || '🎬', esc(T(s.n))); const x = (s.items || []).find(x => x.id === me()); return x && x.t ? W('📜', esc(P(me()).name + ' ' + t(x.t, x.e || x.t))) : W('📜', t('Сейчас узнаешь свою судьбу', 'Your fate is coming')); },
     lights(s) { return s.st === 'up' ? W('📱', t('Подними телефон экраном к друзьям. Яркость на максимум!', 'Raise your phone, screen to your friends. Full brightness!')) : ''; },
     recap() { return W('📖', t('Слушай и вспоминай', 'Listen and remember')); },
   };
