@@ -103,5 +103,60 @@
 "Маски сорваны! Предатели теперь управляют боссом.",
 "The masks are off! The traitors control the boss now.",
 "n"
+],
+"recap": [
+"В предыдущих сериях! Садитесь ближе, коза надела очки.",
+"Previously on Zames! Come closer, the goat has put her glasses on.",
+"goat"
+],
+"recap_none": [
+"Предыдущих серий нет. Начинаем с чистого листа. Ненадолго чистого.",
+"No previous episodes. A clean slate. Not for long.",
+"goat"
+],
+"recap_good": [
+"Пока праздник держится. Не расслабляемся.",
+"The holiday is holding on so far. Stay sharp.",
+"goat"
+],
+"recap_bad": [
+"Праздник трещит по швам. Сегодня последний шанс. Как и вчера.",
+"The holiday is falling apart. Today is the last chance. Like yesterday.",
+"goat"
+],
+"ch_good": [
+"Надо же. Почти все оказались приличными людьми.",
+"Well, well. Almost everyone turned out to be decent.",
+"n"
+],
+"ch_greedy": [
+"Понятно. Совесть сегодня тоже отмечает, где-то отдельно.",
+"I see. Your conscience is celebrating somewhere else tonight.",
+"n"
+],
+"toast_think": [
+"Так, слова собрали. Сейчас будет красиво.",
+"Words collected. This will be beautiful.",
+"goat"
+],
+"toast_ok": [
+"Дзынь! Вот это звук! Соседи завидуют.",
+"Clink! What a sound! The neighbours are jealous.",
+"goat"
+],
+"toast_bad": [
+"Это был не звон. Это кто-то уронил вилку.",
+"That was not a clink. Somebody dropped a fork.",
+"goat"
+],
+"ep_start": [
+"А вот что стало с нашими героями.",
+"And here is what became of our heroes.",
+"n"
+],
+"lights_up": [
+"Гасите свет. Поднимите телефоны над головой экраном к соседям.",
+"Lights off. Raise your phones, screens facing each other.",
+"n"
 ]
 }

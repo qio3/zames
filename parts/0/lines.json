@@ -1,1 +1,37 @@
-{"hello":["Сканируйте код, и погнали.","Scan the code and let's go.","n"],"intro_1":["Я коза из примера. Сейчас будет короткая игра.","I am the sample goat. Here comes a short game.","goat"],"final_win":["Победа! Пример работает.","Victory! The sample works.","n"],"final_lose":["Проиграли. Но пример всё равно работает.","You lost. But the sample still works.","n"]}
+{
+ "hello": [
+  "Сканируйте код, и погнали.",
+  "Scan the code and let's go.",
+  "n"
+ ],
+ "intro_1": [
+  "Я коза из примера. Сейчас будет короткая игра.",
+  "I am the sample goat. Here comes a short game.",
+  "goat"
+ ],
+ "final_win": [
+  "Победа! Пример работает.",
+  "Victory! The sample works.",
+  "n"
+ ],
+ "final_lose": [
+  "Проиграли. Но пример всё равно работает.",
+  "You lost. But the sample still works.",
+  "n"
+ ],
+ "tk_goat": [
+  "Ключ от холодильника? Был. Теперь он во мне.",
+  "The fridge key? It was here. Now it is inside me.",
+  "goat"
+ ],
+ "tk_win": [
+  "Забирайте свой ключ. Только не спрашивайте, как я его достала.",
+  "Take your key. Just do not ask how I got it out.",
+  "goat"
+ ],
+ "tk_lose": [
+  "Всё. Холодильник закрыт. Навсегда. Ме.",
+  "That is it. The fridge is closed. Forever. Meh.",
+  "goat"
+ ]
+}
