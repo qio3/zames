@@ -1,0 +1,146 @@
+[
+ {
+  "s": {
+   "ru": "Самолёт из Перми в Москву вылетает в 2027 году, а садится в 2026-м",
+   "en": "A plane leaves Perm in 2027 and lands in Moscow in 2026"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, рейс «Победы» DP2027. По расписанию вылет 1 января в 00:05, посадка 31 декабря в 23:55.",
+   "en": "True: Pobeda flight DP2027. Scheduled take-off 1 January 00:05, landing 31 December 23:55."
+  },
+  "src": "https://aerospaceglobalnews.com/news/new-year-eve-time-travel-flights-2026-2027/"
+ },
+ {
+  "s": {
+   "ru": "Учёные из Цюриха вычислили идеальный возраст оливье: 31 час",
+   "en": "Scientists in Zurich calculated the perfect age of a party salad: 31 hours"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Возраст оливье определяет самый смелый человек в семье.",
+   "en": "Made up! The age of a salad is determined by the bravest person in the family."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Датчане под Новый год швыряют тарелки в двери друзей: чем больше осколков, тем лучше",
+   "en": "On New Year's Eve, Danes hurl plates at friends' doors: the more shards, the better"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда: гора осколков значит, что вас любят. Любят громко и без предупреждения.",
+   "en": "True: a big pile of shards means you are loved. Loudly and without warning."
+  },
+  "src": "https://spectrumlocalnews.com/us/snplus/international/2022/12/30/8-quirky-new-year-s-traditions-from-around-the-world"
+ },
+ {
+  "s": {
+   "ru": "Финн проспал новогоднюю ночь в чужой сауне и стал её совладельцем",
+   "en": "Finn sleeps through New Year's Eve in a stranger's sauna and becomes its co-owner"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Хотя будить его там точно никто бы не стал.",
+   "en": "Made up! Although nobody would have dared to wake him."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Ад продан: в 2026 году он перешёл к новым владельцам",
+   "en": "Hell has been sold: it got new owners in 2026"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, это городок Хелл в Мичигане. Девиз местной часовни: после свадьбы в аду путь только вверх.",
+   "en": "True: Hell, Michigan. Its wedding chapel says a marriage that starts in Hell can only go up."
+  },
+  "src": "https://whmi.com/news/article/hell-sold-eberline-family"
+ },
+ {
+  "s": {
+   "ru": "В Чехии 2 января официально День молчания: шуметь запрещено законом",
+   "en": "In Czechia, 2 January is officially Silence Day, and noise is against the law"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Но если говорить шёпотом, идея отличная.",
+   "en": "Made up! But, whispering now, what a great idea."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Ирландцы в новогоднюю ночь колотили хлебом по двери, чтобы выгнать голод",
+   "en": "The Irish used to bang bread on the door on New Year's Eve to drive out hunger"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда: три удара лепёшкой по задней двери. Голод выходил, крошки оставались.",
+   "en": "True: three bangs of a loaf on the back door. Hunger left, the crumbs stayed."
+  },
+  "src": "https://www.echolive.ie/nostalgia/arid-41756357.html"
+ },
+ {
+  "s": {
+   "ru": "Снеговик в Торонто дожил до июля: сосед поставил ему кондиционер",
+   "en": "Toronto snowman survives until July after a neighbour buys him an air conditioner"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Сосед поставил кондиционер себе, а снеговик просто завидовал.",
+   "en": "Made up! The neighbour bought it for himself. The snowman was just jealous."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Учёные установили: младенцы пахнут для родителей чудесно, а подростки нет",
+   "en": "Scientists found that babies smell wonderful to their parents and teenagers don't"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, Шнобелевка-2026. Подростки ответили: «Ну ма-а-ам» – и закрыли дверь.",
+   "en": "True, a 2026 Ig Nobel. Teenagers replied “Mu-u-um!” and shut the door."
+  },
+  "src": "https://euronews.com/2026/09/04/sweet-stealing-capitalists-and-the-definition-of-kissing-the-2026-ig-nobel-award-winners"
+ },
+ {
+  "s": {
+   "ru": "Немец три года выгуливал ёлку: купил в горшке и привязался",
+   "en": "German man walked his Christmas tree for three years: he bought it potted and got attached"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Ёлка и сама бы вышла, но у неё лапы.",
+   "en": "Made up! The tree prefers to stay in. It has needles to drop."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Сеть закусочных скатала мяч из канцелярских резинок весом шесть тонн",
+   "en": "A fast-food chain rolled a ball of rubber bands weighing six tonnes"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, Йоханнесбург, декабрь 2026, рекорд Гиннесса. Резинки собирали всем миром.",
+   "en": "True: Johannesburg, December 2026, a Guinness record. The public donated the bands."
+  },
+  "src": "https://newsghana.com.gh/chicken-licken-largest-rubber-band-ball-record/"
+ },
+ {
+  "s": {
+   "ru": "Бразильский попугай выучил бой курантов, и хозяева встречают Новый год каждый час",
+   "en": "Brazilian parrot learns the midnight chimes, so its owners now celebrate New Year every hour"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Хозяева бы не выдержали. А попугай – легко.",
+   "en": "Made up! The owners wouldn't last a week. The parrot would."
+  },
+  "src": null
+ }
+]

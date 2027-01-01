@@ -1,0 +1,146 @@
+[
+ {
+  "s": {
+   "ru": "Санта-Клаус получил от властей США удостоверение пилота",
+   "en": "Santa Claus was issued a pilot's licence by the US government"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, 1927 год. В придачу дали карты и пообещали не гасить маяки в сочельник.",
+   "en": "True, 1927. He also got airway maps and a promise to keep the lights on for Christmas Eve."
+  },
+  "src": "https://blogs.loc.gov/picturethis/2013/12/caught-our-eyes-santa-gets-credentials/"
+ },
+ {
+  "s": {
+   "ru": "В Осло снеговик целый год числился сторожем музея и получал зарплату",
+   "en": "A snowman spent a year on the payroll as a night guard at an Oslo museum"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Снеговик уволился бы ещё в апреле, по состоянию здоровья.",
+   "en": "Made up! He would have quit in April, citing a meltdown."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Раненый пеликан сам пришёл к лаборатории и постучал клювом в дверь",
+   "en": "An injured pelican walked up to a lab and knocked on the door with its beak"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, Флорида, сентябрь 2026. Биологи сняли с него леску, и он улетел. Без записи и полиса.",
+   "en": "True: Florida, September 2026. Biologists cut off a fishing line and it flew away. No appointment."
+  },
+  "src": "https://www.fisheries.noaa.gov/feature-story/knocking-help-pelicans-unlikely-rescue"
+ },
+ {
+  "s": {
+   "ru": "Деда Мороза оштрафовали в Вологде: его тройка заняла три парковочных места",
+   "en": "Ded Moroz fined in Vologda: his three-horse sleigh took up three parking spaces"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Тройка встала ровно. Это сосед на джипе занял три.",
+   "en": "Made up! The sleigh parked neatly. It was the SUV next to it that took three."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Дайверы ставят ёлку на дне Байкала и водят вокруг неё хоровод",
+   "en": "Divers put up a Christmas tree on the bottom of Lake Baikal and dance around it"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, уже лет двадцать. В 2024-м на макушке вместо звезды сидела плюшевая змея.",
+   "en": "True, for about twenty years now. In 2024 the star on top was replaced by a plush snake."
+  },
+  "src": "https://www.vokrugsveta.ru/articles/posmotrite-kak-daivery-otmetili-novyi-god-na-dne-baikala-s-elkoi-igrushkami-i-khorovodom-video-id6156738"
+ },
+ {
+  "s": {
+   "ru": "Ковбои завели двух лошадей в городской автобус Детройта",
+   "en": "Cowboys walked two horses onto a Detroit city bus"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, ноябрь 2026. Мэрия уточнила: животным-помощникам можно, лошадям нельзя.",
+   "en": "True, November 2026. The city clarified: service animals yes, horses no."
+  },
+  "src": "https://www.fox32chicago.com/news/video-horses-board-bus-detroit"
+ },
+ {
+  "s": {
+   "ru": "Немецкий суд запретил соседу гирлянду, которая мигает не в такт",
+   "en": "A German court banned a man's fairy lights for blinking off the beat"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Но сосед уже записывает ритм и собирает доказательства.",
+   "en": "Made up! But the neighbour is already recording the rhythm as evidence."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Зоопарк в Китае продавал посетителям тигриную мочу в бутылочках",
+   "en": "A zoo in China sold bottled tiger urine to visitors"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, 2025 год, 50 юаней за бутылочку. Расходилось не больше двух в день, и это много.",
+   "en": "True, 2025, 50 yuan a bottle. They sold two a day at most, which is two too many."
+  },
+  "src": "https://blooloop.com/animals/news/chinese-zoo-selling-medicinal-tiger-urine/"
+ },
+ {
+  "s": {
+   "ru": "В Лапландии олени перед рейсом с туристами проходят алкотестер",
+   "en": "In Lapland, reindeer take a breathalyser test before pulling tourists"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Нос у оленя красный от природы, не надо шить ему дело.",
+   "en": "Made up! The nose is naturally red, officer."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Учёные доказали: от рюмки люди бойчее говорят на иностранном языке",
+   "en": "Scientists proved that a small drink makes people better at a foreign language"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, Шнобелевка-2025. Немцам чуть налили, и голландцы похвалили их голландский.",
+   "en": "True, a 2025 Ig Nobel. Germans had a small drink, and the Dutch rated their Dutch higher."
+  },
+  "src": "https://www.dutchnews.nl/2025/09/cheers-science-shows-alcohol-does-help-you-speak-better-dutch/"
+ },
+ {
+  "s": {
+   "ru": "В Японии продают тапочки, которые ровно в полночь сами уходят с вечеринки",
+   "en": "Japan sells slippers that walk out of the party by themselves at midnight"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Но в 2018-м Nissan показал тапочки, которые сами паркуются у входа.",
+   "en": "Made up! But in 2018 Nissan did show off slippers that park themselves at the door."
+  },
+  "src": "https://spectrum.ieee.org/nissan-embeds-selfparking-tech-in-pillows-and-slippers"
+ },
+ {
+  "s": {
+   "ru": "Канадец семь лет ходил встречать Новый год к чужой семье, думая, что это родня",
+   "en": "Canadian man spent seven New Years with the wrong family, thinking they were relatives"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Но на всякий случай проверьте, кто сидит справа от вас.",
+   "en": "Made up! Still, have a good look at whoever is sitting on your right."
+  },
+  "src": null
+ }
+]

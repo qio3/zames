@@ -1,0 +1,146 @@
+[
+ {
+  "q": {
+   "ru": "Сколько раз за сутки встречает Новый год экипаж МКС?",
+   "en": "How many times in a day can the space station crew greet the New Year?"
+  },
+  "n": 16,
+  "min": 1,
+  "max": 50,
+  "unit": {
+   "ru": "раз",
+   "en": "times"
+  },
+  "fact": {
+   "ru": "Станция облетает Землю за полтора часа. И каждый раз кто-то говорит: «Ну, за старый!»",
+   "en": "It circles the Earth every 90 minutes. Somebody has to sweep up after all sixteen."
+  },
+  "src": "https://globalnews.ca/news/3937738/iss-astronauts-new-year-16-times-orbit-earth"
+ },
+ {
+  "q": {
+   "ru": "Сколько бокалов было в самой большой пирамиде из шампанского?",
+   "en": "How many glasses were in the biggest champagne pyramid ever?"
+  },
+  "n": 54740,
+  "min": 4000,
+  "max": 400000,
+  "unit": {
+   "ru": "бокалов",
+   "en": "glasses"
+  },
+  "fact": {
+   "ru": "Дубай, 30 декабря 2021 года, выше восьми метров. Мыли, надеемся, не вы.",
+   "en": "Dubai, 30 December 2021, over eight metres tall. We hope you weren't on washing-up duty."
+  },
+  "src": "https://www.guinnessworldrecords.com/news/commercial/2022/1/8-metre-tall-champagne-glass-pyramid-breaks-record-in-dubai-687915"
+ },
+ {
+  "q": {
+   "ru": "Сколько ёлок американка срубила топором за две минуты?",
+   "en": "How many Christmas trees did one woman chop down with an axe in two minutes?"
+  },
+  "n": 27,
+  "min": 3,
+  "max": 200,
+  "unit": {
+   "ru": "ёлок",
+   "en": "trees"
+  },
+  "fact": {
+   "ru": "Рекорд Гиннесса 2008 года. Вашу она бы вынесла ещё до завтрака.",
+   "en": "A Guinness record from 2008. Yours would be out of the door before breakfast."
+  },
+  "src": "https://guinnessworldrecords.com/news/2016/12/national-christmas-tree-day-10-terrific-tree-records-to-get-you-in-the-holiday-s-454406"
+ },
+ {
+  "q": {
+   "ru": "Сколько килограммов весила рекордная селёдка под шубой в Москве в ноябре 2026-го?",
+   "en": "November 2026, Moscow: how heavy was the record “herring under a fur coat” salad?"
+  },
+  "n": 408,
+  "min": 40,
+  "max": 1500,
+  "unit": {
+   "ru": "кг",
+   "en": "kg"
+  },
+  "fact": {
+   "ru": "Её собрали на кулинарном фестивале. Доедать, как обычно, оставили на потом.",
+   "en": "Made at a food festival. Leftovers, as usual, are for later."
+  },
+  "src": "https://aif.ru/ny/nyfood/rekord-pod-shuboy-povar-grachyov-otkryl-sekret-blyuda-kotoroe-vseh-udivit"
+ },
+ {
+  "q": {
+   "ru": "Швеция, 2010: сторожу сулили взятку, чтобы украсть соломенного козла вертолётом. Сколько крон?",
+   "en": "Sweden, 2010: a guard was offered a bribe to let a straw goat be stolen by helicopter. How much?"
+  },
+  "n": 50000,
+  "min": 1000,
+  "max": 300000,
+  "unit": {
+   "ru": "крон",
+   "en": "kronor"
+  },
+  "fact": {
+   "ru": "Сторож отказался. Козёл остался дома, а мы остались без лучшего боевика в истории.",
+   "en": "The guard said no. The goat stayed put, and we lost the greatest action film ever made."
+  },
+  "src": "https://www.thelocal.se/20151126/five-weirdest-attacks-on-swedens-straw-yule-goat"
+ },
+ {
+  "q": {
+   "ru": "Сколько хот-догов за десять минут съел чемпион 2026 года по скоростной еде?",
+   "en": "How many hot dogs did the 2026 speed-eating champion get through in ten minutes?"
+  },
+  "n": 66,
+  "min": 8,
+  "max": 220,
+  "unit": {
+   "ru": "хот-догов",
+   "en": "hot dogs"
+  },
+  "fact": {
+   "ru": "Джоуи Честнат жаловался, что мешала жара. Его рекорд – 76.",
+   "en": "Joey Chestnut complained that the heat slowed him down. His record is 76."
+  },
+  "src": "https://www.adn.com/nation-world/2026/07/04/joey-chestnut-eats-66-hot-dogs-to-again-claim-mustard-belt-at-nathans-famous-contest/"
+ },
+ {
+  "q": {
+   "ru": "Сколько тонн мусора вывезли с Таймс-сквер утром 1 января 2024 года?",
+   "en": "How many tonnes of rubbish were cleared from Times Square on 1 January 2024?"
+  },
+  "n": 45,
+  "min": 4,
+  "max": 350,
+  "unit": {
+   "ru": "тонн",
+   "en": "tonnes"
+  },
+  "fact": {
+   "ru": "Двести человек справились за несколько часов. А у вас одна кухня и весь день впереди.",
+   "en": "Two hundred people did it in a few hours. You've got one kitchen and all day."
+  },
+  "src": "https://www.nyc.gov/site/dsny/news/24-002/new-york-s-strongest-make-quick-work-times-square-cleanup-200-sanitation-workers-remove"
+ },
+ {
+  "q": {
+   "ru": "Сколько килограммов весит Чонкерс, морской лев, звезда Сан-Франциско 2026 года?",
+   "en": "How many kilos does Chonkers, San Francisco's celebrity sea lion of 2026, weigh?"
+  },
+  "n": 900,
+  "min": 80,
+  "max": 3000,
+  "unit": {
+   "ru": "кг",
+   "en": "kg"
+  },
+  "fact": {
+   "ru": "Когда он ложится на причал, причал думает о жизни.",
+   "en": "When he flops onto the pier, the pier reconsiders its career."
+  },
+  "src": "https://en.wikipedia.org/wiki/Chonkers"
+ }
+]

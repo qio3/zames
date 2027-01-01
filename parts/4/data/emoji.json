@@ -1,0 +1,200 @@
+[
+ {
+  "e": "🛁🍻✈️🔑",
+  "a": [
+   {
+    "ru": "Экипаж",
+    "en": "Air Crew"
+   },
+   {
+    "ru": "Ирония судьбы",
+    "en": "The Irony of Fate"
+   },
+   {
+    "ru": "Служебный роман",
+    "en": "Office Romance"
+   },
+   {
+    "ru": "Особенности национальной охоты",
+    "en": "Peculiarities of the National Hunt"
+   }
+  ],
+  "c": 1
+ },
+ {
+  "e": "🐯🦷👶🎰",
+  "a": [
+   {
+    "ru": "Мальчишник в Вегасе",
+    "en": "The Hangover"
+   },
+   {
+    "ru": "Жизнь Пи",
+    "en": "Life of Pi"
+   },
+   {
+    "ru": "Одиннадцать друзей Оушена",
+    "en": "Ocean's Eleven"
+   },
+   {
+    "ru": "Мадагаскар",
+    "en": "Madagascar"
+   }
+  ],
+  "c": 0
+ },
+ {
+  "e": "🟢😾🎁🏔️",
+  "a": [
+   {
+    "ru": "Халк",
+    "en": "Hulk"
+   },
+   {
+    "ru": "Маска",
+    "en": "The Mask"
+   },
+   {
+    "ru": "Эльф",
+    "en": "Elf"
+   },
+   {
+    "ru": "Гринч",
+    "en": "The Grinch"
+   }
+  ],
+  "c": 3
+ },
+ {
+  "e": "🤖🕶️🏍️👍",
+  "a": [
+   {
+    "ru": "Робокоп",
+    "en": "RoboCop"
+   },
+   {
+    "ru": "Трансформеры",
+    "en": "Transformers"
+   },
+   {
+    "ru": "Терминатор",
+    "en": "The Terminator"
+   },
+   {
+    "ru": "Безумный Макс",
+    "en": "Mad Max"
+   }
+  ],
+  "c": 2
+ },
+ {
+  "e": "👧🧺❄️🌼",
+  "a": [
+   {
+    "ru": "Двенадцать месяцев",
+    "en": "The Twelve Months"
+   },
+   {
+    "ru": "Красная Шапочка",
+    "en": "Little Red Riding Hood"
+   },
+   {
+    "ru": "Морозко",
+    "en": "Father Frost (Morozko)"
+   },
+   {
+    "ru": "Алиса в Стране чудес",
+    "en": "Alice in Wonderland"
+   }
+  ],
+  "c": 0
+ },
+ {
+  "e": "👸🧅🐴🐉",
+  "a": [
+   {
+    "ru": "Храбрая сердцем",
+    "en": "Brave"
+   },
+   {
+    "ru": "Как приручить дракона",
+    "en": "How to Train Your Dragon"
+   },
+   {
+    "ru": "Красавица и чудовище",
+    "en": "Beauty and the Beast"
+   },
+   {
+    "ru": "Шрек",
+    "en": "Shrek"
+   }
+  ],
+  "c": 3
+ },
+ {
+  "e": "🎃💀🎅🎄",
+  "a": [
+   {
+    "ru": "Тайна Коко",
+    "en": "Coco"
+   },
+   {
+    "ru": "Семейка Аддамс",
+    "en": "The Addams Family"
+   },
+   {
+    "ru": "Кошмар перед Рождеством",
+    "en": "The Nightmare Before Christmas"
+   },
+   {
+    "ru": "Труп невесты",
+    "en": "Corpse Bride"
+   }
+  ],
+  "c": 2
+ },
+ {
+  "e": "🐻🍯🎈🌧️",
+  "a": [
+   {
+    "ru": "Маша и Медведь",
+    "en": "Masha and the Bear"
+   },
+   {
+    "ru": "Винни-Пух",
+    "en": "Winnie-the-Pooh"
+   },
+   {
+    "ru": "Паддингтон",
+    "en": "Paddington"
+   },
+   {
+    "ru": "Мэри Поппинс",
+    "en": "Mary Poppins"
+   }
+  ],
+  "c": 1
+ },
+ {
+  "e": "🪞👁️🛷🌹",
+  "a": [
+   {
+    "ru": "Снежная королева",
+    "en": "The Snow Queen"
+   },
+   {
+    "ru": "Белоснежка",
+    "en": "Snow White"
+   },
+   {
+    "ru": "Холодное сердце",
+    "en": "Frozen"
+   },
+   {
+    "ru": "Гарри Поттер",
+    "en": "Harry Potter"
+   }
+  ],
+  "c": 0
+ }
+]

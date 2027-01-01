@@ -1,0 +1,146 @@
+[
+ {
+  "s": {
+   "ru": "Санты со всего мира каждый год съезжаются на конгресс в июле",
+   "en": "Santas from all over the world hold their annual congress in July"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, Дания, с 1957 года. Летом у Санты межсезонье, можно и на море.",
+   "en": "True: Denmark, since 1957. Summer is Santa's off-season, and there's a beach."
+  },
+  "src": "https://www.euronews.com/2018/07/24/annual-world-santa-claus-congress-kicks-off-in-denmark"
+ },
+ {
+  "s": {
+   "ru": "В 1987 году сборная Дедов Морозов сыграла с Сантами в хоккей, счёт 7:7",
+   "en": "In 1987 Team Ded Moroz played Team Santa at ice hockey, and it ended 7–7"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Матч бы не закончился: бороды примёрзли бы ещё на разминке.",
+   "en": "Made up! It would never have ended. The beards would have frozen together in the warm-up."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Зимой глаза северных оленей меняют цвет с золотого на синий",
+   "en": "In winter, reindeer eyes change colour from gold to blue"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда: так они лучше видят в полярной темноте. А красный нос – это уже отдельная история.",
+   "en": "True: it helps them see in the polar dark. The red nose is a whole other matter."
+  },
+  "src": "https://www.sciencenews.org/blog/wild-things/reindeer-eyes-change-color-winter-darkness"
+ },
+ {
+  "s": {
+   "ru": "В Лапландии запретили снеговиков выше трёх метров: они пугают пилотов",
+   "en": "Lapland has banned snowmen over three metres tall because they frighten pilots"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Пилоты там видели Санту, их уже ничем не напугать.",
+   "en": "Made up! Those pilots have seen Santa. Nothing scares them any more."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Первое, что сыграли в космосе на музыкальных инструментах, – Jingle Bells",
+   "en": "The first tune ever played on instruments in space was Jingle Bells"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, декабрь 1965 года, «Джемини-6»: один играл на губной гармошке, другой звенел бубенцами.",
+   "en": "True: Gemini 6, December 1965. One astronaut had a harmonica, the other had sleigh bells."
+  },
+  "src": "https://www.smithsonianmag.com/smithsonian-institution/sixty-years-ago-when-instruments-were-played-in-space-for-the-first-time-it-was-jingle-bells-all-the-way-180987851/"
+ },
+ {
+  "s": {
+   "ru": "Британец двадцать лет шлёт Санте счёт за чистку дымохода",
+   "en": "British man has been invoicing Santa for chimney cleaning for twenty years"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Но если Санта это слышит: вы нам тоже немного должны.",
+   "en": "Made up! But Santa, if you're listening, you owe us a little something too."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Японская железная дорога официально назначила кошку начальником станции",
+   "en": "A Japanese railway officially appointed a cat as stationmaster"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, январь 2026: Ёнтама приняла станцию Киси. До неё там уже руководили кошки.",
+   "en": "True, January 2026: Yontama took over Kishi Station. The previous bosses were cats, too."
+  },
+  "src": "https://soranews24.com/2026/01/10/say-hello-to-japans-new-stationmaster-cat%e3%80%90video%e3%80%91/"
+ },
+ {
+  "s": {
+   "ru": "В Германии магазинные эльфы бастовали: бубенцы на ботинках сводили их с ума",
+   "en": "Store elves in Germany went on strike because their jingling shoes drove them mad"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Забастовку просто никто не услышал: всё звенело.",
+   "en": "Made up! And if they had, nobody would have heard the demands over the jingling."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Главную ёлку Рима прозвали Облезлой и сравнили с ёршиком для унитаза",
+   "en": "Rome's main Christmas tree was nicknamed “Mangy” and compared to a toilet brush"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, 2017 год. Стоила около 50 тысяч евро и засохла ещё до Рождества.",
+   "en": "True, 2017. It cost around €50,000 and died before Christmas even came."
+  },
+  "src": "https://www.cbc.ca/lite/story/1.4458102"
+ },
+ {
+  "s": {
+   "ru": "Финские учёные доказали, что Санта левша",
+   "en": "Finnish scientists have proved that Santa is left-handed"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Никто ещё не видел, какой рукой он берёт печенье.",
+   "en": "Made up! Nobody has ever seen which hand goes for the cookies."
+  },
+  "src": null
+ },
+ {
+  "s": {
+   "ru": "Шведы перевезли церковь целиком на пять километров, и это шло в прямом эфире",
+   "en": "Swedes moved an entire church five kilometres, live on TV"
+  },
+  "t": true,
+  "fact": {
+   "ru": "Правда, Кируна, август 2025. Ехала два дня, со скоростью уставшей черепахи.",
+   "en": "True: Kiruna, August 2025. It took two days, at the speed of a tired tortoise."
+  },
+  "src": "https://www.dezeen.com/2025/08/20/kiruna-church-relocation-sweden/"
+ },
+ {
+  "s": {
+   "ru": "Рейс задержали: упряжка Деда Мороза ушла в занос прямо на полосе",
+   "en": "Flight delayed after Ded Moroz's sleigh drifted across the runway"
+  },
+  "t": false,
+  "fact": {
+   "ru": "Враньё! Дед Мороз дрифтует только во дворе и только по просьбе детей.",
+   "en": "Made up! Ded Moroz only drifts in courtyards, and only when children ask nicely."
+  },
+  "src": null
+ }
+]

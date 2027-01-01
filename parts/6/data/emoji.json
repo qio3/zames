@@ -1,0 +1,200 @@
+[
+ {
+  "e": "👦🏠🪤🕷️",
+  "a": [
+   {
+    "ru": "Человек-паук",
+    "en": "Spider-Man"
+   },
+   {
+    "ru": "Трудный ребёнок",
+    "en": "Problem Child"
+   },
+   {
+    "ru": "Один дома",
+    "en": "Home Alone"
+   },
+   {
+    "ru": "Гарри Поттер и Тайная комната",
+    "en": "Harry Potter and the Chamber of Secrets"
+   }
+  ],
+  "c": 2
+ },
+ {
+  "e": "🧼👊🤫🏢",
+  "a": [
+   {
+    "ru": "Бойцовский клуб",
+    "en": "Fight Club"
+   },
+   {
+    "ru": "Крепкий орешек",
+    "en": "Die Hard"
+   },
+   {
+    "ru": "Большой куш",
+    "en": "Snatch"
+   },
+   {
+    "ru": "Психо",
+    "en": "Psycho"
+   }
+  ],
+  "c": 0
+ },
+ {
+  "e": "🚂❄️🔔☕",
+  "a": [
+   {
+    "ru": "Сквозь снег",
+    "en": "Snowpiercer"
+   },
+   {
+    "ru": "Убийство в Восточном экспрессе",
+    "en": "Murder on the Orient Express"
+   },
+   {
+    "ru": "Анна Каренина",
+    "en": "Anna Karenina"
+   },
+   {
+    "ru": "Полярный экспресс",
+    "en": "The Polar Express"
+   }
+  ],
+  "c": 3
+ },
+ {
+  "e": "🧪👑🐟⏰",
+  "a": [
+   {
+    "ru": "Аквамен",
+    "en": "Aquaman"
+   },
+   {
+    "ru": "Иван Васильевич меняет профессию",
+    "en": "Ivan Vasilievich Changes Profession"
+   },
+   {
+    "ru": "Назад в будущее",
+    "en": "Back to the Future"
+   },
+   {
+    "ru": "Король Артур",
+    "en": "King Arthur"
+   }
+  ],
+  "c": 1
+ },
+ {
+  "e": "🌲🐇🐺🐴",
+  "a": [
+   {
+    "ru": "В лесу родилась ёлочка",
+    "en": "The Forest Raised a Christmas Tree"
+   },
+   {
+    "ru": "Маша и Медведь",
+    "en": "Masha and the Bear"
+   },
+   {
+    "ru": "Ну, погоди!",
+    "en": "Nu, pogodi! (Well, Just You Wait!)"
+   },
+   {
+    "ru": "Красная Шапочка",
+    "en": "Little Red Riding Hood"
+   }
+  ],
+  "c": 0
+ },
+ {
+  "e": "🍸🔫🤵🚗",
+  "a": [
+   {
+    "ru": "Крёстный отец",
+    "en": "The Godfather"
+   },
+   {
+    "ru": "Великий Гэтсби",
+    "en": "The Great Gatsby"
+   },
+   {
+    "ru": "Джеймс Бонд",
+    "en": "James Bond"
+   },
+   {
+    "ru": "Мистер и миссис Смит",
+    "en": "Mr. & Mrs. Smith"
+   }
+  ],
+  "c": 2
+ },
+ {
+  "e": "🌰🤴🐭🩰",
+  "a": [
+   {
+    "ru": "Золушка",
+    "en": "Cinderella"
+   },
+   {
+    "ru": "Щелкунчик",
+    "en": "The Nutcracker"
+   },
+   {
+    "ru": "Рататуй",
+    "en": "Ratatouille"
+   },
+   {
+    "ru": "Чёрный лебедь",
+    "en": "Black Swan"
+   }
+  ],
+  "c": 1
+ },
+ {
+  "e": "🥊🥩🏃🏛️",
+  "a": [
+   {
+    "ru": "Гладиатор",
+    "en": "Gladiator"
+   },
+   {
+    "ru": "300 спартанцев",
+    "en": "300"
+   },
+   {
+    "ru": "Малышка на миллион",
+    "en": "Million Dollar Baby"
+   },
+   {
+    "ru": "Рокки",
+    "en": "Rocky"
+   }
+  ],
+  "c": 3
+ },
+ {
+  "e": "🎁❤️📅💔",
+  "a": [
+   {
+    "ru": "Jingle Bells",
+    "en": "Jingle Bells"
+   },
+   {
+    "ru": "Last Christmas",
+    "en": "Last Christmas"
+   },
+   {
+    "ru": "Реальная любовь",
+    "en": "Love Actually"
+   },
+   {
+    "ru": "Let It Snow",
+    "en": "Let It Snow"
+   }
+  ],
+  "c": 1
+ }
+]

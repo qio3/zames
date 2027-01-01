@@ -1,0 +1,146 @@
+[
+ {
+  "q": {
+   "ru": "Сколько Санта-Клаусов собралось в одном индийском городе ради рекорда?",
+   "en": "How many Santas gathered in one Indian city to set a world record?"
+  },
+  "n": 18112,
+  "min": 500,
+  "max": 60000,
+  "unit": {
+   "ru": "Сант",
+   "en": "Santas"
+  },
+  "fact": {
+   "ru": "Триссур, 27 декабря 2014 года. Очередь к оленям, надо думать, была до марта.",
+   "en": "Thrissur, 27 December 2014. The queue for the reindeer must have lasted until March."
+  },
+  "src": "https://www.guinnessworldrecords.com/world-records/largest-gathering-of-santa-claus"
+ },
+ {
+  "q": {
+   "ru": "Март 2026: из Италии в Польшу ехала фура с «Киткатом» и пропала. Сколько в ней было батончиков?",
+   "en": "March 2026: a truck of KitKats vanished between Italy and Poland. How many bars were on board?"
+  },
+  "n": 413793,
+  "min": 10000,
+  "max": 3000000,
+  "unit": {
+   "ru": "батончиков",
+   "en": "bars"
+  },
+  "fact": {
+   "ru": "Двенадцать тонн, и каждый – в форме гоночной машины. Кто-то сделал очень большой перерыв.",
+   "en": "Twelve tonnes, each one shaped like a race car. Somebody is having a very long break."
+  },
+  "src": "https://www.azfamily.com/2026/03/29/thieves-steal-truck-with-more-than-413000-kitkat-candy-bars-nestl-says/"
+ },
+ {
+  "q": {
+   "ru": "В Антарктиде нашли фруктовый кекс, «почти съедобный». Сколько ему было лет?",
+   "en": "An “almost edible” fruitcake turned up in Antarctica. How old was it?"
+  },
+  "n": 106,
+  "min": 5,
+  "max": 350,
+  "unit": {
+   "ru": "лет",
+   "en": "years"
+  },
+  "fact": {
+   "ru": "Остался от экспедиции Скотта. Оливье в вашем холодильнике ещё есть к чему стремиться.",
+   "en": "Left over from Scott's expedition. The leftovers in your fridge have something to aim for."
+  },
+  "src": "https://www.smithsonianmag.com/smart-news/immaculate-century-old-fruitcake-found-antarctica-180964504/"
+ },
+ {
+  "q": {
+   "ru": "Сколько килограммов весит золотой унитаз, проданный с аукциона в 2025 году?",
+   "en": "How many kilos does the solid gold toilet sold at auction in 2025 weigh?"
+  },
+  "n": 101,
+  "min": 5,
+  "max": 800,
+  "unit": {
+   "ru": "кг",
+   "en": "kg"
+  },
+  "fact": {
+   "ru": "Он рабочий, цена – 12,1 миллиона долларов. Освежитель воздуха не входит.",
+   "en": "It works, and it went for $12.1 million. Air freshener not included."
+  },
+  "src": "https://news.artnet.com/market/maurizio-cattelan-america-gold-toilet-auction-2707156"
+ },
+ {
+  "q": {
+   "ru": "Какой высоты была самая высокая срубленная ёлка в истории?",
+   "en": "How tall was the tallest cut Christmas tree in history?"
+  },
+  "n": 65,
+  "min": 10,
+  "max": 250,
+  "unit": {
+   "ru": "м",
+   "en": "m"
+  },
+  "fact": {
+   "ru": "Сиэтл, 1950 год, точнее, 64,6 метра. На верхушку ставили огни для самолётов.",
+   "en": "Seattle, 1950; 64.6 metres, to be exact. It needed warning lights for aircraft."
+  },
+  "src": "https://guinnessworldrecords.com/world-records/77271-tallest-christmas-tree"
+ },
+ {
+  "q": {
+   "ru": "Сколько леденцов-тросточек один американец воткнул себе в бороду?",
+   "en": "How many candy canes did one American stick into his own beard?"
+  },
+  "n": 200,
+  "min": 10,
+  "max": 1500,
+  "unit": {
+   "ru": "леденцов",
+   "en": "candy canes"
+  },
+  "fact": {
+   "ru": "Рекорд 2024 года. До этого он развесил в той же бороде 710 ёлочных шаров.",
+   "en": "A 2024 world record. Before that, the same beard held 710 Christmas baubles."
+  },
+  "src": "https://www.guinnessworldrecords.com/world-records/740808-most-candy-canes-in-a-beard"
+ },
+ {
+  "q": {
+   "ru": "За сколько тысяч долларов в 2025 году продали Лабубу ростом с ребёнка?",
+   "en": "How many thousand dollars did a child-sized Labubu sell for in 2025?"
+  },
+  "n": 150,
+  "min": 5,
+  "max": 1000,
+  "unit": {
+   "ru": "тыс. $",
+   "en": "thousand $"
+  },
+  "fact": {
+   "ru": "Аукцион в Пекине, рост 131 сантиметр. За эти деньги мог бы и посуду помыть.",
+   "en": "An auction in Beijing; it stands 131 cm tall. For that money it should do the dishes."
+  },
+  "src": "https://www.yahoo.com/news/labubu-human-sized-figure-sells-111738429.html"
+ },
+ {
+  "q": {
+   "ru": "Какой длины шоколадный паровоз с вагонами построили в Милане в 2026 году?",
+   "en": "How long was the chocolate train built in Milan in 2026?"
+  },
+  "n": 55,
+  "min": 5,
+  "max": 180,
+  "unit": {
+   "ru": "м",
+   "en": "m"
+  },
+  "fact": {
+   "ru": "Локомотив и 22 вагона, бельгийский шоколад. Вагон-ресторан там каждый.",
+   "en": "An engine and 22 carriages, all Belgian chocolate. Every one of them is the dining car."
+  },
+  "src": "https://www.guinnessworldrecords.com/news/2026/2/delicious-looking-train-becomes-longest-chocolate-sculpture-ever-at-over-55-m"
+ }
+]

@@ -1,0 +1,362 @@
+[
+ {
+  "q": {
+   "ru": "Каталонское Рождество. Как получить подарки из полена по имени Тио?",
+   "en": "Catalan Christmas. How do you get presents out of a log named Tió?"
+  },
+  "a": [
+   {
+    "ru": "Вежливо попросить на латыни",
+    "en": "Ask politely in Latin"
+   },
+   {
+    "ru": "Отдать бобру на экспертизу",
+    "en": "Have a beaver inspect it"
+   },
+   {
+    "ru": "Бить палкой и петь, чтобы какало",
+    "en": "Whack it and sing until it poops"
+   },
+   {
+    "ru": "Написать жалобу в лесхоз",
+    "en": "File a complaint with the forest"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Перед этим полено две недели кормят и укутывают пледом. Отношения, прямо скажем, токсичные.",
+   "en": "First they feed it for two weeks and tuck it in with a blanket. A textbook toxic relationship."
+  },
+  "src": "https://en.wikipedia.org/wiki/Ti%C3%B3_de_Nadal"
+ },
+ {
+  "q": {
+   "ru": "2025 год. Какой пароль, по данным прессы, стоял на видеокамерах Лувра?",
+   "en": "2025. According to the press, what was the password to the Louvre's CCTV?"
+  },
+  "a": [
+   {
+    "ru": "LOUVRE",
+    "en": "LOUVRE"
+   },
+   {
+    "ru": "monalisa_bez_brovey",
+    "en": "monalisa_no_brows"
+   },
+   {
+    "ru": "12345, но по-французски",
+    "en": "12345, but in French"
+   },
+   {
+    "ru": "Спросить у Жака",
+    "en": "Ask Jacques"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "Это нашёл аудит 2014 года. Второй пароль был THALES – от программы фирмы Thales.",
+   "en": "An audit caught it back in 2014. The other password was THALES, for software made by Thales."
+  },
+  "src": "https://www.rnz.co.nz/news/world/578140/password-to-louvre-s-cctv-network-was-recently-just-louvre"
+ },
+ {
+  "q": {
+   "ru": "Финского Санту зовут Йоулупукки. Как это переводится?",
+   "en": "The Finnish Santa is called Joulupukki. What does it literally mean?"
+  },
+  "a": [
+   {
+    "ru": "Дедушка с печки",
+    "en": "Grandpa off the stove"
+   },
+   {
+    "ru": "Пухлый начальник",
+    "en": "Chubby boss"
+   },
+   {
+    "ru": "Тот, кто видел твой чек",
+    "en": "He who saw your receipt"
+   },
+   {
+    "ru": "Рождественский козёл",
+    "en": "Christmas goat"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Ему пишут больше 500 000 писем в год. Почти никто не начинает с «Дорогой козёл».",
+   "en": "He gets over 500,000 letters a year. Hardly any of them open with “Dear Goat”."
+  },
+  "src": "https://en.wikipedia.org/wiki/Joulupukki"
+ },
+ {
+  "q": {
+   "ru": "Норвегия, 2025. Мужчину разбудил сосед. Что он увидел под окном?",
+   "en": "Norway, 2025. A neighbour wakes a man up. What is outside his window?"
+  },
+  "a": [
+   {
+    "ru": "Лося в своей пижаме",
+    "en": "A moose in his pyjamas"
+   },
+   {
+    "ru": "Контейнеровоз длиной 135 метров",
+    "en": "A 135-metre container ship"
+   },
+   {
+    "ru": "Чужую баню на колёсах",
+    "en": "Someone's sauna on wheels"
+   },
+   {
+    "ru": "Очередь за его рыбой",
+    "en": "A queue for his fish"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Судно выехало прямо в сад: вахтенный уснул. Хозяин дома тоже всё проспал.",
+   "en": "It ploughed into his garden because the officer on watch had dozed off. So had the homeowner."
+  },
+  "src": "https://www.euronews.com/my-europe/2025/05/23/norwegian-man-wakes-to-find-cargo-ship-in-his-garden-along-trondheim-fjord-coast"
+ },
+ {
+  "q": {
+   "ru": "Греки верят: на Рождество в дом лезут гоблины. Чем занять их до рассвета?",
+   "en": "Greek lore: goblins sneak in at Christmas. What keeps them busy until dawn?"
+  },
+  "a": [
+   {
+    "ru": "Кроссвордом на последней странице",
+    "en": "The back-page crossword"
+   },
+   {
+    "ru": "Вторым сезоном сериала",
+    "en": "Season two of any series"
+   },
+   {
+    "ru": "Дуршлагом: они считают дырки",
+    "en": "A colander: they count the holes"
+   },
+   {
+    "ru": "Разговором о бывших",
+    "en": "A chat about their exes"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Дальше двух дело не идёт: слово «три» им не выговорить. Сбился – и по новой.",
+   "en": "They never get past two: they can't say the word “three”. So they start again. And again."
+  },
+  "src": "https://en.wikipedia.org/wiki/Kallikantzaros"
+ },
+ {
+  "q": {
+   "ru": "Декабрь 2026. Что напугало жителей Кольчугино во дворе?",
+   "en": "December 2026. What spooked the residents of Kolchugino, a small Russian town?"
+  },
+  "a": [
+   {
+    "ru": "Снеговик с лицом участкового",
+    "en": "A snowman with the local cop's face"
+   },
+   {
+    "ru": "Кроваво-красная снежная коза",
+    "en": "A blood-red snow goat"
+   },
+   {
+    "ru": "Ёлка, которая здоровается",
+    "en": "A Christmas tree that says hello"
+   },
+   {
+    "ru": "Дед Мороз на самокате без рук",
+    "en": "A no-hands Santa on a scooter"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Символ 2027 года прозвали адским. Потом козе сделали чёлку из мишуры, но было поздно.",
+   "en": "The symbol of 2027 was called “hellish”. They gave her a tinsel fringe, but it was too late."
+  },
+  "src": "https://lenta.ru/news/2026/12/11/adskiy-simvol-2027-goda-iz-snega-napugal-zhiteley-rossiyskogo-goroda/"
+ },
+ {
+  "q": {
+   "ru": "Почему американские военные каждый год следят за полётом Санты?",
+   "en": "Why does the US military track Santa's flight every single year?"
+  },
+  "a": [
+   {
+    "ru": "Ребёнок ошибся номером в 1955-м",
+    "en": "A kid dialled a wrong number in 1955"
+   },
+   {
+    "ru": "Санта однажды сбил спутник",
+    "en": "Santa once hit a satellite"
+   },
+   {
+    "ru": "Проиграли спор в баре",
+    "en": "They lost a bar bet"
+   },
+   {
+    "ru": "У оленей нет пропуска",
+    "en": "The reindeer have no clearance"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "Он звонил Санте по рекламе магазина, а попал в штаб противовоздушной обороны.",
+   "en": "He was calling Santa from a store ad and got the air defence command instead."
+  },
+  "src": "https://en.wikipedia.org/wiki/NORAD_Tracks_Santa"
+ },
+ {
+  "q": {
+   "ru": "2026 год. Из-за чего подводный кабель за 430 млн фунтов пустили в обход?",
+   "en": "2026. Why was a £430m undersea power cable sent the long way round?"
+  },
+  "a": [
+   {
+    "ru": "Чайка отказалась переезжать",
+    "en": "A seagull refused to move out"
+   },
+   {
+    "ru": "Тюлени жаловались на шум",
+    "en": "The seals complained of the noise"
+   },
+   {
+    "ru": "Карту держали вверх ногами",
+    "en": "The map was upside down"
+   },
+   {
+    "ru": "Из-за могилы эльфа Добби",
+    "en": "To spare the grave of Dobby the elf"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Фанаты «Гарри Поттера» отстояли пляж в Уэльсе. Теперь кабель идёт мимо древностей бронзового века.",
+   "en": "Harry Potter fans saved a Welsh beach. The cable now runs past real Bronze Age remains instead."
+  },
+  "src": "https://www.euronews.com/2026/08/10/harry-potter-fans-force-cable-diversion-of-multimillion-pipeline-project-to-protect-dobbys"
+ },
+ {
+  "q": {
+   "ru": "Январь, Берлин. Куда деваются ёлки, которые никто не купил?",
+   "en": "January, Berlin. What happens to the Christmas trees nobody bought?"
+  },
+  "a": [
+   {
+    "ru": "Из них варят пиво «Иголочка»",
+    "en": "They're brewed into Needle Beer"
+   },
+   {
+    "ru": "Их сдают в аренду до марта",
+    "en": "They're rented out until March"
+   },
+   {
+    "ru": "Их съедают слоны в зоопарке",
+    "en": "Zoo elephants eat them"
+   },
+   {
+    "ru": "Их везут в отпуск на море",
+    "en": "They get a seaside holiday"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Берут только свежие, прямо от продавцов. Вашу, в дождике и с котом, слонам не предлагать.",
+   "en": "Fresh ones only, straight from the sellers. Not yours with the tinsel and the cat in it."
+  },
+  "src": "https://www.wsls.com/news/weird-news/2025/01/03/its-christmas-for-the-elephants-as-unsold-trees-are-fed-to-the-animals-at-berlin-zoo/"
+ },
+ {
+  "q": {
+   "ru": "Швейцария, 2025. Камера поймала лихача: 52 км/ч при лимите 30. Кто это был?",
+   "en": "Switzerland, 2025. A speed camera clocks 52 km/h in a 30 zone. Who was it?"
+  },
+  "a": [
+   {
+    "ru": "Утка, и не в первый раз",
+    "en": "A duck, and not for the first time"
+   },
+   {
+    "ru": "Монах на электросамокате",
+    "en": "A monk on an e-scooter"
+   },
+   {
+    "ru": "Корова на спуске",
+    "en": "A cow going downhill"
+   },
+   {
+    "ru": "Фургон с фондю без водителя",
+    "en": "A driverless fondue van"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "Ровно за семь лет до этого похожую утку сняли там же, в тот же день и с той же скоростью.",
+   "en": "Exactly seven years earlier a similar duck was snapped there: same date, same speed."
+  },
+  "src": "https://www.rnz.co.nz/news/world/560933/swiss-speed-camera-captures-duck-flying-at-52km-hr-in-30km-zone"
+ },
+ {
+  "q": {
+   "ru": "Словакия, сочельник. Зачем глава семьи швыряет ложку пудинга в потолок?",
+   "en": "Slovakia, Christmas Eve. Why does the head of the family fling pudding at the ceiling?"
+  },
+  "a": [
+   {
+    "ru": "Проверить качество ремонта",
+    "en": "To test the paint job"
+   },
+   {
+    "ru": "Сколько прилипнет, столько удачи",
+    "en": "The more sticks, the more luck"
+   },
+   {
+    "ru": "Чтобы соседи сверху притихли",
+    "en": "To hush the upstairs neighbours"
+   },
+   {
+    "ru": "Кто поймает ртом, не моет посуду",
+    "en": "Catch it and skip the dishes"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Рецепт: хлеб, молоко, мёд и мак. Гостям достаётся то, что не прилипло.",
+   "en": "The recipe: bread, milk, honey and poppy seeds. Guests get whatever didn't stick."
+  },
+  "src": "https://www.inyourpocket.com/global/weird-christmas-traditions-in-europe_82051f"
+ },
+ {
+  "q": {
+   "ru": "Роттердам, 2026. Чем музей намазал пол в одном из залов?",
+   "en": "Rotterdam, 2026. What did a museum spread all over a gallery floor?"
+  },
+  "a": [
+   {
+    "ru": "Майонезом «Провансаль»",
+    "en": "Mayonnaise, extra creamy"
+   },
+   {
+    "ru": "Кремом от загара",
+    "en": "Factor 50 sunscreen"
+   },
+   {
+    "ru": "Мятной зубной пастой",
+    "en": "Minty toothpaste"
+   },
+   {
+    "ru": "Арахисовой пастой, 390 кило",
+    "en": "Peanut butter, 390 kilos of it"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Это искусство: работа Вима Схипперса. Хватило бы на 15 000 бутербродов, но есть нельзя.",
+   "en": "It's art, by Wim T. Schippers. Enough for 15,000 sandwiches, and you can't have one."
+  },
+  "src": "https://www.boijmans.nl/en/exhibitions/peanut-butter-floor"
+ }
+]
