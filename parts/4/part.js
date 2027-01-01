@@ -3,7 +3,7 @@ const B = (ru, en) => ({ ru, en });
 exports.head = {
   title: B('Замес', 'Zames'), num: 4, sub: B('ОРБИТА', 'ORBIT'),
   theme: { bg: 'radial-gradient(75% 85% at 50% -12%,#5b2fb8,#1d1560 46%,#05051a)', gold: '#ffb02e', red: '#ff5fa8', en: '#7ff0ff', ink: '#160f3a', chip: '#2a1f6a', phone: 'radial-gradient(120% 80% at 50% 0,#4a2a9a,#0b0a2a 72%)', snow: false },
-  meetName: B('Собрание на мостике', 'Bridge meeting'), scoreTitle: B('Бортовой журнал', 'Ship’s log'), missionName: B('Ремонт станции', 'Station repairs'), champion: B('Капитан орбиты', 'Капитан орбиты'), // одинаково на двух языках: иначе заголовок пьедестала ломается на три строки и уезжает за экран
+  meetName: B('Собрание на мостике', 'Bridge meeting'), scoreTitle: B('Бортовой журнал', 'Ship’s log'), missionName: B('Ремонт станции', 'Station repairs'), champion: B('Капитан', 'Captain'), // коротко: на двух языках заголовок пьедестала должен помещаться в одну строку
 };
 
 // ---------- «Артефакты Земли»: фотоохота
@@ -58,7 +58,9 @@ const dub = [
 ];
 const words = [['кабачок', 'zucchini'], ['утюг', 'iron'], ['шпроты', 'sprats'], ['бухгалтер', 'accountant'], ['тапок', 'slipper'], ['хомяк', 'hamster'], ['вентилятор', 'fan'], ['баян', 'accordion'], ['капибара', 'capybara'], ['унитаз', 'toilet'], ['майонез', 'mayonnaise'], ['пенсия', 'pension'], ['табуретка', 'stool'], ['кефир', 'kefir'], ['гараж', 'garage'], ['усы', 'moustache'], ['бигуди', 'hair curlers'], ['лопата', 'shovel'], ['сквозняк', 'draught'], ['рассол', 'brine'], ['чебурек', 'pasty'], ['налоговая', 'tax office']].map(x => B(...x));
 
-exports.make = R => ({
+const plot = require('./plot.js'); exports.chronicle = plot.chronicle;
+exports.make = R => { const S = plot(R); return {
+  choices: S.choices, talks: S.talks, toast: S.toast, endings: S.endings,
   roles: {
     traitor: { icon: '👾', n: B('Мимик', 'Mimic'), s: B('носит чужое лицо, ломает станцию, в финале сядет за пульт Д.Е.Д.', 'wears a stolen face, breaks the station, pilots D.E.D. in the finale'), goal: B('Ты не человек, ты слизь с чужим лицом. Не дай экипажу заработать звёзды и не попадись. Каждая потерянная звезда и каждая диверсия кладут деньги в чёрную кассу. Доживёшь на свободе до финала – сядешь за пульт Д.Е.Д. и заберёшь кассу.', 'You are not human, you are slime with a borrowed face. Keep the crew from earning stars and stay hidden. Every lost star and every sabotage fills the black fund. Stay free until the finale and you will pilot D.E.D. and take the fund.') },
     detective: { icon: '🩺', n: B('Врач со сканером', 'Doctor with a scanner'), s: B('раз в акт просвечивает одного игрока', 'scans one player per act'), goal: B('Раз в акт можешь просветить одного игрока: чист или подозрителен. Космический псих тоже светится подозрительно.', 'Once per act you can scan one player: clean or suspicious. The space psycho also glows suspiciously.') },
@@ -80,17 +82,25 @@ exports.make = R => ({
       sab: { hole: { n: B('Ещё одна дыра', 'One more hole'), icon: '💥', cost: 2, all: true }, blow: { n: B('Выдуть прицел', 'Blow the sight away'), icon: '🌬️', cost: 1 } } },
     billiard: { n: B('Бильярд в невесомости', 'Zero-G billiards'), icon: '🎱', ctl: { t: 'sling', both: 1, icon: '🟠', l: B('Тяни назад и отпусти', 'Pull back and let go') }, how: B('Вы – шары. Тяни назад и целься: бьют все разом. Сбивай спутники, не вылети со стола.', 'You are the balls. Pull back and aim: everyone shoots at once. Smash satellites, stay on the table.'), nosab: ['lag', 'drunk'],
       sab: { tilt: { n: B('Наклонить стол', 'Tilt the table'), icon: '📐', cost: 2, all: true } } },
-    ded: { n: B('БОСС: Д.Е.Д.', 'BOSS: D.E.D.'), icon: '🎅', ctl: { t: 'aim', l: B('ОГОНЬ', 'FIRE') }, how: B('Бей туда, где горит золотом. Сбивай ракеты и кулаки, пока не долетели.', 'Shoot whatever glows gold. Take down rockets and fists before they land.'),
+    feed: { n: B('Накорми зверя', 'Feed the beast'), icon: '🍊', ctl: { t: 'stick', l: B('БРОСАЙ', 'DROP') }, how: B('Веди пальцем вокруг зверя и бросай еду. Две одинаковые слипаются в одну побольше.', 'Steer around the beast and drop food. Two of a kind stick into a bigger one.'),
+      sab: { coal: { n: B('Подсыпать угля', 'Throw in some coal'), icon: '⚫', cost: 2, all: true }, heavy: { n: B('Три угля в руки', 'Three lumps of coal for you'), icon: '🎁', cost: 1 } } },
+    core: { n: B('БОСС: Д.Е.Д.', 'BOSS: D.E.D.'), icon: '🎅', ctl: { t: 'aim', l: B('ОГОНЬ', 'FIRE') }, how: B('Бей туда, где горит золотом. Сбивай ракеты и кулаки, пока не долетели.', 'Shoot whatever glows gold. Take down rockets and fists before they land.'),
       evil: [{ k: 'rocket', n: B('Ракета-ёлка', 'Tree rocket'), icon: '🎄', cd: 3 }, { k: 'laser', n: B('Лазерная гирлянда', 'Laser garland'), icon: '✨', cd: 9 }, { k: 'shield', n: B('Щит Деда', 'Grandpa’s shield'), icon: '🛡️', cd: 13 }, { k: 'noise', n: B('Помехи', 'Static'), icon: '📺', cd: 10 }] },
     photo: { n: B('Артефакты Земли', 'Artifacts of Earth'), icon: '📸', how: B('Найди вещь в комнате и сфоткай. Инопланетяне ждут.', 'Find the thing in the room and take a photo. The aliens are waiting.') },
     spyword: { n: B('Чужой на борту', 'Alien on board'), icon: '🕵️', how: B('У всех одно слово, у шпиона другое. Не дай себя раскусить.', 'Everyone shares one word, the spy has another. Do not get caught.') },
     dub: { n: B('Космическая озвучка', 'Space dubbing'), icon: '🎬', how: B('Сцена немая. Реплики за тобой.', 'The scene is silent. The lines are yours.') },
     cards: { n: B('Чёрный ящик', 'The black box'), icon: '🃏', how: B('Закончи фразу самой идиотской картой.', 'Finish the sentence with your dumbest card.') },
   },
-  program: [{ k: 'cut', c: 'intro' }, { k: 'roles' }, { k: 'mini', g: 'couriers' }, { k: 'photo', n: 1 }, { k: 'mini', g: 'panel' }, { k: 'meet' }, { k: 'cut', c: 'oxygen' }, { k: 'mini', g: 'planets' }, { k: 'spyword' }, { k: 'mini', g: 'crowd' }, { k: 'scores' }, { k: 'meet' }, { k: 'mini', g: 'weld' }, { k: 'dub' }, { k: 'mini', g: 'billiard' }, { k: 'cards', n: 1 }, { k: 'meet' }, { k: 'cut', c: 'core' }, { k: 'mini', g: 'ded', boss: true }, { k: 'cut', c: 'final' }],
+  // Две развилки меняют игры: зверь в вентиляции (feed и разговор или crowd и шпион) и дыра в обшивке (weld и озвучка или billiard и карты)
+  program: [{ k: 'recap' }, { k: 'cut', c: 'intro' }, { k: 'roles' }, { k: 'mini', g: 'couriers' }, { k: 'choice', c: 'stash' }, { k: 'mini', g: 'panel' }, { k: 'photo', n: 1 }, { k: 'meet' },
+    { k: 'hush', w: 'vent' }, { k: 'choice', c: 'vent' }, { k: 'mini', g: 'feed', if: m => m.ch.vent === 'in' }, { k: 'talk', c: 'mim', if: m => m.ch.vent === 'in' }, { k: 'mini', g: 'crowd', if: m => m.ch.vent !== 'in' }, { k: 'spyword', if: m => m.ch.vent !== 'in' },
+    { k: 'cut', c: 'oxygen' }, { k: 'mini', g: 'planets' }, { k: 'scores' }, { k: 'meet' },
+    { k: 'choice', c: 'road' }, { k: 'mini', g: 'weld', if: m => m.ch.road !== 'pool' }, { k: 'dub', if: m => m.ch.road !== 'pool' }, { k: 'mini', g: 'billiard', if: m => m.ch.road === 'pool' }, { k: 'cards', n: 1, if: m => m.ch.road === 'pool' },
+    { k: 'toast' }, { k: 'meet' }, { k: 'cut', c: 'core' }, { k: 'hush', w: 'button' }, { k: 'choice', c: 'button' }, { k: 'talk', c: 'ded' }, { k: 'mini', g: 'core', boss: true }, { k: 'cut', c: 'final' }, { k: 'ending' }],
   need: .6,
   data: { photo, spy, cardsq, cardsa, dub, words },
-  rounds: {},
-  // в сцены передаём первого и последнего по очкам: им достаются особые роли
-  cutMem: () => { const l = [...R.live()].sort((a, b) => b.score - a.score); return { top: l[0]?.id, low: l[l.length - 1]?.id }; },
-});
+  rounds: S.rounds,
+  // в сцены передаём первого и последнего по очкам: им достаются особые роли; морду Крампуса; в финал – всех мимиков
+  cutMem: c => { const l = [...R.live()].sort((a, b) => b.score - a.score); return { top: l[0]?.id, low: l[l.length - 1]?.id, mug: S.past()?.mug, btn: R.mem.btn, ...(c === 'final' ? { rats: Object.entries(R.roles.reveal()).filter(x => x[1].k === 'traitor').map(x => x[0]) } : {}) }; },
+  miniMem: () => ({ mug: S.past()?.mug, btn: R.mem.btn }),
+}; };

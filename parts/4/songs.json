@@ -53,7 +53,7 @@
    "a1"
   ],
   "cut_intro": [
-   "k1"
+   "f4"
   ],
   "cut_oxygen": [
    "k2"
@@ -96,6 +96,22 @@
   "mini_billiard": [
    "f5",
    "a2"
+  ],
+  "mini_feed": [
+   "f2",
+   "a8"
+  ],
+  "yard": [
+   "f4"
+  ],
+  "arrive": [
+   "k1"
+  ],
+  "bar": [
+   "f5"
+  ],
+  "quiet": [
+   "c3"
   ]
  },
  "tracks": [
