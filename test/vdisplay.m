@@ -31,16 +31,20 @@ static void list(void) {
   fflush(stdout);
 }
 
+static id make(NSString *name, unsigned w, unsigned h, unsigned n) {
+  CGVirtualDisplayDescriptor *d = [NSClassFromString(@"CGVirtualDisplayDescriptor") new];
+  d.queue = dispatch_get_global_queue(QOS_CLASS_USER_INTERACTIVE, 0); d.name = name; d.maxPixelsWide = w; d.maxPixelsHigh = h; d.sizeInMillimeters = CGSizeMake(w * .6, h * .6); d.productID = 0x1234 + n; d.vendorID = 0x3456; d.serialNum = n;
+  d.redPrimary = CGPointMake(.64, .33); d.greenPrimary = CGPointMake(.3, .6); d.bluePrimary = CGPointMake(.15, .06); d.whitePoint = CGPointMake(.3127, .329);
+  CGVirtualDisplay *v = [[NSClassFromString(@"CGVirtualDisplay") alloc] initWithDescriptor:d]; CGVirtualDisplaySettings *s = [NSClassFromString(@"CGVirtualDisplaySettings") new]; s.hiDPI = 0;
+  s.modes = @[[[NSClassFromString(@"CGVirtualDisplayMode") alloc] initWithWidth:w height:h refreshRate:60]];
+  BOOL ok = v && [v applySettings:s]; printf("экран %u %s\n", v.displayID, ok ? "готов" : "не настроился"); fflush(stdout); return v ?: (id)@0;
+}
+
 int main(int argc, char **argv) {
   @autoreleasepool {
     if (argc > 1) { list(); return 0; }
-    CGVirtualDisplayDescriptor *d = [NSClassFromString(@"CGVirtualDisplayDescriptor") new]; if (!d) { puts("нет CGVirtualDisplay"); return 1; }
-    d.queue = dispatch_get_global_queue(QOS_CLASS_USER_INTERACTIVE, 0); d.name = @"TEST TV"; d.maxPixelsWide = 1920; d.maxPixelsHigh = 1080; d.sizeInMillimeters = CGSizeMake(1210, 680); d.productID = 0x1234; d.vendorID = 0x3456; d.serialNum = 1;
-    d.redPrimary = CGPointMake(.64, .33); d.greenPrimary = CGPointMake(.3, .6); d.bluePrimary = CGPointMake(.15, .06); d.whitePoint = CGPointMake(.3127, .329);
-    CGVirtualDisplay *v = [[NSClassFromString(@"CGVirtualDisplay") alloc] initWithDescriptor:d];
-    CGVirtualDisplaySettings *s = [NSClassFromString(@"CGVirtualDisplaySettings") new]; s.hiDPI = 0;
-    s.modes = @[[[NSClassFromString(@"CGVirtualDisplayMode") alloc] initWithWidth:1920 height:1080 refreshRate:60]];
-    BOOL ok = v && [v applySettings:s]; printf("экран %u %s\n", v.displayID, ok ? "готов" : "не настроился"); fflush(stdout); if (!ok) return 1;
+    if (!NSClassFromString(@"CGVirtualDisplay")) { puts("нет CGVirtualDisplay"); return 1; }
+    NSArray *keep = @[make(@"TEST TV", 1920, 1080, 1), make(@"TEST DESK", 1600, 900, 2)]; (void)keep;
     CFRunLoopRunInMode(kCFRunLoopDefaultMode, 2, false); list();
     // по умолчанию macOS может повторять один экран на другом; нужны два отдельных
     CGDirectDisplayID ids[8]; uint32_t n = 0; CGGetOnlineDisplayList(8, ids, &n); CGDisplayConfigRef c; CGBeginDisplayConfiguration(&c); int x = 0;
