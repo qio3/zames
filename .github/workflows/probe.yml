@@ -1,0 +1,18 @@
+name: probe-win
+on: { push: { branches: [mac], paths: ['.github/workflows/probe.yml'] } }
+jobs:
+  w:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: powershell -ExecutionPolicy Bypass -File setup.ps1 --no-llm --parts 0
+      - if: always()
+        run: node test/chain.js --tv --no-voice --sec 150
+      - if: always()
+        run: node test/chain.js --hdmi --no-voice --sec 150
+      - if: always()
+        run: node test/chain.js --window --no-voice --sec 150
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win, path: "test/out\nlive/*.log" }
