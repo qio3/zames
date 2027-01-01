@@ -8,8 +8,8 @@
 "boss": ["knights", "hallking"],
 "cut": ["threehorses", "timez"],
 "end": ["golden", "september"],
-"cut_intro": ["igotyou"], "cut_egypt": ["egyptian"], "cut_future": ["harder"], "cut_gather": ["avengers"], "cut_final": ["timez"], "fin_dance": ["golden"], "fin_bell": ["happiness"], "fin_lose": ["stranger"],
-"mini_climb": ["dinosaur", "stone"], "mini_monsters": ["egorka", "minimum"], "mini_pyramid": ["arabtrap"], "mini_disco": ["../part/silence"], "mini_typer": ["phonk1", "phonk2"], "mini_tug": ["countdown"], "mini_clock": ["knights"]},
+"cut_intro": ["igotyou"], "cut_egypt": ["egyptian"], "cut_future": ["harder"], "cut_ussr": ["egorka", "minimum"], "cut_gather": ["avengers"], "cut_final": ["timez"], "fin_dance": ["golden"], "fin_bell": ["happiness"], "fin_lose": ["stranger"], "fin_table": ["happiness", "fiveminutes"], "fin_cold": ["threehorses"], "fin_home": ["carefree"],
+"mini_climb": ["dinosaur", "stone"], "mini_monsters": ["egorka", "minimum"], "mini_pyramid": ["arabtrap"], "mini_disco": ["../part/silence"], "mini_typer": ["phonk1", "phonk2"], "mini_tug": ["countdown"], "mini_horde": ["phonk1", "hallking"], "mini_clock": ["knights"]},
 "tracks": [
 {"id": "igotyou", "n": "Sonny & Cher I Got You Babe audio"},
 {"id": "timewarp", "n": "Rocky Horror Picture Show Time Warp audio"},
