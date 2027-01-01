@@ -28,7 +28,7 @@ exports.make = () => ({
     melody: { n: B('Караоке без слов', 'Name That Tune'), icon: '🎧', how: B('Что играет? Жми первым, пой вторым', 'What is playing? Tap first, sing second') },
   },
   program: [
-    { k: 'last' }, { k: 'cut', c: 'intro' }, { k: 'mini', g: 'chairs' }, { k: 'memes', n: 3 }, { k: 'joke', n: 2 }, { k: 'mini', g: 'bomb' }, { k: 'tf', n: 4 }, { k: 'cards', n: 1 }, { k: 'scores' },
+    { k: 'last' }, { k: 'cut', c: 'intro' }, { k: 'mini', g: 'chairs' }, { k: 'memes', n: 4 }, { k: 'joke', n: 2 }, { k: 'mini', g: 'bomb' }, { k: 'tf', n: 4 }, { k: 'cards', n: 1 }, { k: 'scores' },
     { k: 'mini', g: 'waiter' }, { k: 'zoom', n: 3 }, { k: 'sync', n: 3 }, { k: 'persuade' }, { k: 'mini', g: 'disco' }, { k: 'caption', n: 1, src: 'selfie' }, { k: 'mug' }, { k: 'emoji', n: 3 }, { k: 'scores' },
     { k: 'mini', g: 'olivie' }, { k: 'wrote', n: 2 }, { k: 'croc', n: 2 }, { k: 'melody', n: 5 }, { k: 'mini', g: 'chief', boss: true }, { k: 'cut', c: 'final' }],
   data: {

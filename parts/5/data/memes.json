@@ -1,302 +1,362 @@
 [
  {
   "q": {
-   "ru": "Опрос «Главный мем 2026 года»: кто обогнал тигра с собачкой?",
-   "en": "Poll “Top Russian meme of 2026”: who beat the tiger and the dog?"
+   "ru": "Какой мем в рунете за 2026 год упоминали чаще всех?",
+   "en": "Which meme was mentioned most in the Runet in 2026?"
   },
   "a": [
    {
-    "ru": "Жираф из лотереи",
-    "en": "A giraffe from a lottery"
+    "ru": "Черемша",
+    "en": "Cheremsha"
    },
    {
-    "ru": "Щука по велению",
-    "en": "A magic pike"
+    "ru": "«Сикс-севен»",
+    "en": "“Six seven”"
+   },
+   {
+    "ru": "Бурмалда",
+    "en": "Burmalda"
+   },
+   {
+    "ru": "«Вот такие дела, собачка»",
+    "en": "“That is how it is, doggy”"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "2,1 миллиона раз. Черемша отстала почти вдвое.",
+   "en": "2.1 million times. Cheremsha got about half of that."
+  },
+  "src": "https://snob.ru/amp/3123982/"
+ },
+ {
+  "q": {
+   "ru": "А кто победил в опросе «Главный мем 2026 года»?",
+   "en": "And who won the poll “Meme of 2026”?"
+  },
+  "a": [
+   {
+    "ru": "Данил Колбасенко",
+    "en": "Danil Kolbasenko"
    },
    {
     "ru": "Колобок",
-    "en": "Kolobok, the talking bun"
+    "en": "Kolobok"
    },
    {
-    "ru": "Баба-яга на самокате",
-    "en": "Baba Yaga on a scooter"
+    "ru": "Тигр с собачкой",
+    "en": "The tiger and the dog"
+   },
+   {
+    "ru": "Черемша",
+    "en": "Cheremsha"
    }
   ],
-  "c": 2,
+  "c": 1,
   "fact": {
-   "ru": "За Колобка из «Последнего богатыря» был каждый четвёртый. За кого ещё голосовать.",
-   "en": "One in four voted for the bun. Who else is there to vote for."
+   "ru": "За Колобка из «Последнего богатыря» был каждый четвёртый.",
+   "en": "One in four voted for the talking bun from a Russian film."
   },
   "src": "https://lenta.ru/news/2026/11/26/kolobok-protiv-sobachki-rossiyane-nazvali-glavnye-memy-2026-goda/"
  },
  {
   "q": {
-   "ru": "«Возьми телефон, детка». Когда эту песню включали весь 2026-й?",
-   "en": "“Pick up the phone, baby.” When did people play this song in 2026?"
+   "ru": "Какой хоккейный клуб подхватил мем «Данил Колбасенко»?",
+   "en": "Which hockey club jumped on the Danil Kolbasenko meme?"
   },
   "a": [
    {
-    "ru": "Когда звонит бывшая",
-    "en": "When an ex calls"
+    "ru": "ЦСКА",
+    "en": "CSKA"
    },
    {
-    "ru": "Когда звонят из банка",
-    "en": "When the bank calls"
+    "ru": "«Авангард»",
+    "en": "Avangard"
    },
    {
-    "ru": "Когда села батарея",
-    "en": "When the battery died"
+    "ru": "«Ак Барс»",
+    "en": "Ak Bars"
    },
    {
-    "ru": "Когда не дозвониться",
-    "en": "When nobody picks up"
+    "ru": "СКА",
+    "en": "SKA"
    }
   ],
-  "c": 3,
+  "c": 2,
   "fact": {
-   "ru": "Рэпер Toxi$ станцевал дома на стриме под свой же трек. Этого хватило.",
-   "en": "Rapper Toxi$ danced to his own track at home on a stream. That was enough."
+   "ru": "А сам Данил просто хотел продиктовать ID в Standoff 2.",
+   "en": "Danil only wanted to dictate his game ID."
   },
   "src": "https://kod.ru/top-memes-2026"
  },
  {
   "q": {
-   "ru": "«Могнуть» – главное новое слово 2026-го по Яндексу. Это как?",
-   "en": "“Mognut” is Yandex’s new word of 2026. What does it mean?"
+   "ru": "Картинка с Черемшой родом не из СССР. А откуда?",
+   "en": "The Cheremsha picture is not from the USSR. Where is it from?"
   },
   "a": [
    {
-    "ru": "Уснуть на планёрке",
-    "en": "To fall asleep in a meeting"
+    "ru": "Из Польши",
+    "en": "Poland"
    },
    {
-    "ru": "Затмить всех красотой",
-    "en": "Outshine everyone with looks"
+    "ru": "Из Бразилии",
+    "en": "Brazil"
    },
    {
-    "ru": "Смочь, но завтра",
-    "en": "To manage, but tomorrow"
+    "ru": "Из Японии",
+    "en": "Japan"
    },
    {
-    "ru": "Уронить шаурму",
-    "en": "To drop a kebab"
+    "ru": "Из Франции",
+    "en": "France"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Французский коллаж 2020 года. Бонжур, тихо, не спеша, без суеты.",
+   "en": "A French collage from 2020. Bonjour."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "С каким хитом Ганвест прославился в 2018 году?",
+   "en": "Which hit made Ganvest famous in 2018?"
+  },
+  "a": [
+   {
+    "ru": "«Цвет настроения синий»",
+    "en": "“Mood Colour Blue”"
+   },
+   {
+    "ru": "«Никотин»",
+    "en": "“Nicotine”"
+   },
+   {
+    "ru": "«Розовое вино»",
+    "en": "“Pink Wine”"
+   },
+   {
+    "ru": "«Юность»",
+    "en": "“Youth”"
    }
   ],
   "c": 1,
   "fact": {
-   "ru": "Виновата песня «Я тебя могну». Клип к ней нарисовали нейросети.",
-   "en": "Blame the song. Its video was drawn by neural networks."
+   "ru": "А в 2026-м вернулся со словами «фа», «шнейне» и «пепе».",
+   "en": "In 2026 he came back with “fa”, “shneine” and “pepe”."
   },
   "src": "https://kod.ru/top-memes-2026"
  },
  {
   "q": {
-   "ru": "Рэпер Макан отслужил в армии. Что завирусилось в декабре 2026-го?",
-   "en": "Rapper Macan finished his army service. What went viral in December 2026?"
+   "ru": "Пингвин-нигилист уходит в горы один. Чей это фильм?",
+   "en": "The nihilist penguin walks off alone. Whose film is it?"
   },
   "a": [
    {
-    "ru": "Его берет",
-    "en": "His beret"
+    "ru": "Жака-Ива Кусто",
+    "en": "Jacques Cousteau"
    },
    {
-    "ru": "Его портянки",
-    "en": "His foot wraps"
+    "ru": "Джеймса Кэмерона",
+    "en": "James Cameron"
    },
    {
-    "ru": "Его каша",
-    "en": "His porridge"
+    "ru": "Дэвида Аттенборо",
+    "en": "David Attenborough"
    },
    {
-    "ru": "Его походка",
-    "en": "His walk"
+    "ru": "Вернера Херцога",
+    "en": "Werner Herzog"
    }
   ],
   "c": 3,
   "fact": {
-   "ru": "Вышел из части так, что повторяла вся страна. Участковые тоже.",
-   "en": "He walked out in a way the whole country copied. Policemen too."
-  },
-  "src": "https://habr.com/ru/companies/speshu_ai/articles/1124566/"
- },
- {
-  "q": {
-   "ru": "Что депутат из Брянска назвал угрозой нацбезопасности?",
-   "en": "What did a Bryansk deputy call a threat to national security?"
-  },
-  "a": [
-   {
-    "ru": "Громкий чих",
-    "en": "Loud sneezing"
-   },
-   {
-    "ru": "Танцы на парковке",
-    "en": "Parking lot dances"
-   },
-   {
-    "ru": "Мем «сикс-севен»",
-    "en": "The “six seven” meme"
-   },
-   {
-    "ru": "Оливье без горошка",
-    "en": "Salad without peas"
-   }
-  ],
-  "c": 2,
-  "fact": {
-   "ru": "Мем набрал два миллиона упоминаний. Смысла в нём по-прежнему ноль.",
-   "en": "The meme got two million mentions. It still means nothing."
+   "ru": "«Встречи на краю света». Пингвин тоже устал от корпоративов.",
+   "en": "“Encounters at the End of the World”. The penguin is tired of office parties too."
   },
   "src": "https://kod.ru/top-memes-2026"
  },
  {
   "q": {
-   "ru": "Август 2025: подтанцовка Татьяны Булановой взорвала интернет. Чем?",
-   "en": "August 2025: the backing dancers of Russian pop star Tatyana Bulanova went viral. Why?"
+   "ru": "Ждун. Для какого места его слепили?",
+   "en": "Zhdun, the waiting creature. What place was he sculpted for?"
   },
   "a": [
    {
-    "ru": "Она забыла, чья она",
-    "en": "They forgot whose show it was"
+    "ru": "Для мэрии",
+    "en": "A city hall"
    },
    {
-    "ru": "Она танцевала на батутах",
-    "en": "They danced on trampolines"
+    "ru": "Для аэропорта",
+    "en": "An airport"
    },
    {
-    "ru": "Она почти не двигалась",
-    "en": "They barely moved"
+    "ru": "Для больницы",
+    "en": "A hospital"
    },
    {
-    "ru": "Она вышла в костюмах оливье",
-    "en": "They came dressed as salad"
+    "ru": "Для вокзала",
+    "en": "A railway station"
    }
   ],
   "c": 2,
   "fact": {
-   "ru": "Танец прозвали энергосберегающим. Певица сказала честно: ребята просто не очень старались.",
-   "en": "It was named “energy-saving dancing”. The singer was honest: they just weren't trying very hard."
+   "ru": "Лейден, Голландия, 2016 год. Он там ждёт врача вместе со всеми.",
+   "en": "Leiden, the Netherlands, 2016. He waits for the doctor with everybody else."
   },
-  "src": "https://msk1.ru/text/entertainment/2025/08/14/75826203/"
+  "src": "https://en.wikipedia.org/wiki/Homunculus_loxodontus"
  },
  {
   "q": {
-   "ru": "Осень 2026: какой кухонный прибор получил в рунете свои гимны и танцы?",
-   "en": "Autumn 2026: which kitchen gadget got its own anthems and dances on the Russian internet?"
+   "ru": "«…, Карл!» Из какого сериала этот мем?",
+   "en": "“…, Carl!” Which series is this meme from?"
   },
   "a": [
    {
-    "ru": "Чеснокодавка",
-    "en": "The garlic press"
+    "ru": "«Ходячие мертвецы»",
+    "en": "The Walking Dead"
    },
    {
-    "ru": "Ящик с пакетами",
-    "en": "The drawer full of bags"
+    "ru": "«Во все тяжкие»",
+    "en": "Breaking Bad"
    },
    {
-    "ru": "Сковородка тёщи",
-    "en": "Grandma's frying pan"
+    "ru": "«Остаться в живых»",
+    "en": "Lost"
    },
    {
-    "ru": "Аэрогриль",
-    "en": "The air fryer"
+    "ru": "«Настоящий детектив»",
+    "en": "True Detective"
    }
   ],
-  "c": 3,
+  "c": 0,
   "fact": {
-   "ru": "Он стал символом спокойной взрослой жизни. Мультиварка плачет и просит вспомнить 2012-й.",
-   "en": "It now stands for quiet grown-up life. Somewhere a slow cooker is crying about 2012."
+   "ru": "Там отец рыдает, а интернет дописывает цены на гречку.",
+   "en": "A father is sobbing, and the internet adds buckwheat prices."
   },
-  "src": "https://t-j.ru/air-fryer-meme/"
+  "src": "Сериал «Ходячие мертвецы», 3-й сезон"
  },
  {
   "q": {
-   "ru": "Розыгрыш лета 2026: друг открыл ссылку, и его айфон начал…",
-   "en": "The prank of summer 2026: your friend taps a link and their iPhone starts to…"
+   "ru": "Упоротый лис. Кто его таким сделал?",
+   "en": "The Stoned Fox. Who made him like that?"
   },
   "a": [
    {
-    "ru": "Звонить бывшим",
-    "en": "Call their exes"
+    "ru": "Таксидермист из Перми",
+    "en": "A taxidermist from Perm"
    },
    {
-    "ru": "Просить прибавку",
-    "en": "Ask the boss for a raise"
+    "ru": "Немецкий егерь",
+    "en": "A German gamekeeper"
    },
    {
-    "ru": "Читать стихи",
-    "en": "Recite poetry"
+    "ru": "Британская художница",
+    "en": "A British artist"
    },
    {
-    "ru": "Мычать",
-    "en": "Moo"
-   }
-  ],
-  "c": 3,
-  "fact": {
-   "ru": "Ещё экран увеличивается и меняет цвета. Лечится удалением одной команды. И друга.",
-   "en": "The screen also zooms in and flips its colours. The cure: delete one shortcut. And one friend."
-  },
-  "src": "https://knowyourmeme.com/memes/moo-virus"
- },
- {
-  "q": {
-   "ru": "Рыбацкая мудрость, от которой в конце 2024-го стонал весь рунет. Карась дуреет…",
-   "en": "A line from Russian fishing videos took over the internet in late 2024. The carp goes crazy for…"
-  },
-  "a": [
-   {
-    "ru": "От совещаний",
-    "en": "Meetings"
-   },
-   {
-    "ru": "От караоке у соседей",
-    "en": "The neighbours' karaoke"
-   },
-   {
-    "ru": "От этой прикормки",
-    "en": "This bait"
-   },
-   {
-    "ru": "От запаха шашлыка",
-    "en": "The smell of barbecue"
+    "ru": "Музей в Праге",
+    "en": "A museum in Prague"
    }
   ],
   "c": 2,
   "fact": {
-   "ru": "Фразу взяли из рыбацких заголовков и стали подписывать ею котов и ужины.",
-   "en": "The phrase came from clickbait fishing titles. People started using it for their cats and dinners."
+   "ru": "Адель Морс, учебная работа. Лис до сих пор не понял, что произошло.",
+   "en": "Adele Morse, a student piece. The fox still does not know what happened."
   },
-  "src": "https://hi-tech.mail.ru/review/120057-karas-dureet/"
+  "src": "Работа Адель Морс, 2012"
  },
  {
   "q": {
-   "ru": "Главный кот рунета 2025 года: чёрный, на белом фоне. Что он «говорит»?",
-   "en": "Russia's cat of the year 2025: black, on a white background. What does he “say”?"
+   "ru": "«Могнуть» кого-то. Это как?",
+   "en": "To “mog” someone. What is it?"
   },
   "a": [
    {
-    "ru": "«Мяу, коллеги»",
-    "en": "“Meow, colleagues”"
+    "ru": "Уволить без премии",
+    "en": "Fire without a bonus"
    },
    {
-    "ru": "«Я в домике»",
-    "en": "“I'm not here”"
+    "ru": "Затмить внешностью",
+    "en": "Outshine with looks"
    },
    {
-    "ru": "«Окак»",
-    "en": "“Okak” (“oh, really now”)"
+    "ru": "Обыграть всухую",
+    "en": "Beat without mercy"
    },
    {
-    "ru": "«Вышлите на почту»",
-    "en": "“Put it in an email”"
+    "ru": "Влюбить в себя",
+    "en": "Make them fall for you"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Ростом, скулами, харизмой. Начальник могнул всех, кроме бухгалтера.",
+   "en": "With height, cheekbones, charisma. The boss mogged everyone but the accountant."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "«Возьми телефон, детка». Как называется сам трек?",
+   "en": "“Pick up the phone, baby.” What is the track called?"
+  },
+  "a": [
+   {
+    "ru": "BUSY",
+    "en": "BUSY"
+   },
+   {
+    "ru": "NOBODY",
+    "en": "NOBODY"
+   },
+   {
+    "ru": "HELLO",
+    "en": "HELLO"
+   },
+   {
+    "ru": "MISSED CALL",
+    "en": "MISSED CALL"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Toxi$, Big Baby Tape и Aarne. Мемом стал домашний танец на стриме.",
+   "en": "Toxi$, Big Baby Tape and Aarne. The home dance on a stream became the meme."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "«Наташ, вставай, мы там всё уронили». Когда мем завирусился?",
+   "en": "“Natasha, wake up, we dropped everything.” When did it go viral?"
+  },
+  "a": [
+   {
+    "ru": "Весной 2018-го",
+    "en": "Spring 2018"
+   },
+   {
+    "ru": "Осенью 2022-го",
+    "en": "Autumn 2022"
+   },
+   {
+    "ru": "Весной 2020-го",
+    "en": "Spring 2020"
+   },
+   {
+    "ru": "Зимой 2016-го",
+    "en": "Winter 2016"
    }
   ],
   "c": 2,
   "fact": {
-   "ru": "Почти восемь миллионов упоминаний за год. Подходит как ответ на любое письмо начальника.",
-   "en": "Nearly eight million mentions in a year. Works as a reply to anything your boss sends."
+   "ru": "Коты первыми поняли, что это за год.",
+   "en": "The cats were the first to understand what kind of year it was."
   },
-  "src": "https://ved.vedomosti.ru/longreads/single/69539699a1530f7d78d34af2"
+  "src": "https://rtvi.com/topics/lyudi-lyubyat-kotikov-mem-pro-natashu-i-kotov/"
  }
 ]

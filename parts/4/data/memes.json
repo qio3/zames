@@ -1,331 +1,421 @@
 [
  {
   "q": {
-   "ru": "Советский диктор всерьёз рассказывает про Черемшу. Кто это?",
-   "en": "A Soviet announcer solemnly tells us about Cheremsha. What is it?"
+   "ru": "Черемша – это гибрид. Кого с кем?",
+   "en": "Cheremsha is a hybrid. Of what and what?"
   },
   "a": [
    {
-    "ru": "Сосед по даче",
-    "en": "The neighbour at the dacha"
+    "ru": "Льва и зайца",
+    "en": "Lion and hare"
    },
    {
-    "ru": "Бабка с рынка",
-    "en": "A granny from the market"
+    "ru": "Рыси и кролика",
+    "en": "Lynx and rabbit"
    },
    {
-    "ru": "Помесь льва и зайца",
-    "en": "A lion crossed with a hare"
+    "ru": "Медведя и хомяка",
+    "en": "Bear and hamster"
    },
    {
-    "ru": "Подводная лодка",
-    "en": "A submarine"
-   }
-  ],
-  "c": 2,
-  "fact": {
-   "ru": "Картинка французская, 2020 года. Слово «Черемша» приписали в 2025-м. Просто так.",
-   "en": "The picture is French, from 2020. The word was added in 2025. For no reason."
-  },
-  "src": "https://kod.ru/top-memes-2026"
- },
- {
-  "q": {
-   "ru": "«Вот такие дела, собачка». Кто это говорит собаке?",
-   "en": "“That is how it is, doggy.” Who says it to the dog?"
-  },
-  "a": [
-   {
-    "ru": "Ветеринар после смены",
-    "en": "A vet after his shift"
-   },
-   {
-    "ru": "Дед Мороз под ёлкой",
-    "en": "Santa under the tree"
-   },
-   {
-    "ru": "Кот из холодильника",
-    "en": "A cat in the fridge"
-   },
-   {
-    "ru": "Тигр в дачном бассейне",
-    "en": "A tiger in a paddling pool"
-   }
-  ],
-  "c": 3,
-  "fact": {
-   "ru": "Тигр рассказывает овчарке, как прошёл его день. Прошёл он хреново.",
-   "en": "The tiger tells a shepherd dog about his day. It was a crappy day."
-  },
-  "src": "https://kod.ru/top-memes-2026"
- },
- {
-  "q": {
-   "ru": "Стример просит мальчика продиктовать ID. Что тот отвечает?",
-   "en": "A streamer asks a boy to dictate his ID. What does the boy say?"
-  },
-  "a": [
-   {
-    "ru": "«Мама не разрешает»",
-    "en": "“Mom said no”"
-   },
-   {
-    "ru": "«Данил Колбасенко!»",
-    "en": "“Danil Kolbasenko!”"
-   },
-   {
-    "ru": "«Один, два, ёлочка»",
-    "en": "“One, two, Christmas tree”"
-   },
-   {
-    "ru": "«Сначала вы»",
-    "en": "“You first”"
-   }
-  ],
-  "c": 1,
-  "fact": {
-   "ru": "Стример переспросил. Мальчик подумал и повторил: «Данил Колбасенко».",
-   "en": "The streamer asked again. The boy thought and repeated it."
-  },
-  "src": "https://kod.ru/top-memes-2026"
- },
- {
-  "q": {
-   "ru": "«Можно. А зачем?» Кто подарил стране лучший отказ от работы?",
-   "en": "“We could. But why?” Who gave the nation its best excuse not to work?"
-  },
-  "a": [
-   {
-    "ru": "Охранник «Пятёрочки»",
-    "en": "A supermarket guard"
-   },
-   {
-    "ru": "Сантехник из Твери",
-    "en": "A plumber from Tver"
-   },
-   {
-    "ru": "Директор с АвтоВАЗа",
-    "en": "A director at Lada"
-   },
-   {
-    "ru": "Кот Матроскин",
-    "en": "A cartoon cat"
-   }
-  ],
-  "c": 2,
-  "fact": {
-   "ru": "Его спросили про «Ладу» не хуже BMW. Фразу потом зарегистрировали как товарный знак.",
-   "en": "He was asked about a Lada as good as a BMW. The phrase is now a trademark."
-  },
-  "src": "https://kod.ru/top-memes-2026"
- },
- {
-  "q": {
-   "ru": "Мальчику мяукают в телефонную трубку. Что он спрашивает?",
-   "en": "Someone meows into the phone at a boy. What does he ask?"
-  },
-  "a": [
-   {
-    "ru": "«Вы из банка?»",
-    "en": "“Are you from the bank?”"
-   },
-   {
-    "ru": "«Муся, это ты?»",
-    "en": "“Musya, is that you?”"
-   },
-   {
-    "ru": "«Папа, ты опять пил?»",
-    "en": "“Dad, drunk again?”"
-   },
-   {
-    "ru": "«Какой у вас номер?»",
-    "en": "“What is your number?”"
-   }
-  ],
-  "c": 1,
-  "fact": {
-   "ru": "Потом Мусю нашли в болоте. Там же сидели тигр, манул и попугай Кеша.",
-   "en": "Musya was later found in a swamp, next to a tiger, a manul and a parrot."
-  },
-  "src": "https://kod.ru/top-memes-2026"
- },
- {
-  "q": {
-   "ru": "Рэпер Ганвест: «Фа, шнейне!» Что такое «шнейне»?",
-   "en": "Rapper Ganvest says: “Fa, shneine!” What is “shneine”?"
-  },
-  "a": [
-   {
-    "ru": "Снег с дождём",
-    "en": "Sleet"
-   },
-   {
-    "ru": "Чих с акцентом",
-    "en": "A sneeze with an accent"
-   },
-   {
-    "ru": "Всё дорогое, от «Шанель»",
-    "en": "Anything fancy, from “Chanel”"
-   },
-   {
-    "ru": "Немецкий суп",
-    "en": "A German soup"
-   }
-  ],
-  "c": 2,
-  "fact": {
-   "ru": "«Фа» – это «да». «Пепе» притягивает деньги. «Ватафа» – когда ты в ахуе.",
-   "en": "“Fa” means yes. “Pepe” attracts money. “Vatafa” is when you are shocked."
-  },
-  "src": "https://kod.ru/top-memes-2026"
- },
- {
-  "q": {
-   "ru": "Миллион упоминаний за 2026 год. Что такое бурмалда?",
-   "en": "A million mentions in 2026. What is “burmalda”?"
-  },
-  "a": [
-   {
-    "ru": "Суп из вчерашнего",
-    "en": "Yesterday’s soup"
-   },
-   {
-    "ru": "Причёска с начёсом",
-    "en": "A backcombed hairdo"
-   },
-   {
-    "ru": "Город под Рязанью",
-    "en": "A town near Ryazan"
-   },
-   {
-    "ru": "Бессмыслица. Или зверь",
-    "en": "Nonsense. Or an animal"
-   }
-  ],
-  "c": 3,
-  "fact": {
-   "ru": "Зверя нарисовала нейросеть. Что он такое, не знает даже она.",
-   "en": "A neural network drew the animal. Even the network does not know what it is."
-  },
-  "src": "https://snob.ru/amp/3123982/"
- },
- {
-  "q": {
-   "ru": "«Ты не бойся ночи». С чем весь рунет танцевал под эту песню?",
-   "en": "“Do not fear the night.” What did the whole Runet dance with?"
-  },
-  "a": [
-   {
-    "ru": "Со шваброй",
-    "en": "A mop"
-   },
-   {
-    "ru": "С аэрогрилем",
-    "en": "An air fryer"
-   },
-   {
-    "ru": "С огнетушителем",
-    "en": "A fire extinguisher"
-   },
-   {
-    "ru": "С тёщей",
-    "en": "A mother-in-law"
-   }
-  ],
-  "c": 1,
-  "fact": {
-   "ru": "Песню написала нейросеть. Аэрогриль не возражал.",
-   "en": "The song was written by AI. The air fryer did not object."
-  },
-  "src": "https://t-j.ru/best-internet-songs-2026/"
- },
- {
-  "q": {
-   "ru": "2024 год, все тапают хомяка. Что скупали в России, чтобы тапать быстрее?",
-   "en": "2024: everyone taps a cartoon hamster for crypto. What did Russians buy to tap faster?"
-  },
-  "a": [
-   {
-    "ru": "Перчатки для боулинга",
-    "en": "Bowling gloves"
-   },
-   {
-    "ru": "Массажные пистолеты",
-    "en": "Massage guns"
-   },
-   {
-    "ru": "Живых хомяков",
-    "en": "Actual hamsters"
-   },
-   {
-    "ru": "Уроки игры на пианино",
-    "en": "Piano lessons"
-   }
-  ],
-  "c": 1,
-  "fact": {
-   "ru": "Спрос на Wildberries за месяц вырос на 179%. Ни одна шея при этом не размята.",
-   "en": "Demand on one marketplace jumped 179% in a month. Not a single neck got massaged."
-  },
-  "src": "https://snob.ru/news/v-rossii-vyros-spros-na-massazhery-kotorye-ispolzuiut-dlia-igry-v-hamster-combat/"
- },
- {
-  "q": {
-   "ru": "Мем-вселенная «Зазеркалье», 2026. Через что там попадают в другой мир?",
-   "en": "2026 Russian meme universe “Behind the Mirror”. Where is the portal to the other world?"
-  },
-  "a": [
-   {
-    "ru": "Через шкаф из «Икеи»",
-    "en": "In an IKEA wardrobe"
-   },
-   {
-    "ru": "Через лифт в поликлинике",
-    "en": "In a hospital lift"
-   },
-   {
-    "ru": "Через верхнюю полку плацкарта",
-    "en": "In the top bunk of a train"
-   },
-   {
-    "ru": "Через пункт выдачи заказов",
-    "en": "In a parcel pickup point"
-   }
-  ],
-  "c": 3,
-  "fact": {
-   "ru": "ПВЗ стоит в Петербурге. За ним живут бобыли в скорлупе и пацаноиды. Без примерки.",
-   "en": "It's in St Petersburg. On the other side: loners in eggshells and “dudeoids”. No returns."
-  },
-  "src": "https://daily.afisha.ru/infoporn/39180-ochen-neobychnyy-god-zayka-vspominaem-memy-2026-go-ot-neyrofruktov-do-gimna-aerogrilya/"
- },
- {
-  "q": {
-   "ru": "Переписка с «Авито» стала мемом 2026-го. Что спросили про болоньевую куртку?",
-   "en": "A 2026 classifieds chat went viral. What did the buyer ask about a puffy jacket?"
-  },
-  "a": [
-   {
-    "ru": "Раздуется ли она в воде",
-    "en": "Will it inflate in water"
-   },
-   {
-    "ru": "Не кусается ли она",
-    "en": "Does it bite"
-   },
-   {
-    "ru": "Была ли она замужем",
-    "en": "Has it ever been married"
-   },
-   {
-    "ru": "Можно ли её сварить",
-    "en": "Can it be boiled"
+    "ru": "Кота и тюленя",
+    "en": "Cat and seal"
    }
   ],
   "c": 0,
   "fact": {
-   "ru": "Мем назвали «самонадутие». Для наглядности прислали фото в мокром пуховике и пене.",
-   "en": "The meme was named “self-inflation”. The buyer even sent a photo in a wet, foamy puffer."
+   "ru": "А само слово – просто дикий чеснок. Зверю его приписали в 2025 году.",
+   "en": "The word itself just means wild garlic. The beast got it in 2025."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "«Вот такие дела, собачка». Кто лежит в бассейне?",
+   "en": "“That is how it is, doggy.” Who is in the pool?"
+  },
+  "a": [
+   {
+    "ru": "Лев",
+    "en": "A lion"
+   },
+   {
+    "ru": "Тигр",
+    "en": "A tiger"
+   },
+   {
+    "ru": "Медведь",
+    "en": "A bear"
+   },
+   {
+    "ru": "Кабан",
+    "en": "A boar"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Картинка ходит с 2019 года, а взлетела только в августе 2026-го.",
+   "en": "The picture is from 2019 but only took off in August 2026."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "В какой игре нашёлся Данил Колбасенко?",
+   "en": "In which game was Danil Kolbasenko found?"
+  },
+  "a": [
+   {
+    "ru": "Standoff 2",
+    "en": "Standoff 2"
+   },
+   {
+    "ru": "Roblox",
+    "en": "Roblox"
+   },
+   {
+    "ru": "Counter-Strike 2",
+    "en": "Counter-Strike 2"
+   },
+   {
+    "ru": "Brawl Stars",
+    "en": "Brawl Stars"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "Стример просил продиктовать ID. Услышал имя, фамилию и гордость.",
+   "en": "The streamer asked for an ID. He got a name, a surname and pride."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "Какой мем АвтоВАЗ оформил как товарный знак?",
+   "en": "Which meme did Lada’s maker register as a trademark?"
+  },
+  "a": [
+   {
+    "ru": "«И так сойдёт»",
+    "en": "“Good enough”"
+   },
+   {
+    "ru": "«Не бита, не крашена»",
+    "en": "“Never hit, never painted”"
+   },
+   {
+    "ru": "«Можно. А зачем?»",
+    "en": "“We could. But why?”"
+   },
+   {
+    "ru": "«Ну такое»",
+    "en": "“Meh”"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "До 2036 года. Так директор ответил на вопрос про аналог BMW «пятёрки».",
+   "en": "Until 2036. That was the answer to a question about a Lada like a BMW 5."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "«Муся, это ты?» Где на картинке сидит тигр?",
+   "en": "“Musya, is that you?” Where is the tiger in the picture?"
+  },
+  "a": [
+   {
+    "ru": "В подвале",
+    "en": "In a basement"
+   },
+   {
+    "ru": "В камышах",
+    "en": "In the reeds"
+   },
+   {
+    "ru": "В болоте",
+    "en": "In a swamp"
+   },
+   {
+    "ru": "На балконе",
+    "en": "On a balcony"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Потом в то же болото посадили манула, попугая Кешу и кошку-улитку.",
+   "en": "Later a manul, a parrot and a snail cat joined the same swamp."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "Словарь Ганвеста. Что значит «фа»?",
+   "en": "Ganvest’s dictionary. What does “fa” mean?"
+  },
+  "a": [
+   {
+    "ru": "Привет",
+    "en": "Hello"
+   },
+   {
+    "ru": "Деньги",
+    "en": "Money"
+   },
+   {
+    "ru": "Круто",
+    "en": "Cool"
+   },
+   {
+    "ru": "Да",
+    "en": "Yes"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "А «шнейне» – всё дорогое, «пепе» притягивает деньги. Запоминай, пригодится.",
+   "en": "“Shneine” is anything fancy, “pepe” attracts money. Remember that."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "Какое слово Яндекс поставил первым среди новых слов 2026 года?",
+   "en": "Which word topped Yandex’s list of new words of 2026?"
+  },
+  "a": [
+   {
+    "ru": "Бурмалда",
+    "en": "Burmalda"
+   },
+   {
+    "ru": "Могнуть",
+    "en": "Mognut"
+   },
+   {
+    "ru": "Шнейне",
+    "en": "Shneine"
+   },
+   {
+    "ru": "Котость",
+    "en": "Kotost"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Затмить кого-то внешностью. Спасибо песне «Я тебя могну».",
+   "en": "To outshine someone with your looks. Thank the song."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "«Они что-то добавляют в воду». Из какой игры этот мем?",
+   "en": "“They put something in the water.” Which game is this meme from?"
+  },
+  "a": [
+   {
+    "ru": "S.T.A.L.K.E.R.",
+    "en": "S.T.A.L.K.E.R."
+   },
+   {
+    "ru": "Metro 2033",
+    "en": "Metro 2033"
+   },
+   {
+    "ru": "Fallout 3",
+    "en": "Fallout 3"
+   },
+   {
+    "ru": "Half-Life 2",
+    "en": "Half-Life 2"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Это житель Сити-17. Он всех предупреждал ещё в 2004-м.",
+   "en": "A City 17 resident. He warned everyone back in 2004."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "«Очень необычно, зайка». Кто сложил ручки на фото?",
+   "en": "“Very unusual, bunny.” Who is posing in the photo?"
+  },
+  "a": [
+   {
+    "ru": "Дэниел Рэдклифф",
+    "en": "Daniel Radcliffe"
+   },
+   {
+    "ru": "Тоби Магуайр",
+    "en": "Tobey Maguire"
+   },
+   {
+    "ru": "Роберт Паттинсон",
+    "en": "Robert Pattinson"
+   },
+   {
+    "ru": "Элайджа Вуд",
+    "en": "Elijah Wood"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Фотосессия старая, подпись приделали летом 2026-го. Фродо держится.",
+   "en": "An old photo shoot, captioned in summer 2026. Frodo is holding on."
+  },
+  "src": "https://kod.ru/top-memes-2026"
+ },
+ {
+  "q": {
+   "ru": "«Вы продаёте рыбов?» А кого коты спрашивали в самой первой версии?",
+   "en": "“Do you sell fishes?” What did the cats ask for in the very first version?"
+  },
+  "a": [
+   {
+    "ru": "Креветков",
+    "en": "Shrimps"
+   },
+   {
+    "ru": "Лобстеров",
+    "en": "Lobsters"
+   },
+   {
+    "ru": "Осьминогов",
+    "en": "Octopuses"
+   },
+   {
+    "ru": "Крабов",
+    "en": "Crabs"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "2021 год. Им ответили: «Нет, только рыбов». Остальное – история.",
+   "en": "2021. The answer was “No, only fishes”. The rest is history."
+  },
+  "src": "https://www.sobaka.ru/city/internet/133387"
+ },
+ {
+  "q": {
+   "ru": "Большой русский кот Шлёпа. Как его зовут дома?",
+   "en": "Big Floppa, the “big Russian cat”. What is he called at home?"
+  },
+  "a": [
+   {
+    "ru": "Гоша",
+    "en": "Gosha"
+   },
+   {
+    "ru": "Кузя",
+    "en": "Kuzya"
+   },
+   {
+    "ru": "Боря",
+    "en": "Borya"
+   },
+   {
+    "ru": "Тимоша",
+    "en": "Timosha"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "И он не кот, а каракал. Тридцать кило чистого авторитета.",
+   "en": "And he is a caracal, not a cat. Thirty kilos of pure authority."
+  },
+  "src": "https://aif.ru/society/nature/kto_takoy_bolshoy_russkiy_kot_shlepa"
+ },
+ {
+  "q": {
+   "ru": "Шуфутинский: «Ведь было всё у нас всерьёз…» Какого числа?",
+   "en": "Shufutinsky sings: “It was all serious between us…” On what date?"
+  },
+  "a": [
+   {
+    "ru": "Тридцать первого августа",
+    "en": "August 31st"
+   },
+   {
+    "ru": "Второго сентября",
+    "en": "September 2nd"
+   },
+   {
+    "ru": "Первого сентября",
+    "en": "September 1st"
+   },
+   {
+    "ru": "Третьего сентября",
+    "en": "September 3rd"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "А третьего он уже переворачивает календарь. Быстро всё закончилось.",
+   "en": "By the 3rd he is already flipping the calendar. That was quick."
+  },
+  "src": "Текст песни «Третье сентября»"
+ },
+ {
+  "q": {
+   "ru": "«Превед, медвед!» Кто нарисовал того самого медведя?",
+   "en": "“Preved, medved!” Who painted that famous bear?"
+  },
+  "a": [
+   {
+    "ru": "Студент из Томска",
+    "en": "A student from Tomsk"
+   },
+   {
+    "ru": "Американский джазмен",
+    "en": "An American jazzman"
+   },
+   {
+    "ru": "Датский карикатурист",
+    "en": "A Danish cartoonist"
+   },
+   {
+    "ru": "Художник «Мурзилки»",
+    "en": "A Soviet magazine artist"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Джон Лури, музыкант и актёр. В оригинале медведь говорит «Сюрприз!».",
+   "en": "John Lurie, musician and actor. In the original the bear says “Surprise!”"
+  },
+  "src": "https://en.wikipedia.org/wiki/Bear_Surprise"
+ },
+ {
+  "q": {
+   "ru": "Мем с «Авито»: что хотели знать про болоньевую куртку?",
+   "en": "A classifieds meme: what did they ask about the puffy jacket?"
+  },
+  "a": [
+   {
+    "ru": "Влезет ли в неё двое",
+    "en": "Will it fit two people"
+   },
+   {
+    "ru": "Можно ли в ней спать",
+    "en": "Can you sleep in it"
+   },
+   {
+    "ru": "Не шуршит ли она ночью",
+    "en": "Does it rustle at night"
+   },
+   {
+    "ru": "Раздуется ли она в воде",
+    "en": "Will it inflate in water"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Мем назвали «самонадутие». Прислали даже фото в мокром пуховике и пене.",
+   "en": "The meme is called “self-inflation”. There was even a photo in a wet puffer."
   },
   "src": "https://daily.afisha.ru/infoporn/39180-ochen-neobychnyy-god-zayka-vspominaem-memy-2026-go-ot-neyrofruktov-do-gimna-aerogrilya/"
  }
