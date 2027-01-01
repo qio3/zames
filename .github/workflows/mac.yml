@@ -20,7 +20,7 @@ jobs:
       - name: Готовность
         run: |
           node core/doctor.js
-          node core/doctor.js --json > live/doctor.json
+          mkdir -p live; node core/doctor.js --json > live/doctor.json
 
       - name: Окно
         run: |
