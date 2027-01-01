@@ -12,12 +12,14 @@
 "cut_intro": ["gbu"],
 "cut_plan": ["panther"],
 "cut_train": ["mag7"],
+"cut_rise": ["mag7"],
 "cut_final": ["holly"],
 "mini_noon": ["watch"],
 "mini_lasso": ["poppin", "jinglebanjo"],
 "mini_carts": ["pogonya", "mountain"],
 "mini_liars": ["murka", "ragtime"],
 "mini_dig": ["gopstop", "phonk"],
+"mini_track": ["pogonya", "yakety"],
 "mini_brawl": ["dueling", "yakety"]
 },
 "tracks": [

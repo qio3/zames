@@ -1,6 +1,8 @@
 // Боты для своих пультов части 6
 const chance = p => Math.random() < p;
 exports.pads = {
+  // рельсы: боты бродят к середине и колотят всё подряд; IDLE=1 – стоять, если ими управляет проверочный скрипт
+  stick(c, { k, i, inp, a }) { if (process.env.IDLE) return; inp({ x: Math.cos(a) + .25, y: Math.sin(a), b: k % 9 < 5 ? 1 : 0 }); },
   tap(c, { inp }) { if (chance(/МИ/.test((c.l || {}).ru || '') ? .5 : .035)) inp({ k: 'T' }); }, // в дуэли стреляет редко, в общем залпе частит
   poker(c, { k, i, inp }) {
     if (k % 12 !== i) return;

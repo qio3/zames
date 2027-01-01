@@ -16,12 +16,29 @@ const stage = {
     if (s.st === 'wall') { a.music('fun', .25); const n = s.posters.length, w = n > 6 ? 300 : n > 4 ? 340 : 400; return a.pg(`<h2>${a.b(s.q)}</h2><div class="wgrid" style="--k:${n > 4 ? Math.ceil(n / 2) : n}">${s.posters.map((x, i) => `<div class="pop" style="--d:${i * .12}s;position:relative">${paper(a, x, { r: [-3, 2, -1, 3][i % 4], w, small: 1 })}<b class="wnum">${i + 1}</b></div>`).join('')}</div>${a.tm}`, 'wall6 wi'); }
     a.sfx('crowd'); a.party(12); a.pg(`<div class="wwall"><div class="wpin slam">${paper(a, { ...s, crime: s.crime }, { r: 2, w: 640, c: 'gold6' })}</div><div class="wside"><h2>${a.bb('Лучший плакат Севера', 'Best poster in the North')}</h2>${a.av(s.who, 300)}<h1 style="font-size:78px">${a.esc(a.P(s.who).name)}</h1><div class="p">${a.bb('На портрете', 'Starring')}: ${a.esc(s.name)}</div>${a.votes(s.v, s.x)}</div></div>`, 'wall6');
   },
+  // письмо козе: строчки проявляются по одной, в конце сургуч
+  letter(s, first, a) {
+    const L = s.lines || [], seal = s.st === 'seal', k = L.length > 6 ? 31 : L.length > 4 ? 35 : 41; if (first) a.music('calm', .16); if (s.st === 'read' && s.i) a.beep(1500, .05, 'triangle', .05); if (seal) { a.sfx('boom', .5); a.party(5); }
+    a.pg(`<div class="lt6 ${first ? 'slam' : ''}" style="--f:${k}px">${L.map((x, i) => `<div class="ll6 ${!seal && i >= s.i ? 'off' : !seal && i === s.i - 1 ? 'now' : ''} ${seal && x.id === s.who ? 'best' : ''}"><b>${a.b(x.pre)}</b><span>${a.b(x.t)}</span>${seal ? a.av(x.id, k * 1.35) : ''}</div>`).join('')}${seal ? `<div class="seal6 slam">🐐</div>` : ''}</div>${seal ? `<div class="row" style="align-items:center;gap:22px">${a.av(s.who, 92)}<div class="p" style="font-size:34px">${a.bb('Вот от этого коза и растает', 'This is the line that will melt her')}</div></div>` : ''}`, 'mail6');
+  },
+  // мешок на дело: сначала просьба, потом содержимое по одной вещи
+  bag(s, first, a) {
+    if (s.st !== 'res') { if (s.st === 'intro') { a.music('dark', .3); a.sfx('boom', .5); } return a.pg(`<div class="wob" style="font-size:280px;line-height:1">💰</div><h1 style="font-size:84px">${a.bb('Мешок на дело', 'The bag for the job')}</h1><div class="p">${a.bb('Каждый кладёт одну вещь. Никто не видит, какую', 'Everyone puts in one thing. Nobody sees which')}</div>${s.st === 'ask' ? a.tm : ''}`); }
+    const I = s.items.slice(0, s.i), x = I[I.length - 1]; if (!s.fin && x) a.sfx(x.k === 'brick' ? 'ohno' : 'wow', .6); if (s.fin) { const br = s.items.some(x => x.k === 'brick'); a.sfx(br ? 'bruh' : 'applause', .6); if (!br) a.party(5); }
+    a.pg(`<h1 style="font-size:58px">${a.bb('Что в мешке', 'What is in the bag')}</h1><div class="bg6">${I.map((x, i) => `<div class="${i === I.length - 1 && !s.fin ? 'slam' : ''} ${x.k}"><span>${x.icon.repeat(Math.min(x.c, 8))}</span><b>${a.b(x.n)} × ${x.c}</b><i>${a.b(x.r)}</i></div>`).join('')}</div>${s.fin && s.items.some(x => x.k === 'brick') ? `<h2 class="slam" style="color:var(--red)">${a.bb('Кто положил кирпич?', 'Who put in the brick?')}</h2>` : ''}`, 'wi');
+  },
 };
 
 // ---------- телефон
 const phone = {
   // рисование: в нашем раунде над холстом висит лицо того, кого рисуешь
   draw(s, a) { if (a.got()) return a.ok(); const q = s.ask ? s.ask[a.me] : s.q; if (!q) return a.look(); return `<div style="display:flex;align-items:center;gap:12px;justify-content:center">${s.of ? a.av(s.of[a.me], 54) : ''}<h2>${a.esc(a.T(q))} ${s.of ? '🤫' : ''}</h2></div>${a.timer}<canvas id="cv" width="600" height="600" style="max-height:48vh;max-width:48vh"></canvas><div class="pal" id="pal"></div>${a.send()}`; },
+  letter(s, a) { const g = (s.gains || {})[a.me]; return s.st === 'seal' ? a.W(s.who === a.me ? '🏆' : '✉️', g ? `<span style="font-size:44px;color:#6dff9d">+${g}</span>` : a.t('Отправлено', 'Sent')) : a.W('✉️', a.t('Слушай, что у вас вышло', 'Listen to what came out of it')); },
+  // у каждого свой набор вещей: номера лежат в s.can
+  bag(s, a) {
+    if (s.st === 'res') return a.W('💰', a.t('Смотри, что у вас в мешке', 'See what you have in the bag')); const L = (s.can || {})[a.me] || [0, 1, 2]; if (s.st === 'intro') return a.W('💰', a.t('Сейчас выберешь, что положить', 'You will pick something in a moment')); if (a.got()) return a.W('🤫', a.t('Положено. Делай невинное лицо', 'Done. Look innocent'));
+    return `<h2 class="mid">${a.t('Что кладёшь в мешок?', 'What goes into the bag?')} 🤫</h2>${a.timer}<div class="ans one">${L.map(i => `<button data-a="${i}"><span style="font-size:40px">${s.opts[i].icon}</span><br>${a.esc(a.T(s.opts[i].n))}<div class="dim" style="font-size:14px;font-weight:500">${a.esc(a.T(s.opts[i].d))}</div></button>`).join('')}</div>`;
+  },
   wanted(s, a) {
     if (s.st === 'guess') return s.by === a.me ? a.W('🤐', a.t('Это твой рисунок. Молчи и делай честное лицо', 'This is your drawing. Stay quiet and look innocent')) : `<h2 class="mid">${a.t('Кто на плакате?', 'Who is on the poster?')}</h2>${a.timer}${a.faceGrid(s.opts.map(x => x.face))}`;
     if (s.st === 'wall') return a.H2(s.q) + a.optList(s.opts);
@@ -49,6 +66,8 @@ const pads = {
 };
 
 const css = `
+.mail6{gap:20px;padding-bottom:96px}.lt6{position:relative;width:1500px;background:radial-gradient(circle at 15% 10%,#fffdf2,#0000 40%),linear-gradient(#fff6dd,#f3e2b6);color:#3a1c0c;border-radius:12px;padding:44px 70px 48px;box-shadow:0 24px 80px #000b,inset 0 0 90px #c9a86a66;text-align:left;transform:rotate(-1deg)}.ll6{display:flex;align-items:baseline;gap:18px;font-size:var(--f);line-height:1.2;padding:9px 0;border-bottom:3px dashed #c9a86a88;transition:.45s}.ll6 b{color:#9a2410;font-weight:900;flex:none;max-width:560px}.ll6 span{flex:1;font-weight:700;overflow-wrap:anywhere}.ll6 .e{color:#9a5a10;font-size:.78em}.ll6.off span{opacity:0}.ll6.off b{opacity:.35}.ll6.now{background:#ffcf4a55;border-radius:12px}.ll6.best{background:#ffcf4aaa;border-radius:12px}.ll6 .av{align-self:center}.seal6{position:absolute;right:-50px;bottom:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff5a4a,#8a0f14);display:grid;place-items:center;font-size:110px;box-shadow:0 14px 40px #000a}
+.bg6{display:flex;flex-direction:column;gap:20px;width:1500px}.bg6>div{display:flex;align-items:center;gap:30px;background:#fff6dd;color:#3a1c0c;border-radius:28px;padding:14px 34px;min-height:132px}.bg6 span{font-size:70px;line-height:1;min-width:430px;text-align:left;letter-spacing:-.12em}.bg6 b{font-size:42px;font-weight:900;flex:none}.bg6 i{font-style:normal;font-size:30px;flex:1;text-align:right;opacity:.85}.bg6 .brick{background:#e8b0a0;outline:8px solid #ff5a3c}.bg6 .e{color:#9a5a10;font-size:.8em}
 .wall6{background:repeating-linear-gradient(90deg,#5a3418 0 150px,#4c2b13 150px 156px,#633a1c 156px 310px,#472810 310px 316px);inset:0;padding:30px 80px 40px}
 .wwall{display:flex;align-items:center;justify-content:center;gap:90px;width:100%;height:100%}.wpin{position:relative;flex:none}.wside{width:880px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}.wf{gap:16px}.wf .pl{width:180px;font-size:24px}
 .wp{width:var(--w);transform:rotate(var(--r));background:radial-gradient(circle at 20% 15%,#d9b56f88,#0000 30%),radial-gradient(circle at 85% 80%,#a8743a88,#0000 34%),#ecd6a2;color:#33170c;padding:calc(var(--w)*.045);border-radius:6px;box-shadow:0 24px 70px #000c,inset 0 0 90px #a8743a99;position:relative;text-align:center;font-weight:900;clip-path:polygon(1% 0,30% 1%,62% 0,99% 1%,100% 34%,99% 70%,100% 99%,66% 100%,34% 99%,0 100%,1% 62%,0 28%)}

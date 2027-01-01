@@ -31,11 +31,11 @@ module.exports = (cfg = {}, busy = () => false, file = path.join(__dirname, '../
   }
   async function local(o) { const b = { model, stream: false, keep_alive: '3h', ...(think ? { think: false } : {}), ...(o.schema ? { format: o.schema } : {}), options: { temperature: o.temp ?? .85, top_p: .92, repeat_penalty: 1.08, num_predict: o.max || 220, num_ctx: 4096 }, messages: [{ role: 'system', content: o.sys || '' }, { role: 'user', content: o.user }] }; let r; try { r = await http(OL, '/api/chat', b, o.ms || 15000); } catch (e) { if (think && /think/i.test(e.text || '')) { think = false; return local(o); } throw e; } const t = r.message?.content || ''; return o.schema ? parse(t) : t.trim(); }
   async function pump() {
-    const max = kind === 'ds' ? 5 : 1; while (run < max && Q.length) { const i = Q.findIndex(x => kind === 'ds' || !x.bg || !busy()); if (i < 0) { setTimeout(pump, 700); return; } const o = Q.splice(i, 1)[0]; if (o.till && Date.now() > o.till) { o.done(null); continue; } run++; const t0 = Date.now(); // своя видеокарта занята игрой – фоновое подождёт; облаку всё равно
+    const max = kind === 'ds' ? 5 : 1; while (run < max && Q.length) { let i = Q.findIndex(x => !x.bg); if (i < 0 && (kind === 'ds' || !busy())) i = Q.length ? 0 : -1; if (i < 0) { setTimeout(pump, 700); return; } const o = Q.splice(i, 1)[0]; if (o.till && Date.now() > o.till) { o.done(null); continue; } run++; const t0 = Date.now(); // своя видеокарта занята игрой – фоновое подождёт; облаку всё равно
       (kind === 'ds' ? cloud(o) : kind ? local(o) : Promise.resolve(null)).then(v => { stat.n++; stat.ms += Date.now() - t0; return v; }, e => { stat.bad++; if (kind === 'ds') { mark(e); if (state !== 'ok' && state !== 'net') { kind = null; model = null; probe(); } } console.log('модель:', e.message); return null; }).then(v => { run--; o.done(v); pump(); }); }
   }
   // {sys, user, schema?, max, temp, ms, bg} -> объект по схеме, строка или null
-  function ask(o) { if (OFF || !kind) { if (!OFF && Date.now() - tried > 20000) probe(); return Promise.resolve(null); } return new Promise(done => { Q.push({ ...o, done, till: o.bg ? 0 : Date.now() + (o.ms || 15000) }); pump(); }); }
+  function ask(o) { if (OFF || !kind) { if (!OFF && Date.now() - tried > 20000) probe(); return Promise.resolve(null); } return new Promise(res => { let t = null; const done = v => { clearTimeout(t); res(v); }; if (!o.bg) t = setTimeout(() => res(null), (o.ms || 15000) + 800); Q.push({ ...o, done, till: o.bg ? 0 : Date.now() + (o.ms || 15000) }); pump(); }); } // срочный вопрос не ждёт дольше своего срока, даже если модель занята
 
   // чистая реплика: по-русски, без разметки, эмодзи, иероглифов и мусора. Не подошло – null
   function clean(t, max = 240, o = {}) {
