@@ -1,4 +1,5 @@
 // Простые раунды на телевизоре. Данные шлёт core/party.js. Крупно, одна мысль на экран.
+import { beast } from '/beast.js';
 export default api => {
   const { $, ui, esc, pick, b, bb, b1, P, av, pl, pg, tm, music, sfx, play1, party, hush, votes } = api; let lastK = '';
   const fresh = s => { const k = [s.phase, s.kind, s.i, s.st, s.k, s.show, s.mid].join('|') + JSON.stringify(s.q || ''), f = k !== lastK; lastK = k; return f; }, cnt = s => s.n > 1 ? `<div class="cnt">${s.i} / ${s.n}</div>` : '';
@@ -35,5 +36,14 @@ export default api => {
     },
     last(s) { if (!fresh(s)) return; music('lobby', .25); const f = (p, e, z) => `<div class="pl pop" style="width:420px"><div style="font-size:120px;line-height:1">${e}</div><div class="av" style="--c:${p.color || '#888'};--s:${z}px;${p.face ? `background-image:url(/face/${p.id}.jpg?${p.face})` : ''}">${p.face ? '' : esc(p.emoji || '🎅')}</div><span style="font-size:48px;max-width:none">${esc(p.name)}</span></div>`; pg(`<h1 style="font-size:70px">${bb('В прошлый раз', 'Last time')}</h1><div class="row" style="align-items:flex-end;gap:90px">${f(s.champ, '👑', 300)}${s.last ? f(s.last, '🧽', 210) : ''}</div>`); },
   };
-  return { views: V };
+  // ---- «Удивительное рядом»: зверь в кадре, слова внизу
+  const low = (h, c = '') => pg(`<div class="zl ${c}">${h}</div>`, 'zp'), film = `<div class="zt">${bb('УДИВИТЕЛЬНОЕ РЯДОМ', 'THE AMAZING IS NEAR')}</div>`;
+  V.beast = s => { music('calm', .1); if (s.st === 'intro') { sfx('whoosh', .5); return pg(film, 'zp mid'); } if (s.st === 'title') { sfx('vineboom', .8); return pg(`<div class="zn slam">${esc(s.name)}</div>`, 'zp mid'); } if (s.st === 'gag') sfx('vineboom', .7); low(`<div class="zs">${b(s.text)}</div>`, 'bare'); };
+  const Z = {
+    text(s) { music('fun', .22); low(`<h2>${b(s.q)}</h2>${tm}<div class="p" style="opacity:.75;font-size:28px">${bb('Чем тупее, тем лучше', 'The dumber the better')}</div>`); }, wait() { low(`<div class="zs">${bb('Диктор надевает очки…', 'The announcer puts on his glasses…')}</div>`); },
+    read(s) { music('calm', .08); low(`<div class="zn slam" style="${s.orig.length > 14 ? 'font-size:96px' : ''}">${esc(s.orig)}</div>`, 'bare'); if (s.url) setTimeout(() => play1(s.url), 250); },
+    pick(s) { music('fun', .2); low(`<h2 style="font-size:36px">${b(s.q)}</h2><div class="zo">${s.opts.map((x, i) => `<div class="pop" style="--d:${i * .06}s"><i>${i + 1}</i>${esc(x.n.ru)}</div>`).join('')}</div>${tm}`); },
+    textres(s) { sfx('crowd', .6); const m = s.items[0] ? s.items[0].v.length + (s.items[0].x || 0) : 0; low(`<div class="zo">${s.items.slice(0, 9).map((x, i) => `<div class="pop ${m && x.v.length + (x.x || 0) === m ? 'win' : ''}" style="--d:${i * .1}s">${esc(x.orig)} <span>${av(x.id, 44)}</span>${votes(x.v, x.x)}</div>`).join('')}</div>`); },
+  };
+  return { views: V, zoo: (a, c, s) => beast({ a, canvas: c, film: c, face: s.face, sfx() { }, beep() { }, paused: () => api.D.paused, talking: () => api.talking }), zooViews: Z };
 };

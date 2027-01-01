@@ -1,0 +1,489 @@
+{
+ "lists": {
+  "lobby": [
+   "x_elki",
+   "x_steklovata",
+   "x_avariya",
+   "x_lastxmas",
+   "x_abba",
+   "f3"
+  ],
+  "act": [
+   "x_crab",
+   "y_crazyfrog",
+   "x_sand",
+   "x_pedro",
+   "x_levan",
+   "x_steklovata"
+  ],
+  "fun": [
+   "x_r9",
+   "x_r2",
+   "x_k7",
+   "x_pedro",
+   "x_elki",
+   "x_rick",
+   "x_d18",
+   "y_happycat",
+   "e2",
+   "a8",
+   "x_k6"
+  ],
+  "calm": [
+   "c2",
+   "c3",
+   "k2",
+   "x_d18"
+  ],
+  "dark": [
+   "m2",
+   "m1",
+   "d1"
+  ],
+  "meet": [
+   "m2",
+   "x_d18"
+  ],
+  "boss": [
+   "b2",
+   "a7",
+   "x_sand"
+  ],
+  "cut": [
+   "f4",
+   "f3"
+  ],
+  "end": [
+   "x_avariya",
+   "x_abba",
+   "x_elki",
+   "x_rick"
+  ],
+  "win": [
+   "x_astro",
+   "x_crab"
+  ],
+  "cut_intro": [
+   "x_steklovata",
+   "f4"
+  ],
+  "cut_final": [
+   "x_abba",
+   "x_lastxmas"
+  ],
+  "mini_rope": [
+   "x_pedro",
+   "x_levan",
+   "y_chipi"
+  ],
+  "mini_snowball": [
+   "y_oiia",
+   "x_crab"
+  ],
+  "mini_hush": [
+   "x_d18",
+   "k2",
+   "m2"
+  ],
+  "mini_catch": [
+   "x_avariya",
+   "x_elki",
+   "y_happycat"
+  ],
+  "mini_rink": [
+   "y_crazyfrog",
+   "x_sand",
+   "x_potolok"
+  ],
+  "mini_baba": [
+   "b2",
+   "a7"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "l1",
+   "n": "Земляне Трава у дома оригинал 1983"
+  },
+  {
+   "id": "l2",
+   "n": "a-ha Take On Me lyrics"
+  },
+  {
+   "id": "l3",
+   "n": "David Bowie Starman official audio"
+  },
+  {
+   "id": "a1",
+   "n": "Electric Light Orchestra Mr Blue Sky lyrics"
+  },
+  {
+   "id": "a2",
+   "n": "Eiffel 65 Blue Da Ba Dee radio edit"
+  },
+  {
+   "id": "a3",
+   "n": "Saja Boys Soda Pop lyrics"
+  },
+  {
+   "id": "a4",
+   "n": "BEARWOLF Godzilla"
+  },
+  {
+   "id": "a5",
+   "n": "ALBLAK 52 +7(952)812 аудио"
+  },
+  {
+   "id": "a6",
+   "n": "Lady Gaga Abracadabra lyrics"
+  },
+  {
+   "id": "a7",
+   "n": "Carol of the Bells synthwave version"
+  },
+  {
+   "id": "f1",
+   "n": "Blue Swede Hooked on a Feeling official audio"
+  },
+  {
+   "id": "f2",
+   "n": "Redbone Come and Get Your Love audio"
+  },
+  {
+   "id": "f3",
+   "n": "Paul McCartney Wonderful Christmastime"
+  },
+  {
+   "id": "f4",
+   "n": "ВИА Пламя Снег кружится летает"
+  },
+  {
+   "id": "f5",
+   "n": "Boney M Nightflight to Venus disco space"
+  },
+  {
+   "id": "c1",
+   "n": "Hans Zimmer Cornfield Chase Interstellar soundtrack"
+  },
+  {
+   "id": "c2",
+   "n": "Minecraft Sweden piano"
+  },
+  {
+   "id": "c3",
+   "n": "Ludovico Einaudi Nuvole Bianche short"
+  },
+  {
+   "id": "d1",
+   "n": "Stranger Things main theme Kyle Dixon Michael Stein"
+  },
+  {
+   "id": "d2",
+   "n": "Interstellar Mountains theme"
+  },
+  {
+   "id": "m1",
+   "n": "Among Us theme remix"
+  },
+  {
+   "id": "m2",
+   "n": "Mission Impossible theme original"
+  },
+  {
+   "id": "b1",
+   "n": "Carpenter Brut Turbo Killer audio"
+  },
+  {
+   "id": "b2",
+   "n": "Kordhell Murder In My Mind phonk"
+  },
+  {
+   "id": "b3",
+   "n": "MONTAGEM XONADA phonk"
+  },
+  {
+   "id": "k1",
+   "n": "Also sprach Zarathustra 2001 Space Odyssey opening"
+  },
+  {
+   "id": "k2",
+   "n": "Strauss Blue Danube waltz short"
+  },
+  {
+   "id": "e1",
+   "n": "Final Countdown Europe lyrics"
+  },
+  {
+   "id": "e2",
+   "n": "Три белых коня песня из фильма Чародеи"
+  },
+  {
+   "id": "a8",
+   "n": "Дмитриенко Шелк песня 2025"
+  },
+  {
+   "id": "a9",
+   "n": "Bad Bunny DtMF letra"
+  },
+  {
+   "id": "b4",
+   "n": "The Weeknd Blinding Lights synthwave instrumental"
+  },
+  {
+   "id": "c4",
+   "n": "Space Song Beach House instrumental"
+  },
+  {
+   "id": "x_elki",
+   "n": "Верка Сердючка – Ёлки"
+  },
+  {
+   "id": "x_steklovata",
+   "n": "Стекловата – Новый год"
+  },
+  {
+   "id": "x_avariya",
+   "n": "Дискотека Авария – Новогодняя"
+  },
+  {
+   "id": "x_lastxmas",
+   "n": "Wham! – Last Christmas"
+  },
+  {
+   "id": "x_abba",
+   "n": "ABBA – Happy New Year"
+  },
+  {
+   "id": "x_r11",
+   "n": "Шаман – Дед Мороз"
+  },
+  {
+   "id": "x_potolok",
+   "n": "Эдуард Хиль – Потолок ледяной"
+  },
+  {
+   "id": "x_crab",
+   "n": "Noisestorm – Crab Rave"
+  },
+  {
+   "id": "x_astro",
+   "n": "Vicetone – Astronomia (танец с гробом)"
+  },
+  {
+   "id": "x_r2",
+   "n": "Хабиб – Ягода малинка"
+  },
+  {
+   "id": "x_r9",
+   "n": "Катя Лель – Мой мармеладный"
+  },
+  {
+   "id": "x_k6",
+   "n": "Сигма Бой"
+  },
+  {
+   "id": "x_levan",
+   "n": "Loituma – Ievan Polkka"
+  },
+  {
+   "id": "x_pedro",
+   "n": "Raffaella Carrà – Pedro"
+  },
+  {
+   "id": "x_d17",
+   "n": "Bag Raiders – Shooting Stars"
+  },
+  {
+   "id": "x_d18",
+   "n": "Monkeys Spinning Monkeys"
+  },
+  {
+   "id": "x_rick",
+   "n": "Rick Astley – Never Gonna Give You Up"
+  },
+  {
+   "id": "x_sand",
+   "n": "Darude – Sandstorm"
+  },
+  {
+   "id": "x_k7",
+   "n": "Татьяна Куртукова – Матушка"
+  },
+  {
+   "id": "y_oiia",
+   "n": "OIIA OIIA (кот крутится)"
+  },
+  {
+   "id": "y_chipi",
+   "n": "Chipi Chipi Chapa Chapa"
+  },
+  {
+   "id": "y_crazyfrog",
+   "n": "Crazy Frog – Axel F"
+  },
+  {
+   "id": "y_happycat",
+   "n": "Happy Happy Happy (кот)"
+  }
+ ],
+ "sfx": {
+  "bruh": [
+   "bruh",
+   "nukak",
+   "vsmysle"
+  ],
+  "ohno": [
+   "ohno",
+   "potracheno"
+  ],
+  "airhorn": [
+   "airhorn",
+   "gol"
+  ],
+  "wow": [
+   "wow",
+   "auf",
+   "eshkere"
+  ],
+  "trombone": [
+   "trombone",
+   "fiasko"
+  ],
+  "applause": [
+   "applause",
+   "krasava"
+  ]
+ },
+ "melody": [
+  {
+   "id": "x_lastxmas",
+   "n": "Wham! – Last Christmas",
+   "from": 17
+  },
+  {
+   "id": "x_abba",
+   "n": "ABBA – Happy New Year",
+   "from": 59
+  },
+  {
+   "id": "x_rick",
+   "n": "Rick Astley – Never Gonna Give You Up",
+   "from": 42
+  },
+  {
+   "id": "l2",
+   "n": "a-ha – Take On Me",
+   "from": 53
+  },
+  {
+   "id": "e1",
+   "n": "Europe – The Final Countdown",
+   "from": 116
+  },
+  {
+   "id": "l1",
+   "n": "Земляне – Трава у дома",
+   "from": 67
+  },
+  {
+   "id": "x_avariya",
+   "n": "Дискотека Авария – Новогодняя",
+   "from": 60
+  },
+  {
+   "id": "x_steklovata",
+   "n": "Стекловата – Новый год",
+   "from": 82
+  },
+  {
+   "id": "x_r2",
+   "n": "Хабиб – Ягода малинка",
+   "from": 120
+  },
+  {
+   "id": "x_k6",
+   "n": "Бетси и Янковская – Сигма Бой",
+   "from": 15
+  },
+  {
+   "id": "x_k7",
+   "n": "Татьяна Куртукова – Матушка",
+   "from": 74
+  },
+  {
+   "id": "x_pedro",
+   "n": "Raffaella Carrà – Pedro",
+   "from": 44
+  },
+  {
+   "id": "f1",
+   "n": "Blue Swede – Hooked on a Feeling",
+   "from": 0
+  },
+  {
+   "id": "x_crab",
+   "n": "Noisestorm – Crab Rave",
+   "from": 43
+  },
+  {
+   "id": "x_astro",
+   "n": "Vicetone – Astronomia (танец с гробом)",
+   "from": 30
+  },
+  {
+   "id": "x_sand",
+   "n": "Darude – Sandstorm",
+   "from": 91
+  },
+  {
+   "id": "x_levan",
+   "n": "Loituma – Ievan Polkka",
+   "from": 28
+  },
+  {
+   "id": "x_d17",
+   "n": "Bag Raiders – Shooting Stars",
+   "from": 22
+  },
+  {
+   "id": "y_crazyfrog",
+   "n": "Crazy Frog – Axel F",
+   "from": 14
+  },
+  {
+   "id": "y_chipi",
+   "n": "Chipi Chipi Chapa Chapa",
+   "from": 32
+  },
+  {
+   "id": "y_oiia",
+   "n": "OIIA OIIA (кот крутится)",
+   "from": 32
+  },
+  {
+   "id": "x_potolok",
+   "n": "Эдуард Хиль – Потолок ледяной",
+   "from": 50
+  },
+  {
+   "id": "x_elki",
+   "n": "Верка Сердючка – Ёлки",
+   "from": 0
+  },
+  {
+   "id": "x_r9",
+   "n": "Катя Лель – Мой мармеладный",
+   "from": 0
+  },
+  {
+   "id": "e2",
+   "n": "Три белых коня («Чародеи»)",
+   "from": 35
+  },
+  {
+   "id": "l3",
+   "n": "David Bowie – Starman",
+   "from": 57
+  }
+ ]
+}

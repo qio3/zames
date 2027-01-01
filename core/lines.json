@@ -178,5 +178,10 @@
 "Махнулись не глядя!",
 "A blind swap!",
 "n"
+],
+"t_beast": [
+"Удивительное рядом. Придумай имя зверю, которого не было.",
+"The amazing is near. Name the beast that never was.",
+"n"
 ]
 }

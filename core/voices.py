@@ -8,6 +8,7 @@ VOICES = {
     'f': {'ru': ['ru-RU-SvetlanaNeural', '+8%', '+0Hz'], 'en': ['en-US-AvaMultilingualNeural', '+8%', '+0Hz']},
     'goat': {'ru': ['ru-RU-SvetlanaNeural', '+15%', '+55Hz'], 'en': ['en-US-AvaMultilingualNeural', '+12%', '+48Hz']},
     'low': {'ru': ['ru-RU-DmitryNeural', '-4%', '-50Hz'], 'en': ['en-US-ChristopherNeural', '-4%', '-45Hz'], 'fx': 'asubboost=boost=3,aecho=0.8:0.7:55|110:0.3|0.2'},
+    'doc': {'ru': ['ru-RU-DmitryNeural', '-6%', '-22Hz'], 'en': ['en-US-ChristopherNeural', '-6%', '-22Hz'], 'fx': 'highpass=f=280,lowpass=f=3300,acrusher=bits=10:mix=0.25,vibrato=f=4:d=0.06,volume=1.7'},  # диктор старой кинохроники
     'robot': {'ru': ['ru-RU-DmitryNeural', '+4%', '-10Hz'], 'en': ['en-US-AndrewMultilingualNeural', '+4%', '-10Hz'], 'fx': "afftfilt=real='hypot(re,im)*sin(0)':imag='hypot(re,im)*cos(0)':win_size=512:overlap=0.75,volume=1.6"},
 }
 # ответы игроков без указания голоса: читает диктор, без обработки

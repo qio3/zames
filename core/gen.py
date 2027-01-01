@@ -1,18 +1,26 @@
-# Озвучка реплик части: python core/gen.py 4 [5 6 7] [--ru]   -> parts/4/voice/*.mp3, vo.json, dur.json
+# Озвучка реплик части: python core/gen.py 4 [5 6 7] [--ru]   -> parts/4/vo (простые части) или parts/4/voice: *.mp3, vo.json, dur.json
 #   --ru  только русская, вдвое быстрее. Английский текст идёт субтитрами, его длительность в dur.json оценивается по тексту
 # lines.json: {"ключ": ["по-русски", "in English", "голос"], "_voices": {"имя": {"ru": [голос, темп, высота], "en": [...], "fx": "фильтр ffmpeg"}}}
 # Готовое не переделывает: повторный запуск доделывает недостающее и то, где сменились текст или голос.
-import asyncio, hashlib, json, os, shutil, sys
+import asyncio, hashlib, json, os, re, shutil, sys
 from concurrent.futures import ThreadPoolExecutor
 import voices
 sys.stdout.reconfigure(encoding='utf-8'); sys.stderr.reconfigure(encoding='utf-8'); os.chdir(voices.ROOT)
 
 def part(n, langs):
-    P = f'parts/{n}'; O = P + '/voice'; os.makedirs(O, exist_ok=True)
+    P = f'parts/{n}'; O = P + ('/vo' if re.search(r'simple:\s*true', open(P + '/part.js', encoding='utf-8').read()) else '/voice'); os.makedirs(O, exist_ok=True)  # озвучка простых частей лежит в репозитории
     L = {**json.load(open('core/lines.json', encoding='utf-8')), **json.load(open(P + '/lines.json', encoding='utf-8'))}; L.pop('_voices', None); V = voices.part_voices(n)
     old = voices.read_json(O + '/tags.json'); new = {}; failed = []; total = len(L) * len(langs)
     text = lambda k, l: L[k][l == 'en']; voice = lambda k: V[L[k][2] if len(L[k]) > 2 else 'n']; file = lambda k, l: f'{O}/{k}_{l}.mp3'
     tag = lambda k, l: hashlib.md5(json.dumps([text(k, l), voice(k)], ensure_ascii=False).encode()).hexdigest()[:10]
+
+    if O.endswith('/vo'):  # что уже озвучено в рабочей папке voice, не переозвучиваем
+        for x, h in voices.read_json(P + '/voice/tags.json').items():
+            k, l = x.rsplit('_', 1); s = f'{P}/voice/{x}.mp3'
+            if k in L and l in langs and old.get(x) != h and tag(k, l) == h and os.path.exists(s): shutil.copyfile(s, file(k, l)); old[x] = h
+
+    if O.endswith('/vo') and os.path.exists(O + '/dur.json') and all(old.get(f'{k}_{l}') == tag(k, l) and os.path.exists(file(k, l)) for k in L for l in langs):
+        print(f'часть {n}: озвучка уже готова'); return True  # файлы из репозитория не трогаем
 
     ready = lambda: sum(x.rsplit('_', 1)[1] in langs for x in new)
 

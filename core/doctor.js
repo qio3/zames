@@ -31,7 +31,7 @@ async function main() {
   if (py) { add('voice-service', miss.length ? 'warn' : 'ok', miss.length ? `Ответы игроков не прочитать вслух, нет: ${miss.join(', ')}` : 'Чтение ответов вслух', SETUP); add('cast', cast.length ? 'warn' : 'ok', cast.length ? 'Нет pychromecast: игра не откроется на телевизоре по Wi-Fi' : 'Вывод на телевизор по Wi-Fi', SETUP); }
   const common = Object.keys(json(at('core/lines.json')));
   for (const n of fs.readdirSync(at('parts')).filter(n => n !== '0' && exists(at('parts', n, 'part.js')))) {
-    const L = json(at('parts', n, 'lines.json')), keys = [...new Set([...common, ...Object.keys(L)])].filter(k => k !== '_voices'), voiced = l => keys.filter(k => has(at('parts', n, 'voice', `${k}_${l}.mp3`))).length, v = voiced('ru'), en = voiced('en'), all = keys.length;
+    const L = json(at('parts', n, 'lines.json')), keys = [...new Set([...common, ...Object.keys(L)])].filter(k => k !== '_voices'), voiced = l => keys.filter(k => has(at('parts', n, fs.existsSync(at('parts', n, 'vo')) ? 'vo' : 'voice', `${k}_${l}.mp3`))).length, v = voiced('ru'), en = voiced('en'), all = keys.length;
     add('voice-' + n, v >= all ? 'ok' : 'warn', `Часть ${n}: озвучено ${v} из ${all}${v ? '' : ', будут субтитры'}${en ? `, по-английски ${en}` : ''}`, `${!py ? 'python' : py.startsWith(at('core')) ? path.relative(E.ROOT, py) : path.basename(py)} core/gen.py ${n} --ru`);
     const T = (json(at('parts', n, 'songs.json')).tracks || []).map(t => t.id), m = T.filter(id => has(at('parts', n, 'music', id + '.mp3'))).length; add('music-' + n, m >= T.length ? 'ok' : 'warn', `Часть ${n}: песен ${m} из ${T.length}${m ? '' : ', будет простая музыка'}`, `node core/songs.js get (спросит пароль архива) или положить свои в parts/${n}/music`);
   }

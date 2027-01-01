@@ -74,7 +74,7 @@ jobs:
           SHARE_PORT=2444 node core/pack.js --share > live/share.log & sleep 4; cat live/share.log
           (cd live/second && node core/unpack.js "$(grep -o 'http[^ ]*' ../share.log)")
           rm live/deepseek.key; if tar -tf live/zames-archive.tar | grep -E 'deepseek|config.json'; then exit 1; fi
-          cmp parts/5/music/check.mp3 live/second/parts/5/music/check.mp3; ls live/second/parts/4/voice | wc -l
+          cmp parts/5/music/check.mp3 live/second/parts/5/music/check.mp3; ls parts/4/vo | wc -l
           rm parts/5/music/check.mp3; wait
 
       # без интернета: те же запросы, но читает системный голос
