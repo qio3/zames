@@ -123,6 +123,8 @@ async function go() {
     const gpu = await P.ev('(()=>{const g=document.createElement("canvas").getContext("webgl2");if(!g)return "";const e=g.getExtension("WEBGL_debug_renderer_info"),n=g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER);g.getExtension("WEBGL_lose_context")?.loseContext();return n})()');
     console.log('win', await P.ev('innerWidth+"x"+innerHeight+" screen "+screen.width+"x"+screen.height+" dpr "+devicePixelRatio'), 'gpu', gpu || 'нет WebGL'); tell({ gpu });
     if (gpu === '' && noGpu++ < 2) { console.log('видеокарта не отвечает, перезапускаю Chrome'); return killTree(chrome?.pid); }
+    // вкладка молчит минуту – зависла, начинаем заново; игра продолжится с того же места
+    let mute = 0; const pulse = setInterval(async () => { if (!P.open) return clearInterval(pulse); mute = await Promise.race([P.ev('1'), sleep(25000)]) === 1 ? 0 : mute + 1; if (mute > 1 && P.open) { console.log('вкладка зависла, перезапускаю Chrome'); clearInterval(pulse); killTree(chrome?.pid); } }, 30000);
     if (tick) { const t = setInterval(() => P.open ? tick().catch(() => { }) : clearInterval(t), 7000); }
     if (MODE === 'tv') { const t = setInterval(async () => { if (!P.open) return clearInterval(t); console.log(await P.ev('window.txStats?txStats():""')); }, +process.env.STAT || 15000); }
   } catch (e) { console.log(e.message); killTree(chrome?.pid); }
