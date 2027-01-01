@@ -84,8 +84,9 @@ const askKey = () => new Promise(done => {
 });
 async function model() {
   if (SILENT) return; if (E.hasKey() || KEYENV) return;
-  if (!TTY) say(`Герои будут отвечать заготовками. Чтобы отвечали живьём, открой на этом компьютере ${HOME}/key и вставь ключ DeepSeek.`);
-  const url = E.ollamaUrl(), up = () => E.getJson(url + '/api/tags').catch(() => null), bin = E.findOllama(); if (!bin || await up()) return;
+  const url = E.ollamaUrl(), up = () => E.getJson(url + '/api/tags').catch(() => null), bin = E.findOllama();
+  if (!TTY) say(`Ключа DeepSeek нет, герои будут отвечать ${bin ? 'местной моделью' : 'заготовками'}. Открой на этом компьютере ${HOME}/key и вставь ключ.`);
+  if (!bin || await up()) return;
   const own = bin.startsWith(at('live')) && exists(at('live/ollama/models')) ? { OLLAMA_MODELS: at('live/ollama/models') } : {};
   keep('ollama', 'Местная модель', bin, ['serve'], { env: { OLLAMA_HOST: new URL(url).host, OLLAMA_KEEP_ALIVE: '2h', ...own } });
 }

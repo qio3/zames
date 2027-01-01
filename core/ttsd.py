@@ -31,9 +31,11 @@ def load_translator():
         name = 'Helsinki-NLP/opus-mt-' + k; M[k] = (MarianTokenizer.from_pretrained(name), MarianMTModel.from_pretrained(name).to(dev).eval(), dev); print('перевод', k, dev)
     for _ in range(3): translate('Привет, как дела?', 'ru-en'); translate('Hello, how are you?', 'en-ru')  # прогрев: первые вызовы медленные
 
-def load_silero():
+def load_spare():
     torch = torch_or_none()
-    if not torch: return
+    if not torch:
+        for t, lang in (('Привет', 'ru'), ('Hello', 'en')) if voices.MAC else (): voices.say(t, lang, 'live/voice/_w.wav')  # прогрев: первый раз системный голос думает секунды
+        return
     dev = 'cuda' if torch.cuda.is_available() else 'cpu'
     for lang, model in (('ru', 'v4_ru'), ('en', 'v3_en')):
         m, _ = torch.hub.load('snakers4/silero-models', 'silero_tts', language=lang, speaker=model, trust_repo=True); m.to(torch.device(dev)); M['s_' + lang] = m; print('запасной голос', lang, dev)
@@ -109,7 +111,7 @@ def main():
     if os.name == 'posix': s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     try: s.bind(('127.0.0.1', PORT))
     except OSError: sys.exit(f'Голос не запущен: порт {PORT} занят. Закройте программу, которая его держит, или задайте другой порт: P=<порт>, а в config.json "tts": "http://127.0.0.1:<порт>"')
-    print(f'голос на порту {PORT}'); translator.submit(quiet(load_translator)); speaker.submit(quiet(load_silero))
+    print(f'голос на порту {PORT}'); translator.submit(quiet(load_translator)); speaker.submit(quiet(load_spare))
     app = web.Application(); app.router.add_get('/read', read); web.run_app(app, sock=s, print=None)
 
 if __name__ == '__main__': main()
