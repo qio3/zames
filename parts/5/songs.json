@@ -93,6 +93,20 @@
   "mini_chandelier": [
    "c1",
    "c2"
+  ],
+  "cut_piano": [
+   "n3"
+  ],
+  "piano": [
+   "w1"
+  ],
+  "mini_corridor": [
+   "s1",
+   "d2"
+  ],
+  "talk": [
+   "n3",
+   "m2"
   ]
  },
  "tracks": [
