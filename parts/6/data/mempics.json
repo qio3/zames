@@ -1,0 +1,498 @@
+[
+ {
+  "img": "memes/musya.jpg",
+  "q": {
+   "ru": "Мальчик по телефону умоляет Мусю вернуться домой. Что ему отвечают?",
+   "en": "A boy on the phone begs Musya the cat to come home. What is the reply?"
+  },
+  "a": [
+   {
+    "ru": "«Мяу, иди нахуй»",
+    "en": "“Meow, fuck off”"
+   },
+   {
+    "ru": "«Мяу, ошиблись номером»",
+    "en": "“Meow, wrong number”"
+   },
+   {
+    "ru": "«Мяу, купи сначала корм»",
+    "en": "“Meow, buy food first”"
+   },
+   {
+    "ru": "«Мяу, я у соседки»",
+    "en": "“Meow, I am next door”"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "Это одноклассник мяукал в трубку. Настоящая Муся просто сбросила бы звонок.",
+   "en": "It was a classmate meowing. The real Musya would have just hung up."
+  },
+  "src": "https://memepedia.ru/musya-eto-ty/"
+ },
+ {
+  "img": "memes/lis.jpg",
+  "q": {
+   "ru": "Упоротый лис. За сколько его продали на eBay?",
+   "en": "The Stoned Fox. How much did he sell for on eBay?"
+  },
+  "a": [
+   {
+    "ru": "За 33 фунта",
+    "en": "£33"
+   },
+   {
+    "ru": "За 330 фунтов",
+    "en": "£330"
+   },
+   {
+    "ru": "За 3 300 фунтов",
+    "en": "£3,300"
+   },
+   {
+    "ru": "За 33 000 фунтов",
+    "en": "£33,000"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "До этого он год лежал в коробке как неудачная работа. У всех бывал такой год.",
+   "en": "Before that he spent a year in a box as a failed job. We all had that year."
+  },
+  "src": "https://memepedia.ru/uporotyj-lis/"
+ },
+ {
+  "img": "memes/zhdun.jpg",
+  "q": {
+   "ru": "Тело у Ждуна как у личинки. А голова чья?",
+   "en": "Zhdun has the body of a grub. Whose head is it?"
+  },
+  "a": [
+   {
+    "ru": "Ламантина",
+    "en": "A manatee’s"
+   },
+   {
+    "ru": "Моржа",
+    "en": "A walrus’s"
+   },
+   {
+    "ru": "Морского слона",
+    "en": "An elephant seal’s"
+   },
+   {
+    "ru": "Тапира",
+    "en": "A tapir’s"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "А руки человечьи. Примерно так выглядит отдел к 30 декабря.",
+   "en": "And the hands are human. That is how any office looks by December 30."
+  },
+  "src": "https://memepedia.ru/zhdun/"
+ },
+ {
+  "img": "memes/ochki.jpg",
+  "q": {
+   "ru": "«Умный человек в очках…» Чем заканчивается подпись?",
+   "en": "“Smart man in glasses…” How does the caption end?"
+  },
+  "a": [
+   {
+    "ru": "«…смотреть онлайн»",
+    "en": "“…watch online”"
+   },
+   {
+    "ru": "«…фото до и после»",
+    "en": "“…before and after”"
+   },
+   {
+    "ru": "«…купить недорого»",
+    "en": "“…buy cheap”"
+   },
+   {
+    "ru": "«…скачать обои»",
+    "en": "“…download wallpaper”"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Блогер Ян Топлес сам раскрутил свою рожу. Дошло до билборда в Нью-Йорке.",
+   "en": "Blogger Yan Toples pushed his own mug all the way to a New York billboard."
+  },
+  "src": "https://memepedia.ru/yan-toples-priznalsya-chto-sam-zapustil-mem-umnyj-chelovek-v-ochkax/"
+ },
+ {
+  "img": "memes/livsi.jpg",
+  "q": {
+   "ru": "Доктор Ливси идёт красиво. На какой студии его нарисовали?",
+   "en": "Dr. Livesey struts. Which Soviet studio drew him?"
+  },
+  "a": [
+   {
+    "ru": "«Союзмультфильм»",
+    "en": "Soyuzmultfilm"
+   },
+   {
+    "ru": "«Киевнаучфильм»",
+    "en": "Kievnauchfilm"
+   },
+   {
+    "ru": "«Беларусьфильм»",
+    "en": "Belarusfilm"
+   },
+   {
+    "ru": "«Мульттелефильм»",
+    "en": "Multtelefilm"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "В 2022-м под походку включили фонк, и на Западе доктора записали в гигачады.",
+   "en": "In 2022 someone added phonk to the walk, and the West declared him a Gigachad."
+  },
+  "src": "https://ru.wikipedia.org/wiki/%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B2_%D1%81%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D0%B8%D1%89_(%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D1%84%D0%B8%D0%BB%D1%8C%D0%BC,_1988)"
+ },
+ {
+  "img": "memes/haski.jpg",
+  "q": {
+   "ru": "Как рунет прозвал именно этого хаски?",
+   "en": "What did the Runet nickname this very husky?"
+  },
+  "a": [
+   {
+    "ru": "Собака-подозревака",
+    "en": "Dog the Suspecter"
+   },
+   {
+    "ru": "Собака-улыбака",
+    "en": "Dog the Smiler"
+   },
+   {
+    "ru": "Собака-охреневака",
+    "en": "Dog the Stunned"
+   },
+   {
+    "ru": "Собака-обдолбака",
+    "en": "Dog the Stoned"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "Все четыре мема настоящие. Начала всё белая «улыбака» в 2009 году.",
+   "en": "All four are real memes. It all began with a white “Smiler” in 2009."
+  },
+  "src": "https://memepedia.ru/sobaka-ulybaka-i-sobaka-podozrevaka/"
+ },
+ {
+  "img": "memes/ezhik.jpg",
+  "q": {
+   "ru": "Медвежонок спрашивает: «И что?» Что отвечает Ёжик в меме?",
+   "en": "Bear Cub asks: “So what?” What does Hedgehog say in the meme?"
+  },
+  "a": [
+   {
+    "ru": "«И ни хуя»",
+    "en": "“And fuck all”"
+   },
+   {
+    "ru": "«И тишина»",
+    "en": "“And silence”"
+   },
+   {
+    "ru": "«И я уволился»",
+    "en": "“And I quit my job”"
+   },
+   {
+    "ru": "«И всё, пиздец»",
+    "en": "“And that’s it, fucked”"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Мем 2018 года. В мультике Ёжик смолчал, но глаза сказали именно это.",
+   "en": "A 2018 meme. In the cartoon he kept silent, but his eyes said exactly this."
+  },
+  "src": "https://memepedia.ru/i-chto-i-vsyo-yozhik-v-tumane/"
+ },
+ {
+  "img": "memes/belaya.jpg",
+  "q": {
+   "ru": "Говорящая кошка 2025 года: «С … я доигралась». С чем?",
+   "en": "The talking cat of 2025 went too far and is quitting. Quitting what?"
+  },
+  "a": [
+   {
+    "ru": "С сигаретами",
+    "en": "Cigarettes"
+   },
+   {
+    "ru": "С кредитками",
+    "en": "Credit cards"
+   },
+   {
+    "ru": "С кофе",
+    "en": "Coffee"
+   },
+   {
+    "ru": "С бывшим",
+    "en": "Her ex"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Голос – тиктокерши Маргариты Скарри. Горячей воды не существует, сами посудите.",
+   "en": "The voice is TikToker Margarita Scarri. Hot water does not exist, think about it."
+  },
+  "src": "https://memepedia.ru/belyj-kot-govorit/"
+ },
+ {
+  "img": "memes/lico.jpg",
+  "q": {
+   "ru": "«Они что-то добавляют». Чьё лицо так зашакалили для мема?",
+   "en": "“They put something in it.” Whose face got deep-fried for this meme?"
+  },
+  "a": [
+   {
+    "ru": "Сильвестра Сталлоне",
+    "en": "Sylvester Stallone"
+   },
+   {
+    "ru": "Микки Рурка",
+    "en": "Mickey Rourke"
+   },
+   {
+    "ru": "Николаса Кейджа",
+    "en": "Nicolas Cage"
+   },
+   {
+    "ru": "Аль Пачино",
+    "en": "Al Pacino"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "Осень 2026-го. В зарплату тоже что-то добавляют: она кончается за три дня.",
+   "en": "Autumn 2026. They put something in our wages too: gone in three days."
+  },
+  "src": "https://memepedia.ru/oni-chto-to-dobavlyayut/"
+ },
+ {
+  "img": "memes/volk.jpg",
+  "q": {
+   "ru": "«Волк слабее льва и тигра, но…» Что там дальше?",
+   "en": "“The wolf is weaker than the lion and the tiger, but…” What is next?"
+  },
+  "a": [
+   {
+    "ru": "«…на цепи не сидит»",
+    "en": "“…wears no chain”"
+   },
+   {
+    "ru": "«…спину не подставит»",
+    "en": "“…never turns his back”"
+   },
+   {
+    "ru": "«…стаю не бросает»",
+    "en": "“…never leaves his pack”"
+   },
+   {
+    "ru": "«…в цирке не выступает»",
+    "en": "“…does no circus shows”"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "В 2019-м такими волками завалило весь ВК. Ауф. Согласны? Согласны? Согласны?",
+   "en": "In 2019 VK drowned in these wolves. Auf. Agree? Agree? Agree?"
+  },
+  "src": "https://memepedia.ru/memy-pro-volkov-s-citatami/"
+ },
+ {
+  "img": "memes/kachok.jpg",
+  "q": {
+   "ru": "Кот-качок. А что он делал на исходном фото?",
+   "en": "Buff Cat. What was he doing in the original photo?"
+  },
+  "a": [
+   {
+    "ru": "Шёл на задних лапах",
+    "en": "Walking on hind legs"
+   },
+   {
+    "ru": "Тянулся к миске",
+    "en": "Reaching for his bowl"
+   },
+   {
+    "ru": "Лежал на ступеньке",
+    "en": "Lying on a step"
+   },
+   {
+    "ru": "Спрыгивал с дивана",
+    "en": "Jumping off a sofa"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Вторую пару передних лап дорисовали. Единственный способ накачаться лёжа.",
+   "en": "The extra front paws were drawn in. The only way to get ripped lying down."
+  },
+  "src": "https://memepedia.ru/kot-kachok/"
+ },
+ {
+  "img": "memes/pozhar.jpg",
+  "q": {
+   "ru": "«Всё нормально», говорит пёс. А чем для него кончается комикс?",
+   "en": "“This is fine,” says the dog. How does the full comic end for him?"
+  },
+  "a": [
+   {
+    "ru": "Его спасают пожарные",
+    "en": "Firemen save him"
+   },
+   {
+    "ru": "Он плавится от жара",
+    "en": "He melts from the heat"
+   },
+   {
+    "ru": "Он просыпается",
+    "en": "He wakes up"
+   },
+   {
+    "ru": "Он тушит огонь кофе",
+    "en": "He puts it out with coffee"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Полная версия 2013 года называется «Таблетки действуют». Ну, как сказать.",
+   "en": "The full 2013 strip is called “The Pills Are Working”. Well, kind of."
+  },
+  "src": "https://knowyourmeme.com/memes/this-is-fine"
+ },
+ {
+  "img": "memes/pyosel.jpg",
+  "q": {
+   "ru": "Как на самом деле звали собаку из мема Doge?",
+   "en": "What was the real name of the dog from the Doge meme?"
+  },
+  "a": [
+   {
+    "ru": "Хатико",
+    "en": "Hachiko"
+   },
+   {
+    "ru": "Юдзу",
+    "en": "Yuzu"
+   },
+   {
+    "ru": "Моти",
+    "en": "Mochi"
+   },
+   {
+    "ru": "Кабосу",
+    "en": "Kabosu"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Кабосу – круглый японский цитрус. Хозяйка решила, что морда один в один.",
+   "en": "Kabosu is a round Japanese citrus. Her owner thought the face was a match."
+  },
+  "src": "https://en.wikipedia.org/wiki/Kabosu_(dog)"
+ },
+ {
+  "img": "memes/babochka.jpg",
+  "q": {
+   "ru": "Он смотрит на бабочку и спрашивает: «Это голубь?» А сам он кто?",
+   "en": "He looks at a butterfly and asks: “Is this a pigeon?” What is he?"
+  },
+  "a": [
+   {
+    "ru": "Андроид",
+    "en": "An android"
+   },
+   {
+    "ru": "Школьный учитель",
+    "en": "A schoolteacher"
+   },
+   {
+    "ru": "Частный детектив",
+    "en": "A private detective"
+   },
+   {
+    "ru": "Студент-биолог",
+    "en": "A biology student"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "Аниме 1991 года: робот изучает Землю. Судя по бабочке, изучает хуёво.",
+   "en": "A 1991 anime: a robot studies Earth. Judging by the butterfly, badly."
+  },
+  "src": "https://knowyourmeme.com/memes/is-this-a-pigeon"
+ },
+ {
+  "img": "memes/zheltaya.jpg",
+  "q": {
+   "ru": "То самое фото из «Закулисья» (Backrooms). Что там было раньше?",
+   "en": "The very photo behind the Backrooms. What had that place been before?"
+  },
+  "a": [
+   {
+    "ru": "Психбольница",
+    "en": "A mental hospital"
+   },
+   {
+    "ru": "Мебельный магазин",
+    "en": "A furniture store"
+   },
+   {
+    "ru": "Детский сад",
+    "en": "A kindergarten"
+   },
+   {
+    "ru": "Страховая контора",
+    "en": "An insurance office"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Ошкош, штат Висконсин, ремонт 2002 года. Место нашли только в 2024-м.",
+   "en": "Oshkosh, Wisconsin, a 2002 renovation. It was tracked down only in 2024."
+  },
+  "src": "https://en.wikipedia.org/wiki/The_Backrooms"
+ },
+ {
+  "img": "memes/boromir.jpg",
+  "q": {
+   "ru": "Боромир толкает речь про Мордор. Что у актёра на колене?",
+   "en": "Boromir gives his Mordor speech. What is on the actor’s knee?"
+  },
+  "a": [
+   {
+    "ru": "Грелка",
+    "en": "A hot-water bottle"
+   },
+   {
+    "ru": "Микрофон",
+    "en": "A microphone"
+   },
+   {
+    "ru": "Листок с текстом",
+    "en": "A sheet with his lines"
+   },
+   {
+    "ru": "Пачка сигарет",
+    "en": "A pack of cigarettes"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Речь дописали в ночь перед съёмкой. Нельзя просто так взять и выучить её к утру.",
+   "en": "It was written the night before. One does not simply learn it by morning."
+  },
+  "src": "https://www.cinemablend.com/news/2547282/the-lord-of-the-rings-peter-jackson-reveals-funny-story-behind-the-movies-most-meme-able-speech"
+ }
+]

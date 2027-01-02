@@ -19,7 +19,7 @@
 "t_caption": ["Придумай подпись к картинке. Чем хуже, тем лучше.", "Write a caption for the picture. The worse, the better.", "n"],
 "t_number": ["Ткни пальцем в небо и угадай число. Ближе всех – больше всех очков.", "Poke the sky and guess the number. The closest one gets the most.", "f"],
 "t_phone": ["Фраза, рисунок, отгадка. К концу Пушкин превращается в пылесос.", "Phrase, drawing, guess. By the end a poet turns into a vacuum cleaner.", "goat"],
-"t_persuade": ["Охранник Валера никого не пускает. Берёшь телефон и врёшь ему голосом.", "Valera the bouncer lets nobody in. Take the phone and lie to him out loud.", "low"],
+"t_persuade": ["Охранник Валера никого не пускает. Пиши ему одну фразу и ври до конца.", "Valera the bouncer lets nobody in. Write him one phrase and lie to the end.", "low"],
 "t_tf": ["Правда или пиздёж? Коза клянётся рогами, но веры ей нет.", "True or bullshit? The goat swears on her horns, but nobody trusts her.", "goat"],
 "t_joke": ["Допиши фразу так, чтобы сосед подавился мандарином.", "Finish the phrase so that your neighbour chokes on a mandarin.", "n"],
 "t_mug": ["Нарисуй самую страшную козу. Можно с натуры, оглянись вокруг.", "Draw the scariest goat. You may draw from life, just look around.", "goat"],

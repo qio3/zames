@@ -16,7 +16,7 @@ exports.make = R => ({
     corridor: { n: B('До туалета', 'Race to the Toilet'), icon: '🚽', ctl: { t: 'tap', l: B('ПРЫГ', 'JUMP'), icon: '🏃', look: 'jump' }, how: B('Гость на полу – прыгай. Бельё сверху – не прыгай', 'Guest on the floor – jump. Laundry above – do not') },
     bleat: { n: B('Чей телефон блеет?', 'Whose Phone Is Bleating?'), icon: '📱', how: B('У кого-то в телефоне коза. Слушай и сдавай друга', 'Somebody has a goat in their phone. Listen and snitch') },
     number: { n: B('На глазок', 'Ballpark'), icon: '🔢', how: B('Угадай число. Кто ближе, тому и очки', 'Guess the number. The closest gets the points') },
-    persuade: { n: B('Соседка снизу', 'The Neighbour Below'), icon: '👵', how: B('Уломай соседку голосом. Ври красиво', 'Talk the neighbour round. Lie beautifully') },
+    persuade: { n: B('Соседка снизу', 'The Neighbour Below'), icon: '👵', how: B('Одна фраза соседке, пока она не набрала участкового!', 'One phrase to the neighbour before she calls the police!') },
     lights: { n: B('Пол – оливье', 'The Floor Is Salad'), icon: '🥗', ctl: { t: 'stick', l: B('ПРЫГ', 'JUMP') }, how: B('Прыгай по подушкам. Последний сухой побеждает', 'Jump on the pillows. The last one dry wins') },
     mug: { n: B('Что вчера было', 'What Happened Last Night'), icon: '🎨', how: B('Рисуй, что помнишь. Лучшее – на холодильник', 'Draw what you remember. The best goes on the fridge') },
     duel: { n: B('Дуэль с бодуна', 'Hangover Duel'), icon: '⚔️', how: B('Двое добивают одну фразу. Остальные судят', 'Two finish the same phrase. The rest judge') },

@@ -15,3 +15,5 @@
 .sn{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.sn button{padding:4px;border-radius:50%}
 @media(max-height:640px){.sn .av{--s:40px!important}}
 #mg{position:relative;flex:1;min-height:0;display:grid;place-items:center;touch-action:none}.wide{width:100%;height:100%;border-radius:30px;display:grid;place-items:center;font-weight:900;font-size:60px;text-align:center;line-height:1.1}
+/* пульт боком */#bx.land{inset:auto;left:50%;top:calc(50% + 20px);transform:translate(-50%,-50%) rotate(90deg)}
+.trn{display:inline-block;animation:trn 1.6s ease-in-out infinite}@keyframes trn{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}

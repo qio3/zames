@@ -17,7 +17,7 @@ exports.make = R => {
   // командные очки: победителям по 600, при ничьей всем по 300. Один итог засчитывается один раз (s.paid)
   settle = () => { const s = R.S; if (s && s.phase === 'minires' && !s.boss && !s.paid) { s.paid = 1; const N = Object.entries(s.note || {}), tw = N.length ? N[0][1].tw : undefined; if (tw !== undefined) { deal(); for (const [id, x] of N) if (tw < 0 || x.tm === tw) R.gain(id, tw < 0 ? 300 : 600); if (tw >= 0) { R.mem.tw = R.mem.tw.map((v, i) => v + (i === tw)); R.fact(`Мини-игру выигрывают ${NM[tw]}. Счёт команд: синие ${R.mem.tw[0]}, красные ${R.mem.tw[1]}`); } } } };
   const P = [
-    { k: 'last' }, { k: 'cut', c: 'intro' }, { k: 'mini', g: 'tug' }, { k: 'quiz', n: 3 }, { k: 'duel' }, { k: 'mini', g: 'fight' }, { k: 'emoji', n: 3 }, { k: 'caption', n: 1 }, { k: 'scores' },
+    { k: 'last' }, { k: 'cut', c: 'intro' }, { k: 'mini', g: 'tug' }, { k: 'mempic', n: 4 }, { k: 'duel' }, { k: 'mini', g: 'fight' }, { k: 'emoji', n: 3 }, { k: 'caption', t: 'memcap', n: 2, src: 'meme' }, { k: 'scores' },
     { k: 'mini', g: 'basket' }, { k: 'number', n: 3 }, { k: 'phone' }, { k: 'mini', g: 'race' }, { k: 'persuade' }, { k: 'tf', n: 4 }, { k: 'joke', n: 1 }, { k: 'scores' },
     { k: 'mug' }, { k: 'mini', g: 'fort' }, { k: 'simon' }, { k: 'melody', n: 4 }, { k: 'who', n: 3 }, { k: 'mini', g: 'goat', boss: true }, { k: 'cut', c: 'final' },
   ];
@@ -35,7 +35,7 @@ exports.make = R => {
       caption: { n: B('Подпиши этот позор', 'Caption This Shame'), icon: '✍️', how: B('Придумай подпись. Чем стыднее, тем лучше', 'Write a caption. The more shameful, the better') },
       number: { n: B('Пальцем в небо', 'Wild Guess'), icon: '🎯', how: B('Угадай число. Кто ближе, тот и красава', 'Guess the number. The closest one is the legend') },
       phone: { n: B('Испорченный телефон', 'Broken Telephone'), icon: '📞', how: B('Фраза, рисунок, отгадка. Дальше стыдно всем', 'Phrase, drawing, guess. Then shame for everyone') },
-      persuade: { n: B('Фейсконтроль', 'Face Control'), icon: '🕶️', how: B('Уломай охранника голосом. Врать можно', 'Talk the bouncer into it out loud. Lying is fine') },
+      persuade: { n: B('Фейсконтроль', 'Face Control'), icon: '🕶️', how: B('Одна фраза охраннику. Ври так, чтобы поверил!', 'One phrase to the bouncer. Lie so that he believes you!') },
       tf: { n: B('Правда или пиздёж', 'True or Bullshit'), icon: '🤥', how: B('Было такое или коза придумала? Жми быстро', 'Did it happen or did the goat make it up? Be quick') },
       joke: { n: B('Продолжи фразу', 'Finish the Phrase'), icon: '🤡', how: B('Допиши фразу. Голос зачитает, краснеть разрешается', 'Finish the phrase. It is read aloud, blushing allowed') },
       mug: { n: B('Портрет козы', 'Portrait of the Goat'), icon: '🎨', how: B('Нарисуй самую страшную козу. Лучшая придёт за вами', 'Draw the scariest goat. The best one will come for you') },
@@ -43,7 +43,7 @@ exports.make = R => {
       melody: { n: B('Угадай мелодию', 'Name That Tune'), icon: '🎧', how: B('Слушай и жми. Подпевать обязательно', 'Listen and tap. Singing along is mandatory') },
       who: { n: B('Кто из вас…', 'Which One of You…'), icon: '👉', how: B('Ткни в друга. Без обид, но все запомнят', 'Point at a friend. No offence, but all will remember') },
     },
-    program: P,
+    noimp: 1, program: P,
     miniMem: () => ({ ...deal(), mug: R.mem.mug }), cutMem: () => deal(), scoreLines: 4,
     data: {
       quiz: R.J('data/quiz.json', []), emoji: R.J('data/emoji.json', []), tf: R.J('data/tf.json', []), number: R.J('data/number.json', []), memes: R.J('data/memes.json', []),

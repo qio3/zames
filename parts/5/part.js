@@ -19,7 +19,7 @@ exports.make = () => ({
     cards: { n: B('Карты на стол', 'Cards on the Table'), icon: '🃏', how: B('Вставь в пропуск самую дикую карту', 'Fill the blank with your wildest card') },
     zoom: { n: B('Чья это рожа?', 'Whose Face Is This?'), icon: '🔍', how: B('Кусок чьей-то рожи крупно. Узнай коллегу!', 'A piece of a face, close up. Name your colleague!') },
     sync: { n: B('Одна извилина', 'One Brain Cell'), icon: '🧠', how: B('Пиши то же, что напишут остальные', 'Type what everybody else will type') },
-    persuade: { n: B('Выбей отгул', 'Beg for a Day Off'), icon: '🎤', how: B('Уломай начальника голосом. Ври душевно!', 'Talk the boss into it. Lie from the heart!') },
+    persuade: { n: B('Выбей отгул', 'Beg for a Day Off'), icon: '🎤', how: B('Одна фраза начальнику. Самая душевная даёт отгул!', 'One phrase to the boss. The most heartfelt one wins a day off!') },
     caption: { n: B('Фото на пропуск', 'Badge Photo'), icon: '📸', how: B('Подпиши рожу друга так, чтобы все заржали', 'Caption your friend’s face and make everyone howl') },
     mug: { n: B('Нарисуй начальника', 'Draw the Boss'), icon: '🎨', how: B('Лучшая рожа достанется боссу в финале', 'The best face goes to the final boss') },
     emoji: { n: B('Кино в эмодзи', 'Emoji Cinema'), icon: '🍿', how: B('Угадай кино по значкам. Быстрее – жирнее', 'Guess the movie from emojis. Faster pays more') },
@@ -28,7 +28,7 @@ exports.make = () => ({
     melody: { n: B('Караоке без слов', 'Name That Tune'), icon: '🎧', how: B('Что играет? Жми первым, пой вторым', 'What is playing? Tap first, sing second') },
   },
   program: [
-    { k: 'last' }, { k: 'cut', c: 'intro' }, { k: 'mini', g: 'chairs' }, { k: 'memes', n: 4 }, { k: 'joke', n: 2 }, { k: 'mini', g: 'bomb' }, { k: 'tf', n: 4 }, { k: 'cards', n: 1 }, { k: 'scores' },
+    { k: 'last' }, { k: 'cut', c: 'intro' }, { k: 'mini', g: 'chairs' }, { k: 'memes', n: 4 }, { k: 'joke', n: 1 }, { k: 'caption', t: 'memcap', n: 2, src: 'meme' }, { k: 'mini', g: 'bomb' }, { k: 'mempic', n: 4 }, { k: 'cards', n: 1 }, { k: 'scores' },
     { k: 'mini', g: 'waiter' }, { k: 'zoom', n: 3 }, { k: 'sync', n: 3 }, { k: 'persuade' }, { k: 'mini', g: 'disco' }, { k: 'caption', n: 1, src: 'selfie' }, { k: 'mug' }, { k: 'emoji', n: 3 }, { k: 'scores' },
     { k: 'mini', g: 'olivie' }, { k: 'wrote', n: 2 }, { k: 'croc', n: 2 }, { k: 'melody', n: 5 }, { k: 'mini', g: 'chief', boss: true }, { k: 'cut', c: 'final' }],
   data: {

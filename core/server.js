@@ -1,6 +1,6 @@
 // Замес: сервер игры. Телефоны ходят по http://<ip>:<port>, сцена рисуется в Chrome на ПК (/stage.html), телевизор принимает поток (/tv).
 // node core/server.js   часть берётся из PART или live/part.txt; её можно сменить в лобби с телефона ведущего.
-const http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), { WebSocketServer } = require('ws'), QR = require('qrcode');
+const crypto = require('crypto'), http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), { WebSocketServer } = require('ws'), QR = require('qrcode');
 const ROOT = path.join(__dirname, '..'), at = (...p) => path.join(ROOT, ...p), readJ = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const cfg = { port: 2027, ip: null, tts: 'http://127.0.0.1:2031', tree: null, ...readJ(at('config.json'), {}) };
 for (const d of ['live', 'live/faces', 'live/art', 'live/voice', 'live/toys']) fs.mkdirSync(at(d), { recursive: true });
@@ -33,7 +33,7 @@ let dirty = false; const push = () => { if (dirty) return; dirty = true; setTime
 // ---------- время: ожидание с паузой и пропуском
 function wait(ms, cond) { const my = runId; ms /= FAST; S.end = Date.now() + ms; S.dur = ms; push(); return new Promise((res, rej) => { waiter = { my, cond, res, rej, skip: false }; }); }
 setInterval(() => { const n = Date.now(), w = waiter; if (!w) return; if (w.my !== runId) { waiter = null; w.rej('cancel'); return; } if (paused) { S.end += 60; return; } if (w.skip || n >= S.end || (w.cond && w.cond())) { waiter = null; w.res(); } }, 60);
-const set = o => { S = o; push(); return S; };
+const set = o => { S = o; push(); autoVoice(S); return S; };
 
 // ---------- очки и звёзды команды
 const gain = (id, pts, g) => { pts = Math.round(pts / 10) * 10; const p = players.get(id); if (p && pts) { p.score = Math.max(0, p.score + pts); if (g) g[id] = (g[id] || 0) + pts; } return pts; };
@@ -42,24 +42,43 @@ const place = (ranks, g, k = 1) => { let pl = 0; ranks.forEach(gr => { gr.forEac
 function team(x, label, max = 3) { if (SIMPLE) return 0; const got = x >= .8 ? max : x >= .5 ? Math.ceil(max * .6) : x >= .2 && max > 1 ? 1 : 0; stars.push({ got, max, n: label || S.n || B('') }); roles.onStars(got, max); story.onTeam(x, label || S.n || B('')); return got; }
 
 // ---------- голос и перевод чужих фраз
-const getJ = (u, ms = 14000) => new Promise((s, j) => { const q = http.get(TTS + u, { timeout: ms }, r => { let b = ''; r.on('data', d => b += d); r.on('end', () => { try { s(JSON.parse(b)); } catch (e) { j(e); } }); }); q.on('error', j); q.on('timeout', () => q.destroy(new Error('timeout'))); });
+const getJ = (u, ms = 23000) => new Promise((s, j) => { const q = http.get(TTS + u, { timeout: ms }, r => { let b = ''; r.on('data', d => b += d); r.on('end', () => { try { s(JSON.parse(b)); } catch (e) { j(e); } }); }); q.on('error', j); q.on('timeout', () => q.destroy(new Error('timeout'))); });
 // голос и перевод фразы. v – голос героя (тогда без перевода), en – готовый английский текст. Фразы игроков при двух языках звучат дважды: оригинал и перевод
-const voice1 = (text, v) => getJ('/read?t=' + encodeURIComponent(text) + (v ? `&v=${v}&p=${PARTN}` : '')).catch(e => { console.log('tts', e.message); return { ru: text, en: text, src: /[а-яё]/i.test(text) ? 'ru' : 'en', url: null, dur: 2.5 }; });
-async function prep(text, v, en) {
-  const two = !v && bilingual(), cloud = two && !en && llm.kind === 'ds' ? story.trs([text]) : null, r = await voice1(text, v); if (!two) return r; const [c] = cloud ? await cloud : []; // переводит DeepSeek, без него – местный переводчик или модель
+const uDur = new Map(), voice1 = (text, v, ms) => getJ('/read?t=' + encodeURIComponent(text) + (v ? `&v=${v}&p=${PARTN}` : '') + (ms ? '&ms=' + ms : '')).then(r => { if (r.url) uDur.set(r.url, r.dur); else console.log('tts пусто:', text.slice(0, 60)); return r; }).catch(e => { console.log('tts', e.message); return { ru: text, en: text, src: /[а-яё]/i.test(text) ? 'ru' : 'en', url: null, dur: 2.5 }; });
+async function prep(text, v, en, ms) {
+  const st = spoken(text, v); if (st) return { ru: text, en: en || text, src: 'ru', ...st };   const two = !v && bilingual(), cloud = two && !en && llm.kind === 'ds' ? story.trs([text]) : null, r = await voice1(text, v, ms); if (!two) return r; const [c] = cloud ? await cloud : []; // переводит DeepSeek, без него – местный переводчик или модель
   if (en) { r.ru = text; r.en = en; r.src = 'ru'; } else if (c) { r.ru = c.ru; r.en = c.en; r.src = /[а-яё]/i.test(text) ? 'ru' : 'en'; } else if (r.ru === r.en) { const [t] = await story.trs([text]); if (t) { r.ru = t.ru; r.en = t.en; } }
   const other = r.src === 'en' ? r.ru : r.en; if (other && other !== text && r.url) { const q = await voice1(other); if (q.url) { r.url += '|' + q.url; r.dur += q.dur + .25; } } return r;
 }
 const line = async (pr, text) => { const r = await (pr || prep(text)); return { orig: text, tr: B(r.ru, r.en), lang: r.src || 'ru', url: r.url, dur: r.dur || Math.max(2, text.length / 14) }; };
-const say = (v, w) => toStage({ t: 'say', v, w }), play = url => url && toStage({ t: 'play', url });
+// speech.until – до какого времени занят голос: новая реплика ждёт, а экран не уходит раньше времени
+const speech = { until: 0, seen: new Map() }, hold = (sec, w = 0) => { speech.until = Math.max(speech.until, Date.now() + w + sec * 1000 + 250); };
+const say = (v, w = 0) => { toStage({ t: 'say', v, w }); speech.until = 0; hold(durOf(v), w); }, play = url => { if (!url) return; toStage({ t: 'play', url }); speech.until = 0; hold(String(url).split('|').reduce((s, u) => s + (uDur.get(u) ?? 2.5) + .1, 0)); };
+// прочитать вслух то, что появилось на экране. Одно и то же второй раз подряд не читается
+async function speak(list, o = {}) {
+  const S1 = S, L = list.filter(x => x && x.ru && !/\{\}/.test(x.ru) && /[\p{L}\d]/u.test(x.ru)); if (!L.length) return; const key = L.map(x => x.ru).join('|'); if (!o.again && Date.now() - (speech.seen.get(key) || 0) < 180000) return; speech.seen.set(key, Date.now());
+  const P = (await Promise.all(L.map(x => prep(x.ru, x.v || 'n', x.en, 3500)))).filter(p => p.url); if (!P.length || S !== S1) return; P.forEach(p => uDur.set(p.url, p.dur)); const dur = P.reduce((s, p) => s + p.dur + .1, 0), w = Math.max(0, speech.until - Date.now()); if (o.stay) { S.end = Math.max(S.end || 0, Date.now() + w + (dur + .9) * 1000); push(); } if (w) await sleep(w); if (S === S1) play(P.map(p => p.url).join('|'));
+}
+const ASKS = ['text', 'multi', 'draw', 'photo', 'q', 'number', 'who', 'micro', 'hand', 'duel', 'croc'], nameB = id => { const n = id === 'ai' ? 'Железяка' : players.get(id)?.name; return n ? B(n, n) : null; };
+const fact = s => s.fact && { ...s.fact, v: 'k' };
+function autoVoice(s) {
+  if (!SIMPLE) return; const top = s.items && s.items.length && s.items.every(x => x.v) && s.items.some(x => x.v.length) ? s.items.reduce((a, b) => b.v.length > a.v.length ? b : a).id : null;
+  if (s.phase === 'reveal') return speak([s.kind === 'emoji' ? s.a[s.c] : ['zoom', 'wrote', 'bleat'].includes(s.kind) ? s.a[s.c] : null, fact(s)], { stay: 1, again: 1 }); if (s.phase === 'numres') return speak([fact(s)], { stay: 1, again: 1 });
+  if (s.phase === 'whores') return speak(s.who.slice(0, 3).map(nameB), { stay: 1, again: 1 }); if (s.phase === 'mugres') return speak([nameB(s.who)], { stay: 1, again: 1 }); if (s.phase === 'textres' && top) return speak([nameB(top)], { again: 1 }); if (s.phase === 'croc' && s.st === 'res') return speak([s.w], { again: 1 });
+  if (s.phase === 'chain3' && s.st === 2) return speak([B('Рисует', 'Drawn by'), nameB(s.who[1])], { again: 1 }); if (s.phase === 'croc' && s.st === 'choose') return speak([B('Показывает', 'Acting now:'), nameB(s.who)], { again: 1 });
+  if (s.phase === 'duel' && s.st === 'vote') return speak([B('Кто смешнее?', 'Who is funnier?')], { again: 1 }); if (s.phase === 'duel' && s.st === 'res' && top) return speak([nameB(top)], { again: 1 });
+  if (s.phase === 'groups' && s.groups[0] && s.groups[0].ids.length > 1) return speak([B(s.groups[0].t, s.groups[0].t)], { again: 1 });
+  if (s.phase === 'wheel' && s.st === 'fate') return speak([nameB(s.who), s.text], { stay: 1, again: 1 }); if (!ASKS.includes(s.phase) || s.kind === 'melody' || s.kind === 'beast' || (s.phase === 'duel' && s.st !== 'q') || (s.phase === 'croc' && s.st !== 'go')) return; speak([s.phase === 'croc' ? B('Что это?', 'What is it?') : s.q]);
+}
+const spoken = (text, v) => { const k = 'q_' + crypto.createHash('md5').update(text + '|' + (v || 'n')).digest('hex').slice(0, 10), d = DUR[k]; if (!d) return null; const url = `/voice/${k}_ru.mp3`; uDur.set(url, d[0]); return { url, dur: d[0] }; }; // озвучено заранее: core/texts.js и gen.py
 const VDIR = fs.existsSync(PD('vo')) ? 'vo' : 'voice', DUR = readJ(PD(VDIR, 'dur.json'), {}), durOf = k => { const d = DUR[k]; return d ? d[0] + (bilingual() ? .7 : 0) : 4; }; // секунды озвучки реплики
 
 // ---------- сбор ответов с телефонов
 // acc: text | multi | img | num | json. ids – кто отвечает, speak – сразу озвучивать, own[v] – чей это вариант (за себя нельзя)
 async function collect(st, ms, o = {}) {
-  const who = o.ids || ids(), c = { acc: o.acc || 'num', picks: {}, pr: {}, at: {}, ids: who, own: o.own, speak: o.speak, tamper: o.tamper, check: o.check, on: o.on, max: o.max || 140 }; S = { ...st, acc: c.acc, need: who, done: [] }; col = c; roles.onCollect(c, st);
+  const who = o.ids || ids(), c = { acc: o.acc || 'num', picks: {}, pr: {}, at: {}, ids: who, own: o.own, speak: o.speak, tamper: o.tamper, check: o.check, on: o.on, max: o.max || 140 }; S = { ...st, acc: c.acc, need: who, done: [] }; col = c; roles.onCollect(c, st); autoVoice(S);
   const all = () => { const l = who.filter(id => players.get(id)?.on); return l.length > 0 && l.every(id => c.picks[id] !== undefined); };
-  try { await wait(ms, () => o.until ? o.until(c) : all()); if (['img', 'text', 'multi'].includes(c.acc) && !all()) await sleep(1400); } finally { col = null; } // телефоны досылают начатое сами
+  try { await wait(ms, () => o.until ? o.until(c) : all()); if (['img', 'text', 'multi'].includes(c.acc) && !all()) await sleep(1400); } finally { col = null; if (c.speak) getJ('/hurry', 2000).catch(() => { }); } // телефоны досылают начатое сами
   return roles.tamper(c);
 }
 function answer(p, v) {
@@ -83,7 +102,7 @@ const llm = require('./llm.js')(cfg.llm, () => S.phase === 'mini'), saga = requi
 
 // ---------- среда для раундов
 const R = {
-  get S() { return S; }, set, wait, sleep, live, ids, name, P: id => players.get(id), host: hostId, collect, gain, place, team, say, play, prep, line, take, J, B, rnd, shuffle, clamp, tally, durOf, toStage, toPhone, buzz, push, PARTN, FAST,
+  get S() { return S; }, set, wait, sleep, live, ids, name, P: id => players.get(id), host: hostId, collect, gain, place, team, say, play, speak, prep, line, busy: () => Math.max(0, speech.until - Date.now()), hold, spoken, take, J, B, rnd, shuffle, clamp, tally, durOf, toStage, toPhone, buzz, push, PARTN, FAST,
   get mem() { return mem; }, get stars() { return starSum(); }, get roles() { return roles; }, tree: o => light({ t: 'tr', o }, () => TREE.fx('tr', o)), flash: (...a) => flash(...a), en: bilingual, all: () => [...players.values()], fact: t => story.fact(t), quote: (n, t) => story.quote(n, t), spirit: (d, w) => story.spirit(d, w), llm: o => llm.ask(o), get saga() { return saga; },
   get cutDone() { return cutDone; }, // id последней доигранной сцены
   input: f => { R._in = f; }, // сырые сообщения телефонов {id,x,y,b,k} для раундов вне мини-игр
@@ -95,13 +114,13 @@ const headOf = n => { try { return require(at('parts', n, 'part.js')).head; } ca
 const SIMPLE = !!partDef.head.simple, roles = require('./roles.js')(R, part, () => stars), LIB = require('./rounds.js')(R, part); { const s = readJ(SAVE, null); if (s && s.roles) roles.load(s.roles); if (s) doneEnd = !!s.fin; }
 // кто играл раньше (в том числе на другом компьютере), того можно выбрать при входе
 for (const r of [...saga.raw.hist, ...Object.values(saga.raw.parts)]) for (const s of r.scores || []) if (s.name && s.id && !players.has(s.id) && ![...players.values()].some(p => saga.norm(p.name) === saga.norm(s.name))) players.set(s.id, { id: s.id, name: s.name, emoji: s.emoji || '🎅', color: s.color, score: 0, on: false });
-let earId = null; const party = require('./party.js')(R, part, { llm, saga, at, dir: PD(), lib: LIB._, trs: l => story.trs(l), ear: id => { earId = id; }, mini: r => mini(r) });
+const party = require('./party.js')(R, part, { llm, saga, at, dir: PD(), lib: LIB._, trs: l => story.trs(l), mini: r => mini(r) });
 const HIST = process.env.SAVE ? { later() { } } : require('./history.js')(at, { push: cfg.historyPush });
 const story = require('./story.js')(R, part, { saga, llm, at, roles: () => roles, starSum, meta: () => META });
 
 // ---------- раунды движка
 let miniDone = null, cutDone = null;
-async function title(r) { const N = part.names[r.g || r.k] || {}; R.round = N.n; set({ phase: 'title', ...N, g: r.g, k: r.k }); if (SIMPLE) { say('t_' + (r.g || r.k)); return wait(Math.max(7000, (durOf('t_' + (r.g || r.k)) + 1.6) * 1000)); } roles.prep(r); say('t_' + (r.g || r.k)); await wait(Math.max(r.g ? 15000 : 10500, (durOf('t_' + (r.g || r.k)) + 1.5) * 1000), () => roles.prepDone()); roles.prepEnd(); }
+async function title(r) { const N = part.names[r.t || r.g || r.k] || {}; R.round = N.n; set({ phase: 'title', ...N, g: r.g, k: r.k }); if (SIMPLE) { say('t_' + (r.t || r.g || r.k)); return wait(Math.max(7000, (durOf('t_' + (r.t || r.g || r.k)) + 1.6) * 1000)); } roles.prep(r); say('t_' + (r.t || r.g || r.k)); await wait(Math.max(r.g ? 15000 : 10500, (durOf('t_' + (r.t || r.g || r.k)) + 1.5) * 1000), () => roles.prepDone()); roles.prepEnd(); }
 async function mini(r) {
   story.init(); const who = ids(); if (!who.length) return; const N = part.names[r.g], mid = Date.now(), evil = r.boss && !SIMPLE ? roles.unmask(who) : []; if (evil.length) { set({ phase: 'info', faces: evil, big: B('МАСКИ СОРВАНЫ!', 'THE MASKS ARE OFF!'), h: B('Боссом управляют предатели', 'The traitors control the boss'), sfx: 'fbi', mus: 'boss' }); say('unmask'); evil.forEach(id => buzz(id, 400, '#ff0000')); await wait(6500); } miniDone = null; if (!SIMPLE) roles.miniStart(r.g, N, !!r.boss);
   set({ phase: 'mini', g: r.g, mid, ids: who, ctl: N.ctl, evil, boss: !!r.boss, mem: r.g === 'cars' ? mem.cars : part.miniMem ? part.miniMem(r.g) : undefined, story: story.compact(), ctls: evil.length ? Object.fromEntries(evil.map(id => [id, { t: 'evil', cards: (N.evil || []) }])) : undefined });
@@ -177,7 +196,7 @@ function handle(ws, m) {
   if (m.t === 'part' && PARTS.includes(String(m.n)) && S.phase === 'lobby') { fs.writeFileSync(at('live/part.txt'), String(m.n)); console.log('часть', m.n); setTimeout(() => process.exit(7), 300); } // цикл запуска поднимет сервер с новой частью
 }
 function fromStage(m) {
-  if (m.t === 'mini' && S.phase === 'mini' && m.mid === S.mid) miniDone = m; else if (m.t === 'cut') cutDone = m.id; else if (m.t === 'heard') { const p = players.get(earId), t = String(m.text || '').trim(); if (p && t) answer(p, t); } else if (m.t === 'go') roles.go(); else if (m.t === 'ctl' && S.phase === 'mini') { if (m.id) { S.ctls = { ...S.ctls, [m.id]: m.ctl }; } else S.ctl = m.ctl; push(); }
+  if (m.t === 'mini' && S.phase === 'mini' && m.mid === S.mid) miniDone = m; else if (m.t === 'cut') cutDone = m.id; else if (m.t === 'go') roles.go(); else if (m.t === 'ctl' && S.phase === 'mini') { if (m.id) { S.ctls = { ...S.ctls, [m.id]: m.ctl }; } else S.ctl = m.ctl; push(); }
   else if (m.t === 'buzz') { const x = players.get(m.id); if (x) { send(x.ws, m); if (m.ms >= 150 && !S.boss) flash(x.color, 350, m.ms >= 300 ? 'up' : 'all'); } } else if (m.t === 'phone') toPhone(m.id, { t: 'fx', ...m.o }); // мини-игра пишет на телефон игрока
   else if (m.t === 'mus') TREE.music(m.id ? m : null); else if (m.t === 'tr') R.tree(m.o); else if (m.t === 'key') { if (S.phase === 'lobby') { if (live().length) run(progPos); } else if (waiter) waiter.skip = true; }
 }

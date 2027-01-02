@@ -16,3 +16,6 @@ art/
 test/out/
 test/*.jpg
 __pycache__/
+
+# картинки-мемы: чужие, только в личном архиве
+parts/*/memes/

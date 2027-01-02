@@ -1,0 +1,498 @@
+[
+ {
+  "img": "memes/natasha.jpg",
+  "q": {
+   "ru": "«Наташ, вставай». А который час, если верить котам?",
+   "en": "“Natasha, wake up.” What time is it, according to the cats?"
+  },
+  "a": [
+   {
+    "ru": "Четыре утра",
+    "en": "4 a.m."
+   },
+   {
+    "ru": "Пять утра",
+    "en": "5 a.m."
+   },
+   {
+    "ru": "Шесть утра",
+    "en": "6 a.m."
+   },
+   {
+    "ru": "Семь утра",
+    "en": "7 a.m."
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Уронили вообще всё, честно. Наташа до сих пор боится идти на кухню.",
+   "en": "They dropped absolutely everything, honest. Natasha still avoids the kitchen."
+  },
+  "src": "https://memepedia.ru/natash-my-tam-vsyo-uronili/"
+ },
+ {
+  "img": "memes/ryby.jpg",
+  "q": {
+   "ru": "«Вы продаёте рыбов?» – «Нет, просто показываю». Что ответил кот?",
+   "en": "“Do you sell fishes?” – “No, just showing.” What did the cat reply?"
+  },
+  "a": [
+   {
+    "ru": "«Красивое…»",
+    "en": "“Beautiful…”"
+   },
+   {
+    "ru": "«Жалко…»",
+    "en": "“What a pity…”"
+   },
+   {
+    "ru": "«Вкусное…»",
+    "en": "“Tasty…”"
+   },
+   {
+    "ru": "«Дорогое…»",
+    "en": "“Pricey…”"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "Фото лежало в сети с 2014-го, а рвануло в 2021-м. Рыбов так и не продали.",
+   "en": "The photo sat online since 2014 and blew up in 2021. Still no fishes sold."
+  },
+  "src": "https://memepedia.ru/vy-prodaete-rybov/"
+ },
+ {
+  "img": "memes/okak.jpg",
+  "q": {
+   "ru": "До «Окак» на этого кота лепили другую фразу. Какую?",
+   "en": "Before “Okak” (“oh, I see”) this cat had another caption. Which?"
+  },
+  "a": [
+   {
+    "ru": "«Я знаю, что ты ел ночью»",
+    "en": "“I know what you ate”"
+   },
+   {
+    "ru": "«Я уже рядом с твоим домом»",
+    "en": "“I am already at your house”"
+   },
+   {
+    "ru": "«Ты забыл закрыть дверь»",
+    "en": "“You left the door open”"
+   },
+   {
+    "ru": "«Не оборачивайся»",
+    "en": "“Do not turn around”"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Весна 2025-го: за месяц из маньяка вырос мужик, который просто охуел.",
+   "en": "Spring 2025: in a month the maniac turned into a guy who is just fucking stunned."
+  },
+  "src": "https://memepedia.ru/okak/"
+ },
+ {
+  "img": "memes/viktor.jpg",
+  "q": {
+   "ru": "Толстого Виктора не пускали в салон самолёта. Как хозяин всех обманул?",
+   "en": "Fat Viktor was banned from the cabin. How did his owner fool everyone?"
+  },
+  "a": [
+   {
+    "ru": "Спрятал кота под куртку",
+    "en": "Hid the cat under his coat"
+   },
+   {
+    "ru": "Купил коту детский билет",
+    "en": "Bought him a child ticket"
+   },
+   {
+    "ru": "Придержал весы ногой",
+    "en": "Propped the scales up"
+   },
+   {
+    "ru": "Взвесил другую кошку",
+    "en": "Weighed another cat"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Виктор – 10 кило при норме 8. Дублёршу звали Фиби, а мили у хозяина отобрали.",
+   "en": "Viktor: 10 kg, limit 8. His stunt double was Phoebe. The owner lost his miles."
+  },
+  "src": "https://memepedia.ru/tolstyj-kot-viktor-protiv-aeroflota/"
+ },
+ {
+  "img": "memes/omsk.jpg",
+  "q": {
+   "ru": "Омская птица. Как эту картину назвал сам художник?",
+   "en": "The “Omsk Bird”. What did the artist himself call this painting?"
+  },
+  "a": [
+   {
+    "ru": "«Красный пророк»",
+    "en": "“Red Prophet”"
+   },
+   {
+    "ru": "«Крылатый рок»",
+    "en": "“Winged Doom”"
+   },
+   {
+    "ru": "«Кровавый скворец»",
+    "en": "“Blood Starling”"
+   },
+   {
+    "ru": "«Чумной доктор»",
+    "en": "“Plague Doctor”"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Автор – немец Хайко Мюллер. В Омск птицу прописал рунет, Омск не спросили.",
+   "en": "By the German artist Heiko Müller. The Runet moved it to Omsk without asking Omsk."
+  },
+  "src": "https://memepedia.ru/omskaya-ptica/"
+ },
+ {
+  "img": "memes/borisov.jpg",
+  "q": {
+   "ru": "Юра Борисов, он же твой дядя на застолье. Кого отрезали от фото?",
+   "en": "Yura Borisov as your drunk uncle. Who was cropped out of this photo?"
+  },
+  "a": [
+   {
+    "ru": "Ивана Янковского",
+    "en": "Ivan Yankovsky"
+   },
+   {
+    "ru": "Александра Петрова",
+    "en": "Alexander Petrov"
+   },
+   {
+    "ru": "Марка Эйдельштейна",
+    "en": "Mark Eydelshteyn"
+   },
+   {
+    "ru": "Никиту Кологривого",
+    "en": "Nikita Kologrivy"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "Это ужин GQ в Лондоне, а лицо такое, будто сейчас нальёт и спросит про ипотеку.",
+   "en": "A GQ dinner in London, yet he looks ready to pour and ask about your mortgage."
+  },
+  "src": "https://memepedia.ru/yura-borisov-za-stolom/"
+ },
+ {
+  "img": "memes/ptica.jpg",
+  "q": {
+   "ru": "Синяя птица из тиктока. Что на ней обычно пишут?",
+   "en": "The blue TikTok bird. What is usually written on it?"
+  },
+  "a": [
+   {
+    "ru": "«Вряд ли»",
+    "en": "“Unlikely”"
+   },
+   {
+    "ru": "«Ну такое»",
+    "en": "“Meh”"
+   },
+   {
+    "ru": "«Отстань»",
+    "en": "“Leave me alone”"
+   },
+   {
+    "ru": "«Допустим»",
+    "en": "“Let us say so”"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "Есть ещё «50 на 50». Лучший ответ на «я выпью один бокал и домой».",
+   "en": "There is also “50/50”. The best reply to “one drink and I am going home”."
+  },
+  "src": "https://memepedia.ru/vryad-li/"
+ },
+ {
+  "img": "memes/vzhuh.jpg",
+  "q": {
+   "ru": "До «Вжуха» рунет подписывал этого кота иначе. Как?",
+   "en": "Before “Vzhuh!” (whoosh) the Runet captioned this cat differently. How?"
+  },
+  "a": [
+   {
+    "ru": "«Где мой торт, суки»",
+    "en": "“Where is my cake, bitches”"
+   },
+   {
+    "ru": "«С днём рождения меня»",
+    "en": "“Happy birthday to me”"
+   },
+   {
+    "ru": "«Ещё год – и на пенсию»",
+    "en": "“One more year to pension”"
+   },
+   {
+    "ru": "«Нахуй так жить»",
+    "en": "“Fuck living like this”"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "В 2016-м ему дорисовали волшебную палочку. Вжух – и появился смысл жизни.",
+   "en": "In 2016 someone drew him a magic wand. Whoosh, and life had a meaning."
+  },
+  "src": "https://memepedia.ru/vjuh/"
+ },
+ {
+  "img": "memes/kolobok.jpg",
+  "q": {
+   "ru": "Чьим голосом говорит Колобок в «Последнем богатыре»?",
+   "en": "Who voices Kolobok, the talking bun, in the Last Knight films?"
+  },
+  "a": [
+   {
+    "ru": "Гарика Харламова",
+    "en": "Garik Kharlamov"
+   },
+   {
+    "ru": "Сергея Бурунова",
+    "en": "Sergey Burunov"
+   },
+   {
+    "ru": "Тимура Батрутдинова",
+    "en": "Timur Batrutdinov"
+   },
+   {
+    "ru": "Дмитрия Нагиева",
+    "en": "Dmitry Nagiev"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "Летом 2026-го фильм так закидали единицами, что «Кинопоиск» спрятал рейтинг.",
+   "en": "In summer 2026 it got so many one-star votes that Kinopoisk hid the rating."
+  },
+  "src": "https://media.mts.ru/society/214488-poslednii-bogatir-kolobok-podborka"
+ },
+ {
+  "img": "memes/cheremsha.jpg",
+  "q": {
+   "ru": "Черемша, гордость СССР. Чем её кормили, если верить мему?",
+   "en": "Cheremsha, the pride of the USSR. What was it fed, according to the meme?"
+  },
+  "a": [
+   {
+    "ru": "Солидолом",
+    "en": "Axle grease"
+   },
+   {
+    "ru": "Газетой «Правда»",
+    "en": "The Pravda newspaper"
+   },
+   {
+    "ru": "Гуталином",
+    "en": "Shoe polish"
+   },
+   {
+    "ru": "Стекловатой",
+    "en": "Glass wool"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "А ещё ею грели дома и носили вместо шапки. Тихо, не спеша, без суеты.",
+   "en": "It also heated homes and was worn as a hat. Quietly, slowly, no fuss."
+  },
+  "src": "https://memepedia.ru/glavnye-memy-2026-goda/"
+ },
+ {
+  "img": "memes/obezyana.jpg",
+  "q": {
+   "ru": "Рунет уверен, что это обезьяна. А кто это по задумке автора?",
+   "en": "Everyone thinks it is a monkey. What did its maker mean it to be?"
+  },
+  "a": [
+   {
+    "ru": "Снежный человек",
+    "en": "A yeti"
+   },
+   {
+    "ru": "Персидский кот",
+    "en": "A Persian cat"
+   },
+   {
+    "ru": "Ленивец-альбинос",
+    "en": "An albino sloth"
+   },
+   {
+    "ru": "Домовой",
+    "en": "A house spirit"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "Игрушка-оберег: гоняет из дома злых духов. Судя по жесту, пока хуёво.",
+   "en": "A toy guardian that drives evil spirits away. Judging by the pose, badly."
+  },
+  "src": "https://memepedia.ru/persidskij-kot/"
+ },
+ {
+  "img": "memes/bobr.jpg",
+  "q": {
+   "ru": "Поляк снимает бобра: «Bóbr, kurwa!» Чего он требует от зверя?",
+   "en": "A Pole films a beaver: “Bóbr, kurwa!” What does he demand from it?"
+  },
+  "a": [
+   {
+    "ru": "Отдать удочку",
+    "en": "To give back the rod"
+   },
+   {
+    "ru": "Не грызть дерево",
+    "en": "To stop gnawing the tree"
+   },
+   {
+    "ru": "Не съёбывать",
+    "en": "Not to fuck off"
+   },
+   {
+    "ru": "Слезть с лодки",
+    "en": "To get off the boat"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "В оригинале: «Nie spierdalaj, mordo!» Польский выучен, можно ехать в Краков.",
+   "en": "The original: “Nie spierdalaj, mordo!” Your Polish is now good enough for Kraków."
+  },
+  "src": "https://memepedia.ru/bobr-kurva/"
+ },
+ {
+  "img": "memes/dreik.jpg",
+  "q": {
+   "ru": "Дрейк морщится, Дрейк одобряет. Из какого клипа кадры?",
+   "en": "Drake hates it, Drake loves it. Which music video is this?"
+  },
+  "a": [
+   {
+    "ru": "God’s Plan",
+    "en": "God’s Plan"
+   },
+   {
+    "ru": "Hotline Bling",
+    "en": "Hotline Bling"
+   },
+   {
+    "ru": "One Dance",
+    "en": "One Dance"
+   },
+   {
+    "ru": "In My Feelings",
+    "en": "In My Feelings"
+   }
+  ],
+  "c": 1,
+  "fact": {
+   "ru": "2015 год. Два кадра в пуховике заменили людям половину словарного запаса.",
+   "en": "2015. Two shots in a puffer jacket replaced half of our vocabulary."
+  },
+  "src": "https://knowyourmeme.com/memes/drakeposting"
+ },
+ {
+  "img": "memes/paren.jpg",
+  "q": {
+   "ru": "Самый известный бабник с фотостока. В какой стране его снимали?",
+   "en": "The most famous cheater in stock photos. Which country was it shot in?"
+  },
+  "a": [
+   {
+    "ru": "В Италии",
+    "en": "Italy"
+   },
+   {
+    "ru": "Во Франции",
+    "en": "France"
+   },
+   {
+    "ru": "В Аргентине",
+    "en": "Argentina"
+   },
+   {
+    "ru": "В Испании",
+    "en": "Spain"
+   }
+  ],
+  "c": 3,
+  "fact": {
+   "ru": "Жирона, 2015 год. Фотограф хотел показать измену «весело и игриво». Ну, показал.",
+   "en": "Girona, 2015. The idea was infidelity “in a playful and fun way”. Nailed it."
+  },
+  "src": "https://en.wikipedia.org/wiki/Distracted_boyfriend"
+ },
+ {
+  "img": "memes/formuly.jpg",
+  "q": {
+   "ru": "Из какой страны тётка, у которой не сходятся формулы?",
+   "en": "Which country is the confused math lady from?"
+  },
+  "a": [
+   {
+    "ru": "Из Бразилии",
+    "en": "Brazil"
+   },
+   {
+    "ru": "Из Аргентины",
+    "en": "Argentina"
+   },
+   {
+    "ru": "Из Италии",
+    "en": "Italy"
+   },
+   {
+    "ru": "Из Мексики",
+    "en": "Mexico"
+   }
+  ],
+  "c": 0,
+  "fact": {
+   "ru": "Злодейка сериала «Хозяйка судьбы». Формулы ей дорисовали, а охуевание своё.",
+   "en": "A villain from a Brazilian soap. The formulas were added, the WTF is her own."
+  },
+  "src": "https://memepedia.ru/matematichka-math-lady/"
+ },
+ {
+  "img": "memes/dicaprio.jpg",
+  "q": {
+   "ru": "Ди Каприо тычет пальцем в телевизор. Кого он там увидел?",
+   "en": "DiCaprio is pointing at the TV. Who did he spot there?"
+  },
+  "a": [
+   {
+    "ru": "Брэда Питта",
+    "en": "Brad Pitt"
+   },
+   {
+    "ru": "Брюса Ли",
+    "en": "Bruce Lee"
+   },
+   {
+    "ru": "Самого себя",
+    "en": "Himself"
+   },
+   {
+    "ru": "Бывшую жену",
+    "en": "His ex-wife"
+   }
+  ],
+  "c": 2,
+  "fact": {
+   "ru": "«Однажды в Голливуде». Ты так же орёшь, когда по телику показали твой двор.",
+   "en": "Once Upon a Time in Hollywood. You do the same when your street is on TV."
+  },
+  "src": "https://memepedia.ru/rik-dalton-pokazyvaet-palcem/"
+ }
+]

@@ -61,6 +61,7 @@ async function bye(code = 0) {
 function voice() {
   const py = E.findPython(cfg.ttsPython || cfg.python), miss = E.pyMissing(py, ['aiohttp', 'edge_tts']);
   if (!py || miss.length || !E.which('ffmpeg')) return say(`Ответы игроков будут только текстом: нет ${!py ? 'Python' : miss.length ? miss.join(', ') : 'ffmpeg'}. Поставить: ${SETUP}`);
+  const late = E.pyMissing(py, ['piper', 'torch']); if (late.length) say('Ставлю местный голос, чтобы фразы звучали без интернета: один раз, в фоне, 5–10 минут. Играть можно сразу.');
   keep('tts', 'Голос', py, [at('core/ttsd.py')], { env: { P: new URL(TTS).port || '80' } });
 }
 
@@ -154,7 +155,7 @@ async function main() {
   say(`\nЗамес, часть ${s.part}${head.sub ? `: ${head.sub.ru || head.sub}` : ''}`);
   say(ip ? `Телефоны: http://${ip}:${PORT} (в той же сети Wi-Fi, что и этот компьютер)` : 'Компьютер не в домашней сети: телефоны не подключатся. Подключите Wi-Fi и перезапустите игру.');
   const fw = E.firewall(); if (fw) say(fw.text);
-  model(); if (require('./songs.js').missing()) say(`${songs() ? 'Есть новые песни' : 'Песен нет, играет простая музыка'}. Скачать: node core/songs.js get (спросит пароль архива)`);
+  model(); if (require('./songs.js').missing()) say(`${songs() ? 'Есть новые песни и картинки-мемы' : 'Песен и картинок-мемов нет, играет простая музыка'}. Скачать: node core/songs.js get (спросит пароль архива)`);
   say('Остановить: Ctrl+C\n');
   keep('stage', 'Сцена', process.execPath, [at('core/stage.js'), HOME + '/stage.html', String(DP), '--' + MODE], { ipc: fromStage });
   if (MODE === 'tv') { say('Готовлю картинку для телевизора…'); for (let i = 0; i < 120 && !stop && !(await status())?.stage; i++) await sleep(500); await sleep(2500); if (!stop) television(ip); }

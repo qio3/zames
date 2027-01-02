@@ -98,7 +98,7 @@ exports.make = R => ({
     tf: { n: B('Правда или пиздёж', 'True or Bullshit'), icon: '🤥', how: B('Было на самом деле или коза придумала?', 'Did it really happen or did the goat make it up?') },
     phone: { n: B('Испорченный телефон', 'Broken Telephone'), icon: '☎️', how: B('Фраза, рисунок, отгадка. Потом все в ахуе.', 'Phrase, drawing, guess. Then everyone is shocked.') },
     micro: { n: B('Микро-пиздец', 'Micro Madness'), icon: '⚡', how: B('Восемь заданий по пять секунд. Не думай, жми!', 'Eight tasks, five seconds each. Do not think, tap!') },
-    persuade: { n: B('Уломай вахтёршу', 'Sweet-Talk the Guard'), icon: '👵', how: B('Говори вслух! Уломай бабку пустить тебя в баню.', 'Speak out loud! Get past the granny.') },
+    persuade: { n: B('Уломай вахтёршу', 'Sweet-Talk the Guard'), icon: '👵', how: B('Одна фраза, чтобы бабка пустила тебя в баню. Ври!', 'One phrase to make the granny let you in. Lie!') },
     mug: { n: B('Фоторобот', 'Police Sketch'), icon: '🚨', how: B('Нарисуй, кто украл Деда Мороза. Рожа пригодится!', 'Draw who stole Santa. We will need that face!') },
     melody: { n: B('Угадай мелодию', 'Name That Tune'), icon: '🎧', how: B('Что играет? Подпевать не запрещается.', 'What is playing? Singing along is allowed.') },
     who: { n: B('Кто из вас?', 'Who of You?'), icon: '🫵', how: B('Выбери друга, про которого это. Без обид!', 'Pick the friend it is about. No hard feelings!') },

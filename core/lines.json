@@ -190,8 +190,8 @@
 "n"
 ],
 "t_imp": [
-"Кто тут Гринч? Смотри в телефон и молчи. Один из вас сейчас всех заморозит.",
-"Who is the Grinch? Look at your phone and keep quiet. One of you is about to freeze everyone.",
+"Кто тут Гринч? Роль у каждого в телефоне. Прочитай и никому не показывай.",
+"Who is the Grinch? Your role is on your phone. Read it and show nobody.",
 "n"
 ],
 "imp_night": [
@@ -243,5 +243,20 @@
 "А последнее место жарится. Крутим, пока не подрумянится.",
 "And last place is roasting. We keep turning until golden brown.",
 "n"
+],
+"imp_how": [
+"Днём все носят шарики на ёлку. Ночью Гринч кусает. Утром ищем гада.",
+"By day everybody carries ornaments to the tree. At night the Grinch bites. In the morning we look for the bastard.",
+"n"
+],
+"t_mempic": [
+"Мемы в картинках. Сейчас проверим, кто не работает на работе.",
+"Picture memes. Let us see who never works at work.",
+"goat"
+],
+"t_memcap": [
+"Подпиши мем. Пиши первое, что стыдно сказать вслух.",
+"Caption the meme. Write the first thing you would be ashamed to say out loud.",
+"goat"
 ]
 }
